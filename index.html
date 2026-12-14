@@ -1,0 +1,3269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Math Heroes: Turbo & Sky Academy</title>
+<style>
+  :root {
+    --bg: #060b18;
+    --bg2: #0d1730;
+    --bg3: #132245;
+    --panel: rgba(18, 32, 66, 0.88);
+    --panel-solid: #14244a;
+    --panel-border: rgba(56, 189, 248, 0.25);
+    --gold: #ffd000;
+    --gold-dark: #c98a00;
+    --cyan: #00f5d4;
+    --sky: #38bdf8;
+    --red: #ff3b5c;
+    --red-dark: #b91c3a;
+    --green: #22c55e;
+    --green-dark: #15803d;
+    --purple: #a855f7;
+    --orange: #fb923c;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0; padding: 0;
+    background: radial-gradient(circle at 50% -10%, #172b5c 0%, #091124 55%, #050914 100%);
+    color: var(--text);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    user-select: none;
+  }
+
+  /* Subtle cockpit grid + stars backdrop */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 15% 18%, rgba(255,255,255,0.55), transparent),
+      radial-gradient(1.5px 1.5px at 78% 12%, rgba(56,189,248,0.6), transparent),
+      radial-gradient(1px 1px at 42% 30%, rgba(255,255,255,0.45), transparent),
+      radial-gradient(2px 2px at 88% 28%, rgba(255,208,0,0.5), transparent),
+      radial-gradient(1px 1px at 26% 65%, rgba(255,255,255,0.35), transparent),
+      radial-gradient(1.5px 1.5px at 64% 72%, rgba(0,245,212,0.4), transparent),
+      linear-gradient(rgba(56,189,248,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,0.035) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  }
+
+  .app {
+    position: relative; z-index: 1;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 12px 14px 72px;
+  }
+
+  .hidden { display: none !important; }
+
+  /* === TOP PILOT HUD BAR === */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; flex-wrap: wrap;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 16px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    backdrop-filter: blur(10px);
+  }
+  .pilot-pill {
+    display: flex; align-items: center; gap: 8px;
+    cursor: pointer; padding: 4px 10px 4px 6px;
+    border-radius: 12px; background: rgba(255,255,255,0.06);
+    transition: background 0.15s;
+  }
+  .pilot-pill:hover { background: rgba(255,255,255,0.12); }
+  .pilot-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; color: #111; font-weight: 900;
+  }
+  .pilot-name { font-weight: 800; color: var(--gold); font-size: 0.98rem; }
+  .pilot-rank { font-size: 0.72rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 1px; }
+
+  .hud-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .icon-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 7px 11px;
+    font-size: 0.88rem; font-weight: 700;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .icon-btn:active { transform: scale(0.95); }
+  .icon-btn.accent {
+    background: linear-gradient(135deg, rgba(0,245,212,0.22), rgba(56,189,248,0.22));
+    border-color: rgba(0,245,212,0.5); color: var(--cyan);
+  }
+  .icon-btn.muted { opacity: 0.45; }
+
+  /* === BUTTONS === */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 22px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(180deg, #ffe047 0%, #ffb703 100%);
+    color: #141414;
+    font-size: 1.02rem; font-weight: 800;
+    cursor: pointer;
+    margin: 4px;
+    box-shadow: 0 4px 0 var(--gold-dark), 0 8px 20px rgba(255,183,3,0.25);
+    transition: transform 0.08s, box-shadow 0.08s, filter 0.15s;
+    letter-spacing: 0.3px;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--gold-dark); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; filter: grayscale(0.4); }
+  .btn.big { font-size: 1.18rem; padding: 16px 28px; }
+  .btn.cyan {
+    background: linear-gradient(180deg, #38f9df 0%, #06b6d4 100%);
+    color: #04222b;
+    box-shadow: 0 4px 0 #0e7490, 0 8px 20px rgba(6,182,212,0.28);
+  }
+  .btn.cyan:active { box-shadow: 0 1px 0 #0e7490; }
+  .btn.red {
+    background: linear-gradient(180deg, #ff5c77 0%, #e11d48 100%);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--red-dark), 0 8px 20px rgba(225,29,72,0.3);
+  }
+  .btn.red:active { box-shadow: 0 1px 0 var(--red-dark); }
+  .btn.green {
+    background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+    color: #052e16;
+    box-shadow: 0 4px 0 var(--green-dark), 0 8px 20px rgba(34,197,94,0.3);
+  }
+  .btn.green:active { box-shadow: 0 1px 0 var(--green-dark); }
+  .btn.secondary {
+    background: rgba(30, 48, 92, 0.95);
+    color: var(--text);
+    border: 1px solid rgba(148,163,184,0.28);
+    box-shadow: 0 4px 0 #0b132b;
+  }
+  .btn.secondary:active { box-shadow: 0 1px 0 #0b132b; }
+
+  .row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+  /* === HERO SHOWCASE (HOME) === */
+  .hero-banner {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #0d1d42 0%, #162957 55%, #1d1847 100%);
+    border: 1.5px solid rgba(56,189,248,0.35);
+    border-radius: 24px;
+    padding: 18px 18px 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.45);
+  }
+  .hero-banner::after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+    background: linear-gradient(90deg, var(--red), var(--gold), var(--cyan), var(--purple));
+  }
+  .hero-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap;
+  }
+  .brand-title {
+    font-size: 1.85rem; font-weight: 900; margin: 0;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #fff 0%, var(--gold) 55%, var(--cyan) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .brand-sub { color: var(--muted); font-size: 0.9rem; margin: 3px 0 0; }
+
+  .hero-stage {
+    position: relative;
+    margin: 14px 0 12px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #09132b 0%, #12244d 58%, #1e293b 58%, #0f172a 100%);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    flex-wrap: wrap;
+    overflow: hidden;
+  }
+  /* Animated runway stripes */
+  .hero-stage::before {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: 18px; height: 4px;
+    background: repeating-linear-gradient(90deg, rgba(255,208,0,0.65) 0 28px, transparent 28px 56px);
+    animation: runwayScroll 0.9s linear infinite;
+    opacity: 0.8;
+  }
+  @keyframes runwayScroll {
+    from { background-position-x: 0; }
+    to { background-position-x: -56px; }
+  }
+  .hero-vehicle-wrap {
+    position: relative; z-index: 1;
+    width: 210px; max-width: 100%;
+    animation: hoverIdle 2s ease-in-out infinite;
+    cursor: pointer;
+  }
+  @keyframes hoverIdle {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+  }
+  .hero-vehicle-meta { position: relative; z-index: 1; flex: 1; min-width: 210px; }
+  .vehicle-tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    padding: 3px 9px; border-radius: 99px;
+    background: rgba(0,245,212,0.16); color: var(--cyan);
+    border: 1px solid rgba(0,245,212,0.35);
+    margin-bottom: 5px;
+  }
+  .vehicle-name-big { font-size: 1.35rem; font-weight: 900; margin: 0 0 4px; color: #fff; }
+  .vehicle-stats-mini { display: flex; gap: 12px; font-size: 0.84rem; color: var(--muted); flex-wrap: wrap; }
+  .vehicle-stats-mini strong { color: var(--gold); }
+
+  .hero-cta-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-top: 6px;
+  }
+
+  /* === BOSS CARD === */
+  .boss-banner {
+    background: linear-gradient(135deg, #4c0519 0%, #7c2d12 45%, #581c87 100%);
+    border: 2px solid rgba(255,208,0,0.65);
+    border-radius: 22px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    flex-wrap: wrap;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(225,29,72,0.35);
+    animation: bossPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes bossPulse {
+    0%, 100% { box-shadow: 0 8px 26px rgba(225,29,72,0.35); }
+    50% { box-shadow: 0 10px 38px rgba(255,208,0,0.5); }
+  }
+  .boss-banner:active { transform: scale(0.985); }
+
+  /* === ZONES & WORLD CIRCUIT === */
+  .zone-block { margin-bottom: 20px; }
+  .zone-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px; padding: 0 4px;
+  }
+  .zone-title {
+    font-size: 1.05rem; font-weight: 900; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--cyan);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .zone-pill {
+    font-size: 0.74rem; color: var(--muted); font-weight: 700;
+    background: rgba(255,255,255,0.06); padding: 3px 10px; border-radius: 99px;
+  }
+
+  .circuit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 12px;
+  }
+  .track-card {
+    position: relative;
+    background: var(--panel);
+    border: 2px solid rgba(148,163,184,0.18);
+    border-radius: 20px;
+    padding: 12px 12px 11px;
+    cursor: pointer;
+    transition: transform 0.14s, border-color 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+  }
+  .track-card:hover:not(.locked) {
+    transform: translateY(-3px);
+    border-color: var(--sky);
+    box-shadow: 0 10px 26px rgba(56,189,248,0.22);
+  }
+  .track-card:active:not(.locked) { transform: scale(0.97); }
+  .track-card.locked {
+    opacity: 0.44; cursor: not-allowed;
+    filter: saturate(0.35);
+  }
+  .track-card.next-up {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(255,208,0,0.22), 0 10px 28px rgba(255,208,0,0.22);
+  }
+  .track-card.mastered {
+    border-color: var(--green);
+    background: linear-gradient(160deg, rgba(20,52,58,0.9), rgba(18,32,66,0.9));
+  }
+  .track-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .track-num {
+    font-size: 1.55rem; font-weight: 900; color: #fff; line-height: 1;
+  }
+  .track-badge {
+    font-size: 0.68rem; font-weight: 900; padding: 3px 7px; border-radius: 99px;
+    text-transform: uppercase; letter-spacing: 0.8px;
+  }
+  .track-badge.next { background: var(--gold); color: #111; animation: popBeat 1.6s infinite; }
+  .track-badge.done { background: rgba(34,197,94,0.22); color: var(--green); border: 1px solid rgba(34,197,94,0.45); }
+  .track-badge.lock { background: rgba(255,255,255,0.1); color: var(--muted); }
+  @keyframes popBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  .track-vehicle-mini {
+    height: 54px; display: flex; align-items: center; justify-content: center;
+    margin: 4px 0;
+  }
+  .track-vehicle-mini svg { width: 120px; height: 54px; }
+  .track-card.locked .track-vehicle-mini svg { filter: brightness(0.15) contrast(1.5); opacity: 0.7; }
+  .track-hook { font-size: 0.8rem; font-weight: 700; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .track-tip { font-size: 0.72rem; color: var(--cyan); margin-top: 1px; }
+  .track-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .stage-dots { display: flex; gap: 4px; }
+  .stage-dot {
+    width: 10px; height: 6px; border-radius: 3px;
+    background: rgba(255,255,255,0.15);
+  }
+  .stage-dot.done { background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }
+  .stars-mini { font-size: 0.82rem; letter-spacing: 1px; }
+
+  /* === CARDS & PANELS === */
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+    backdrop-filter: blur(10px);
+  }
+  .section-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .section-title {
+    font-size: 1.55rem; font-weight: 900; margin: 0; color: var(--gold);
+  }
+
+  /* === MISSION HUB (4-STAGE SEQUENCE) === */
+  .mission-hero {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    background: linear-gradient(135deg, rgba(14,32,74,0.95), rgba(30,27,75,0.9));
+    border: 1.5px solid rgba(255,208,0,0.35);
+    border-radius: 22px; padding: 16px; margin-bottom: 16px;
+  }
+  .mission-vehicle-box {
+    width: 180px; text-align: center;
+    background: rgba(0,0,0,0.28); border-radius: 16px; padding: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .mission-vehicle-box.locked-veh svg { filter: brightness(0.18) drop-shadow(0 0 8px rgba(56,189,248,0.4)); }
+
+  .stage-list { display: flex; flex-direction: column; gap: 11px; }
+  .stage-card {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--panel);
+    border: 2px solid rgba(148,163,184,0.2);
+    border-radius: 18px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: transform 0.12s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .stage-card:hover { transform: translateX(3px); border-color: var(--sky); }
+  .stage-card:active { transform: scale(0.985); }
+  .stage-card.recommended {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, rgba(255,208,0,0.12), rgba(18,32,66,0.92));
+    box-shadow: 0 8px 24px rgba(255,208,0,0.16);
+  }
+  .stage-card.completed {
+    border-color: rgba(34,197,94,0.55);
+  }
+  .stage-num-badge {
+    width: 48px; height: 48px; flex-shrink: 0;
+    border-radius: 14px;
+    background: rgba(56,189,248,0.16);
+    border: 2px solid var(--sky);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.35rem; font-weight: 900; color: var(--sky);
+  }
+  .stage-card.recommended .stage-num-badge {
+    background: var(--gold); color: #111; border-color: #fff;
+  }
+  .stage-card.completed .stage-num-badge {
+    background: var(--green); color: #052e16; border-color: #86efac;
+  }
+  .stage-info { flex: 1; min-width: 0; }
+  .stage-title { font-size: 1.1rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .stage-desc { font-size: 0.88rem; color: var(--muted); margin-top: 3px; }
+  .stage-pill {
+    font-size: 0.68rem; font-weight: 900; padding: 2px 8px; border-radius: 99px;
+    text-transform: uppercase; letter-spacing: 0.8px;
+  }
+  .stage-pill.next { background: var(--gold); color: #111; }
+  .stage-pill.done { background: rgba(34,197,94,0.2); color: var(--green); }
+
+  /* === STAGE 1: HANGAR BUILD (GROUPS + ARRAY) === */
+  .tabs-bar {
+    display: flex; gap: 8px; margin-bottom: 14px;
+    background: rgba(0,0,0,0.25); padding: 5px; border-radius: 14px;
+  }
+  .tab-btn {
+    flex: 1; padding: 10px 12px; border: none; border-radius: 10px;
+    background: transparent; color: var(--muted);
+    font-weight: 800; font-size: 0.92rem; cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--sky), #2563eb);
+    color: #fff; box-shadow: 0 4px 12px rgba(37,99,235,0.35);
+  }
+
+  .bay-grid {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 12px;
+    margin: 14px 0;
+  }
+  .vehicle-bay {
+    background: rgba(255,255,255,0.05);
+    border: 2px dashed rgba(56,189,248,0.4);
+    border-radius: 18px;
+    padding: 12px 14px;
+    min-width: 118px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .vehicle-bay:hover { border-color: var(--gold); }
+  .vehicle-bay:active { transform: scale(0.95); }
+  .vehicle-bay.active {
+    background: linear-gradient(160deg, rgba(255,208,0,0.2), rgba(0,245,212,0.14));
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 22px rgba(255,208,0,0.28);
+    animation: pop 0.3s;
+  }
+  .bay-label { font-size: 0.78rem; font-weight: 800; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.7px; }
+  .vehicle-bay.active .bay-label { color: var(--gold); }
+  .part-dots {
+    display: grid; gap: 5px; justify-content: center; margin: 6px auto;
+  }
+  .part-chip {
+    width: 22px; height: 22px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 900;
+    background: rgba(56,189,248,0.25);
+    border: 1.5px solid rgba(56,189,248,0.6);
+    color: #fff;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .part-chip.split-b {
+    background: rgba(251,146,60,0.25);
+    border-color: rgba(251,146,60,0.75);
+  }
+  .vehicle-bay.active .part-chip {
+    background: var(--gold); color: #111; border-color: #fff;
+    transform: scale(1.06);
+  }
+  .vehicle-bay.active .part-chip.split-b {
+    background: var(--cyan); color: #052229; border-color: #fff;
+  }
+
+  .odometer {
+    background: #060d1f;
+    border: 2px solid rgba(0,245,212,0.45);
+    border-radius: 16px;
+    padding: 12px 16px;
+    text-align: center;
+    font-size: 1.35rem; font-weight: 900;
+    color: var(--cyan);
+    font-variant-numeric: tabular-nums;
+    margin: 12px 0;
+    box-shadow: inset 0 0 18px rgba(0,245,212,0.12);
+  }
+  .odometer .hl { color: var(--gold); font-size: 1.55rem; }
+
+  /* Squadron Array Builder */
+  .array-stage {
+    background: #071026;
+    border: 1.5px solid rgba(56,189,248,0.3);
+    border-radius: 18px;
+    padding: 14px;
+    text-align: center;
+  }
+  .array-rows-wrap {
+    display: inline-flex; flex-direction: column; gap: 5px;
+    margin: 10px auto; max-width: 100%; overflow-x: auto; padding: 6px;
+  }
+  .array-row {
+    display: flex; align-items: center; gap: 4px;
+    animation: slideInRow 0.26s ease-out;
+  }
+  @keyframes slideInRow {
+    from { opacity: 0; transform: translateX(-14px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .array-row-idx {
+    width: 28px; font-size: 0.78rem; font-weight: 800; color: var(--muted);
+    text-align: right; margin-right: 4px; font-variant-numeric: tabular-nums;
+  }
+  .array-cell {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: linear-gradient(135deg, #ffd000, #f59e0b);
+    color: #111; font-size: 0.85rem; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 0 #b45309;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .array-cell.split-b {
+    background: linear-gradient(135deg, #00f5d4, #0ea5e9);
+    color: #03212c; box-shadow: 0 2px 0 #0369a1;
+  }
+  .array-cell.ghost {
+    background: rgba(255,59,92,0.14);
+    border: 1.5px dashed var(--red);
+    color: var(--red); box-shadow: none;
+  }
+  .split-gap { width: 10px; }
+  .array-row-sum {
+    min-width: 44px; font-size: 0.86rem; font-weight: 900; color: var(--gold);
+    text-align: left; margin-left: 6px; font-variant-numeric: tabular-nums;
+  }
+  .split-readout {
+    display: inline-block; margin-top: 8px;
+    background: rgba(0,245,212,0.12);
+    border: 1px solid rgba(0,245,212,0.35);
+    border-radius: 12px; padding: 8px 14px;
+    font-size: 0.98rem; font-weight: 800; color: #e2e8f0;
+  }
+
+  /* === STAGE 2: TRICK LAB === */
+  .trick-panel {
+    background: #071026;
+    border: 1.5px solid rgba(255,208,0,0.35);
+    border-radius: 18px;
+    padding: 16px;
+    margin: 12px 0;
+    text-align: center;
+  }
+  .factor-picker {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 6px;
+    margin: 10px 0 14px;
+  }
+  .factor-chip {
+    min-width: 42px; height: 42px; border-radius: 11px;
+    border: 2px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06);
+    color: #fff; font-size: 1rem; font-weight: 800; cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .factor-chip.active {
+    background: var(--gold); color: #111; border-color: #fff;
+    transform: scale(1.08);
+  }
+  .jet-runway-10 {
+    display: flex; justify-content: center; align-items: flex-end;
+    gap: 5px; flex-wrap: wrap; min-height: 92px; margin: 12px 0;
+  }
+  .mini-jet-slot {
+    width: 42px; padding: 6px 2px; border-radius: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    cursor: pointer; text-align: center;
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), opacity 0.25s, border-color 0.2s;
+  }
+  .mini-jet-slot.tens { background: rgba(255,208,0,0.2); border-color: var(--gold); }
+  .mini-jet-slot.ones { background: rgba(0,245,212,0.2); border-color: var(--cyan); }
+  .mini-jet-slot.launched {
+    transform: translateY(-28px) scale(0.85);
+    opacity: 0.32; border-style: dashed; border-color: var(--red);
+  }
+  .gear-chain {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; flex-wrap: wrap; margin: 14px 0;
+  }
+  .gear-box {
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(56,189,248,0.35);
+    border-radius: 14px; padding: 10px 16px; min-width: 92px;
+    transition: transform 0.25s, background 0.25s, border-color 0.25s;
+  }
+  .gear-box.lit {
+    background: linear-gradient(135deg, rgba(255,208,0,0.25), rgba(0,245,212,0.2));
+    border-color: var(--gold); transform: scale(1.06);
+  }
+  .gear-arrow { font-size: 1.3rem; color: var(--cyan); font-weight: 900; }
+
+  .pit-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 12px; }
+  .pit-card {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(56,189,248,0.25);
+    border-radius: 16px; padding: 12px; text-align: center;
+  }
+  .pit-card.solved { border-color: var(--green); background: rgba(34,197,94,0.12); }
+  .pit-q { font-size: 1.4rem; font-weight: 900; margin-bottom: 4px; }
+  .pit-hint { font-size: 0.8rem; color: var(--cyan); margin-bottom: 8px; }
+  .pit-opts { display: flex; justify-content: center; gap: 6px; }
+  .pit-opt {
+    flex: 1; padding: 10px 6px; border-radius: 10px; border: none;
+    background: var(--panel-solid); color: #fff; font-weight: 800; font-size: 1.05rem;
+    cursor: pointer; border: 1.5px solid rgba(255,255,255,0.18);
+  }
+  .pit-opt.good { background: var(--green); color: #052e16; border-color: #fff; }
+  .pit-opt.bad { background: var(--red); color: #fff; animation: shake 0.3s; }
+
+  /* === CANVAS ARENAS (RUNWAY & RACE) === */
+  .canvas-frame {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid rgba(56,189,248,0.45);
+    background: #050a16;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+    margin-bottom: 12px;
+  }
+  .canvas-frame canvas {
+    display: block; width: 100%; height: 220px;
+    touch-action: manipulation;
+  }
+  .canvas-overlay-hud {
+    position: absolute; top: 8px; left: 10px; right: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    pointer-events: none; gap: 8px; flex-wrap: wrap;
+  }
+  .hud-chip {
+    background: rgba(6,11,24,0.78);
+    border: 1px solid rgba(56,189,248,0.4);
+    border-radius: 10px;
+    padding: 4px 10px;
+    font-size: 0.85rem; font-weight: 800;
+    color: #fff; font-variant-numeric: tabular-nums;
+    backdrop-filter: blur(4px);
+  }
+  .hud-chip.speed { color: var(--cyan); border-color: rgba(0,245,212,0.5); }
+  .hud-chip.streak { color: var(--gold); border-color: rgba(255,208,0,0.55); }
+
+  /* Runway Boost Strip */
+  .gate-strip {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+    margin: 10px 0;
+  }
+  .gate-pill {
+    min-width: 44px; padding: 8px 6px; border-radius: 10px;
+    background: rgba(255,255,255,0.07); color: var(--muted);
+    font-weight: 800; font-size: 0.98rem; text-align: center;
+    border: 2px solid transparent; cursor: pointer;
+    transition: transform 0.14s, background 0.14s;
+  }
+  .gate-pill.now {
+    background: var(--gold); color: #111; border-color: #fff;
+    transform: scale(1.16); box-shadow: 0 0 18px rgba(255,208,0,0.7);
+  }
+  .gate-pill.hit { background: var(--green); color: #052e16; }
+  .gate-pill.miss { background: rgba(255,59,92,0.35); color: #fecdd3; }
+
+  .boost-big-btn {
+    width: 100%; max-width: 360px;
+    padding: 18px 24px; font-size: 1.3rem; font-weight: 900;
+    border-radius: 18px; border: none;
+    background: linear-gradient(180deg, #ff6b35 0%, #e11d48 100%);
+    color: #fff; cursor: pointer;
+    box-shadow: 0 6px 0 #881337, 0 0 28px rgba(225,29,72,0.45);
+    transition: transform 0.06s;
+    letter-spacing: 1px;
+  }
+  .boost-big-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #881337; }
+  .boost-big-btn.hot {
+    background: linear-gradient(180deg, #ffe047 0%, #f97316 100%);
+    color: #111; box-shadow: 0 6px 0 #9a3412, 0 0 36px rgba(255,208,0,0.85);
+  }
+
+  /* === STAGE 4: RACE PRACTICE === */
+  .race-q-box {
+    text-align: center;
+    margin: 4px 0 10px;
+  }
+  .race-eq {
+    font-size: 3.1rem; font-weight: 900; letter-spacing: 3px;
+    line-height: 1.1;
+    text-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  }
+  .race-eq .op { color: var(--gold); }
+  .race-hint-bar {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin: 6px 0 10px; min-height: 26px; font-size: 0.92rem; color: var(--cyan);
+  }
+  .choices-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .choice-btn {
+    position: relative;
+    background: linear-gradient(180deg, #1d3468 0%, #132347 100%);
+    border: 2px solid rgba(56,189,248,0.35);
+    border-radius: 18px;
+    color: #fff; font-size: 1.85rem; font-weight: 900;
+    padding: 18px 10px; cursor: pointer;
+    box-shadow: 0 5px 0 #091229;
+    transition: transform 0.08s, background 0.15s, border-color 0.15s;
+    font-variant-numeric: tabular-nums;
+  }
+  .choice-btn .key-badge {
+    position: absolute; top: 8px; left: 10px;
+    font-size: 0.7rem; color: rgba(255,255,255,0.35); font-weight: 700;
+  }
+  .choice-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #091229; }
+  .choice-btn.correct {
+    background: linear-gradient(180deg, #4ade80, #16a34a);
+    color: #052e16; border-color: #fff; animation: pop 0.25s;
+  }
+  .choice-btn.wrong {
+    background: linear-gradient(180deg, #fb7185, #e11d48);
+    color: #fff; border-color: #fff; animation: shake 0.3s;
+  }
+  .choice-btn.reveal {
+    background: linear-gradient(180deg, #4ade80, #16a34a);
+    color: #052e16; border-color: #fff;
+  }
+  .choice-btn.disabled { pointer-events: none; }
+
+  .race-feedback {
+    min-height: 36px; text-align: center;
+    margin-top: 10px; font-size: 1rem; font-weight: 800;
+  }
+  .explainer-pill {
+    display: inline-block; margin-top: 4px;
+    background: rgba(255,208,0,0.14);
+    border: 1px solid rgba(255,208,0,0.45);
+    border-radius: 12px; padding: 6px 14px;
+    color: #fef08a; font-size: 0.92rem;
+  }
+
+  /* === HANGAR / GARAGE === */
+  .hangar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 12px;
+  }
+  .hangar-card {
+    background: var(--panel);
+    border: 2px solid rgba(148,163,184,0.2);
+    border-radius: 18px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.14s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .hangar-card:hover:not(.locked) { transform: translateY(-3px); border-color: var(--cyan); }
+  .hangar-card.equipped {
+    border-color: var(--gold);
+    background: linear-gradient(160deg, rgba(255,208,0,0.14), rgba(18,32,66,0.95));
+    box-shadow: 0 0 24px rgba(255,208,0,0.22);
+  }
+  .hangar-card.locked { opacity: 0.5; cursor: not-allowed; }
+  .hangar-card.locked svg { filter: brightness(0.12) contrast(1.4); }
+  .hangar-svg { height: 66px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+  .hangar-svg svg { width: 145px; height: 64px; }
+  .hangar-name { font-weight: 900; font-size: 0.95rem; color: #fff; }
+  .hangar-class { font-size: 0.72rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.8px; margin: 2px 0; }
+  .hangar-speed { font-size: 0.78rem; color: var(--gold); font-weight: 800; }
+
+  /* === LICENSE REWARD CARD === */
+  .license-card {
+    background: linear-gradient(135deg, #fde047 0%, #fb923c 50%, #f43f5e 100%);
+    color: #111827;
+    border-radius: 26px;
+    padding: 24px 20px;
+    text-align: center;
+    position: relative; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.55), inset 0 2px 0 rgba(255,255,255,0.65);
+    animation: heroIn 0.75s cubic-bezier(0.34,1.56,0.64,1);
+    max-width: 520px; margin: 12px auto;
+  }
+  .license-card.boss {
+    background: linear-gradient(135deg, #facc15 0%, #ec4899 48%, #7c3aed 100%);
+    color: #fff;
+  }
+  .license-card::before {
+    content: ""; position: absolute; top: -60%; left: -60%; width: 220%; height: 220%;
+    background: conic-gradient(from 0deg, transparent 0deg, rgba(255,255,255,0.28) 24deg, transparent 48deg);
+    animation: spinSlow 6s linear infinite; pointer-events: none;
+  }
+  @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .license-inner { position: relative; z-index: 1; }
+  .license-kicker { font-size: 0.8rem; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; opacity: 0.85; }
+  .license-title { font-size: 1.8rem; font-weight: 900; margin: 4px 0; letter-spacing: 1px; }
+  .license-veh-stage {
+    background: rgba(10,16,35,0.85);
+    border-radius: 18px; padding: 12px; margin: 12px auto;
+    border: 2px solid rgba(255,255,255,0.35);
+    max-width: 300px;
+  }
+  .license-veh-stage svg { width: 210px; height: 92px; }
+  .license-trick-box {
+    background: rgba(255,255,255,0.75); color: #111;
+    border-radius: 12px; padding: 8px 12px; font-weight: 800; font-size: 0.95rem;
+    margin: 10px 0;
+  }
+  .license-meta { font-size: 0.92rem; font-weight: 700; margin-top: 8px; }
+
+  /* === MODAL (SETTINGS) === */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(4, 8, 20, 0.78);
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+    backdrop-filter: blur(6px);
+  }
+  .modal-box {
+    width: 100%; max-width: 440px;
+    background: #101d3c;
+    border: 2px solid rgba(56,189,248,0.4);
+    border-radius: 22px; padding: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+  }
+  .setting-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+    gap: 12px;
+  }
+  .toggle-switch {
+    width: 52px; height: 30px; border-radius: 99px;
+    background: rgba(255,255,255,0.16); border: none; cursor: pointer;
+    position: relative; transition: background 0.2s; flex-shrink: 0;
+  }
+  .toggle-switch::after {
+    content: ""; position: absolute; top: 4px; left: 4px;
+    width: 22px; height: 22px; border-radius: 50%; background: #fff;
+    transition: transform 0.2s;
+  }
+  .toggle-switch.on { background: var(--green); }
+  .toggle-switch.on::after { transform: translateX(22px); }
+
+  /* === CONFETTI & ANIMATIONS === */
+  @keyframes pop { 0%{transform:scale(1)} 45%{transform:scale(1.12)} 100%{transform:scale(1)} }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+  @keyframes heroIn { 0%{transform:scale(0.45) rotate(-8deg);opacity:0} 100%{transform:scale(1) rotate(0);opacity:1} }
+
+  .confetti {
+    position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden;
+  }
+  .confetti span {
+    position: absolute; width: 10px; height: 10px; top: -12px; border-radius: 2px;
+    animation: fall 1.9s linear forwards;
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(108vh) rotate(720deg); opacity: 0.65; }
+  }
+
+  /* === PRINT === */
+  @media print {
+    @page { margin: 0.5in; }
+    body { background: #fff !important; }
+    body::before { display: none !important; }
+    body * { visibility: hidden; }
+    #reward, #reward * { visibility: visible; }
+    #reward { position: absolute; left: 0; top: 0; width: 100%; padding: 16px; }
+    #reward .row, #reward button { display: none !important; }
+    .license-card {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      animation: none !important; box-shadow: 0 0 0 4px #111 !important;
+    }
+    .license-card::before { display: none !important; }
+  }
+
+  @media (max-width: 540px) {
+    .brand-title { font-size: 1.45rem; }
+    .race-eq { font-size: 2.35rem; }
+    .choice-btn { font-size: 1.55rem; padding: 15px 8px; }
+    .canvas-frame canvas { height: 185px; }
+    .circuit-grid { grid-template-columns: repeat(2, 1fr); }
+    .array-cell { width: 22px; height: 22px; font-size: 0.72rem; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ====== PERSISTENT TOP PILOT BAR ====== -->
+  <header class="topbar">
+    <div class="pilot-pill" onclick="changeName()" title="Tap to change pilot name">
+      <div class="pilot-avatar" id="pilotAvatar">🏎️</div>
+      <div>
+        <div class="pilot-name" id="greetingName">Ace Pilot</div>
+        <div class="pilot-rank" id="pilotRank">Rookie Driver • ⭐ 0</div>
+      </div>
+    </div>
+    <div class="hud-actions">
+      <button class="icon-btn accent" onclick="openHangar()" id="hangarBtn">🏁 Hangar <span id="hangarCount">2/15</span></button>
+      <button class="icon-btn" onclick="toggleSfx()" id="sfxToggleBtn" title="Toggle Sound FX">🔊</button>
+      <button class="icon-btn" onclick="toggleVoice()" id="voiceToggleBtn" title="Toggle Voice">🗣️</button>
+      <button class="icon-btn" onclick="openSettings()" title="Parent & Settings">⚙️</button>
+    </div>
+  </header>
+
+  <!-- ====== HOME: WORLD CIRCUIT & SKY MAP ====== -->
+  <section id="home">
+    <div class="hero-banner">
+      <div class="hero-top">
+        <div>
+          <h1 class="brand-title">⚡ TURBO & SKY MATH ACADEMY</h1>
+          <p class="brand-sub">Master multiplication tables to unlock supersonic jets & racecars!</p>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-vehicle-wrap" id="homeVehicleSvg" onclick="revActiveVehicle()" title="Tap to rev engine!"></div>
+        <div class="hero-vehicle-meta">
+          <div class="vehicle-tag" id="homeVehicleClass">STREET RACER</div>
+          <div class="vehicle-name-big" id="homeVehicleName">Nitro GT</div>
+          <div class="vehicle-stats-mini">
+            <span>Top Speed: <strong id="homeVehicleSpeed">320 km/h</strong></span>
+            <span>Garage: <strong id="homeGarageStat">2 / 15</strong></span>
+          </div>
+          <div class="hero-cta-row">
+            <button class="btn big" id="nextMissionCta" onclick="launchRecommendedMission()">🚀 Start Next Mission</button>
+            <button class="btn secondary" onclick="openHangar()">🔧 Switch Car / Jet</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="bossWrap"></div>
+    <div id="zonesWrap"></div>
+  </section>
+
+  <!-- ====== HANGAR & GARAGE ====== -->
+  <section id="hangar" class="hidden">
+    <div class="section-head">
+      <h2 class="section-title">🏎️ Garage & Sky Hangar ✈️</h2>
+      <button class="btn secondary" onclick="goHome()">← Back to Map</button>
+    </div>
+    <p style="color:var(--muted); margin:-6px 0 14px; font-size:0.94rem;">
+      Tap any unlocked Car or Aircraft to equip it for races & runway runs! Master tables to unlock all 15 machines.
+    </p>
+    <div class="hangar-grid" id="hangarGrid"></div>
+  </section>
+
+  <!-- ====== TABLE MISSION HUB (4-STAGE SEQUENCE) ====== -->
+  <section id="missionHub" class="hidden">
+    <div class="section-head">
+      <h2 class="section-title" id="hubTitle">Mission ×2</h2>
+      <button class="btn secondary" onclick="goHome()">← World Map</button>
+    </div>
+
+    <div class="mission-hero">
+      <div class="mission-vehicle-box" id="hubVehicleBox">
+        <div id="hubVehicleSvg"></div>
+        <div style="font-size:0.78rem; font-weight:800; color:var(--gold); margin-top:4px;" id="hubVehicleLabel">Unlockable</div>
+      </div>
+      <div style="flex:1; min-width:220px;">
+        <div class="vehicle-tag" id="hubZoneTag">ROOKIE RUNWAY</div>
+        <div style="font-size:1.3rem; font-weight:900; margin-bottom:4px;" id="hubHookTitle">Twin-Turbo Doubling</div>
+        <div style="color:#cbd5e1; font-size:0.95rem; line-height:1.45;" id="hubHookDesc"></div>
+        <div style="margin-top:8px; font-size:0.95rem;" id="hubStarsRow"></div>
+      </div>
+    </div>
+
+    <div class="stage-list" id="stageList"></div>
+  </section>
+
+  <!-- ====== STAGE 1: HANGAR BUILD (GROUPS + ARRAY) ====== -->
+  <section id="stage1" class="hidden">
+    <div class="section-head">
+      <h2 class="section-title" id="s1Title">1. Hangar Build</h2>
+      <button class="btn secondary" onclick="openMissionHub(currentTable)">← Mission Hub</button>
+    </div>
+    <div class="tabs-bar">
+      <button class="tab-btn active" id="s1TabA" onclick="switchS1Tab('groups')">Part A: Vehicle Groups</button>
+      <button class="tab-btn" id="s1TabB" onclick="switchS1Tab('array')">Part B: Squadron Builder</button>
+    </div>
+    <div class="card" id="s1GroupsPane"></div>
+    <div class="card hidden" id="s1ArrayPane"></div>
+    <div class="row">
+      <button class="btn secondary" onclick="openMissionHub(currentTable)">← Mission Hub</button>
+      <button class="btn big cyan" id="s1NextStageBtn" onclick="completeStage1AndContinue()">Next: Mechanic's Trick Lab →</button>
+    </div>
+  </section>
+
+  <!-- ====== STAGE 2: MECHANIC'S TRICK LAB ====== -->
+  <section id="stage2" class="hidden">
+    <div class="section-head">
+      <h2 class="section-title" id="s2Title">2. Secret Mechanic's Trick</h2>
+      <button class="btn secondary" onclick="openMissionHub(currentTable)">← Mission Hub</button>
+    </div>
+    <div class="card" id="s2Body"></div>
+    <div class="row">
+      <button class="btn secondary" onclick="openMissionHub(currentTable)">← Mission Hub</button>
+      <button class="btn big cyan" id="s2NextStageBtn" onclick="startStage3(currentTable)">Next: Turbo Boost Runway →</button>
+    </div>
+  </section>
+
+  <!-- ====== STAGE 3: TURBO BOOST RUNWAY (SKIP COUNT + RHYTHM) ====== -->
+  <section id="stage3" class="hidden">
+    <div class="section-head">
+      <h2 class="section-title" id="s3Title">3. Turbo Boost Runway</h2>
+      <button class="btn secondary" onclick="openMissionHub(currentTable)">← Mission Hub</button>
+    </div>
+    <div class="card">
+      <div class="canvas-frame">
+        <canvas id="runwayCanvas" width="760" height="220"></canvas>
+        <div class="canvas-overlay-hud">
+          <div class="hud-chip speed" id="s3SpeedHud">⚡ 120 km/h</div>
+          <div class="hud-chip streak" id="s3ComboHud">🔥 Combo: 0</div>
+          <div class="hud-chip" id="s3HitsHud">🎯 0 / 11</div>
+        </div>
+      </div>
+
+      <div class="gate-strip" id="s3GateStrip"></div>
+
+      <div class="row" style="margin: 10px 0 8px;">
+        <button class="icon-btn accent" id="bpmSlow" onclick="setRunwayBpm(65, this)">🐢 Cruise</button>
+        <button class="icon-btn" id="bpmMed" onclick="setRunwayBpm(90, this)">🏎️ Turbo</button>
+        <button class="icon-btn" id="bpmFast" onclick="setRunwayBpm(115, this)">✈️ Supersonic</button>
+      </div>
+
+      <div class="row" id="s3ActionControls">
+        <button class="btn cyan" id="s3ListenBtn" onclick="startRunwayAutopilot()">🎧 Autopilot Flyby (Listen)</button>
+        <button class="btn big" id="s3PlayBtn" onclick="startRunwayPilot()">🔥 Launch Pilot Boost Run!</button>
+      </div>
+
+      <div class="row hidden" id="s3BoostBtnWrap" style="margin-top:12px;">
+        <button class="boost-big-btn" id="s3BoostBtn" onpointerdown="triggerRunwayBoost()">🔥 HIT NITRO BOOST! (Space)</button>
+      </div>
+
+      <div id="s3Feedback" style="text-align:center; font-weight:800; color:var(--gold); min-height:26px; margin-top:8px;"></div>
+    </div>
+
+    <div class="row">
+      <button class="btn secondary" onclick="openMissionHub(currentTable)">← Mission Hub</button>
+      <button class="btn big green" onclick="startStage4(currentTable)">Next: Supersonic Race 🏁 →</button>
+    </div>
+  </section>
+
+  <!-- ====== STAGE 4: SUPERSONIC RACE / SKY DOGFIGHT ====== -->
+  <section id="stage4" class="hidden">
+    <div class="section-head">
+      <h2 class="section-title" id="s4Title">🏁 Supersonic Race</h2>
+      <div style="display:flex; gap:6px;">
+        <button class="icon-btn" id="hintToggleBtn" onclick="toggleRaceHint()">💡 Radar: ON</button>
+        <button class="btn secondary" style="padding:8px 14px; font-size:0.88rem;" onclick="exitRace()">← Exit</button>
+      </div>
+    </div>
+
+    <div class="canvas-frame">
+      <canvas id="raceCanvas" width="760" height="220"></canvas>
+      <div class="canvas-overlay-hud">
+        <div class="hud-chip speed" id="raceSpeedHud">⚡ 180 km/h</div>
+        <div class="hud-chip streak" id="raceStreakHud">🔥 Streak: 0</div>
+        <div class="hud-chip" id="raceProgressHud">🏁 Q 1 / 10</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding: 14px 16px;">
+      <div class="race-q-box">
+        <div class="race-eq">
+          <span id="qA">4</span> <span class="op">×</span> <span id="qB">3</span> <span class="op">=</span> <span style="color:var(--cyan)">?</span>
+        </div>
+        <div class="race-hint-bar" id="qHint"></div>
+      </div>
+
+      <div class="choices-grid" id="choicesGrid"></div>
+      <div class="race-feedback" id="raceFeedback"></div>
+    </div>
+  </section>
+
+  <!-- ====== RACE RESULTS / PODIUM ====== -->
+  <section id="results" class="hidden">
+    <div class="card" style="text-align:center; padding: 24px 18px;">
+      <h2 class="section-title" id="resHeading" style="font-size:1.85rem; margin-bottom:6px;">🏁 Checkered Flag!</h2>
+      <p style="color:var(--muted); margin:0 0 12px;" id="resSub">Great racing, pilot!</p>
+      <div style="font-size:2.8rem; letter-spacing:8px; margin:8px 0;" id="resStars">⭐⭐⭐</div>
+      <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin:14px 0;">
+        <div class="hud-chip" style="padding:10px 16px; font-size:1rem;">🎯 Score: <strong id="resScore" style="color:var(--gold)">10/10</strong></div>
+        <div class="hud-chip speed" style="padding:10px 16px; font-size:1rem;">⚡ Top Speed: <strong id="resTopSpeed">Mach 2.1</strong></div>
+        <div class="hud-chip streak" style="padding:10px 16px; font-size:1rem;">🔥 Best Streak: <strong id="resStreak">8</strong></div>
+      </div>
+      <div id="resUnlockTease" style="margin:12px 0;"></div>
+      <div class="row">
+        <button class="btn big" id="resAgainBtn" onclick="raceAgain()">🏁 Race Again</button>
+        <button class="btn cyan" id="resCardBtn" onclick="showReward(false)">🏆 View Pilot Card</button>
+        <button class="btn secondary" onclick="goHome()">World Map</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PRINTABLE ACE LICENSE & VEHICLE UNLOCK CARD ====== -->
+  <section id="reward" class="hidden">
+    <h2 class="section-title" style="text-align:center; font-size:1.75rem; margin-bottom:4px;" id="rewardHeading">🎉 New Machine Unlocked! 🎉</h2>
+    <p style="text-align:center; color:var(--cyan); margin:0 0 10px; font-weight:700;" id="rewardSub">Added to your Garage & Hangar!</p>
+
+    <div class="license-card" id="licenseCard">
+      <div class="license-inner">
+        <div class="license-kicker" id="licKicker">TURBO & SKY ACADEMY • OFFICIAL LICENSE</div>
+        <div class="license-title" id="licTitle">MASTER OF ×4</div>
+        <div class="license-veh-stage" id="licVehicleSvg"></div>
+        <div style="font-size:1.25rem; font-weight:900;" id="licVehicleName">Apex Formula-4</div>
+        <div class="license-trick-box" id="licTrick">Secret Trick: Double, then double!</div>
+        <div style="font-size:1.7rem; letter-spacing:6px; margin:6px 0;" id="licStars">⭐⭐⭐</div>
+        <div class="license-meta">
+          Awarded to <strong id="licPilot">Ace Pilot</strong> • <span id="licSpeed">Top Speed: 370 km/h</span>
+        </div>
+        <div style="font-size:0.78rem; opacity:0.8; margin-top:4px;" id="licDate"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <button class="btn big green" id="equipUnlockedBtn" onclick="equipRewardVehicle()">🚀 Drive / Fly This Machine!</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="rewardNextBtn" onclick="afterRewardNext()">Next Mission →</button>
+      <button class="btn secondary" onclick="window.print()">🖨️ Print License</button>
+      <button class="btn secondary" onclick="goHome()">World Map</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- ====== SETTINGS MODAL ====== -->
+<div class="modal-backdrop hidden" id="settingsModal" onclick="if(event.target===this) closeSettings()">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="margin:0; color:var(--gold); font-size:1.25rem;">⚙️ Cockpit & Parent Settings</h3>
+      <button class="icon-btn" onclick="closeSettings()">✕</button>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div style="font-weight:800;">🔓 Free-Unlock All Tracks (Parent Mode)</div>
+        <div style="font-size:0.8rem; color:var(--muted);">Let him jump into any table (×1 to ×12) anytime</div>
+      </div>
+      <button class="toggle-switch" id="setFreeUnlock" onclick="toggleSetting('freeUnlock')"></button>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div style="font-weight:800;">🔊 Engine & Boost Sound FX</div>
+        <div style="font-size:0.8rem; color:var(--muted);">Vroom, jet afterburners, sonic booms & synth notes</div>
+      </div>
+      <button class="toggle-switch" id="setSfx" onclick="toggleSetting('sfx')"></button>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div style="font-weight:800;">🗣️ Voice Coach Narration</div>
+        <div style="font-size:0.8rem; color:var(--muted);">Reads skip-counting & hints aloud</div>
+      </div>
+      <button class="toggle-switch" id="setVoice" onclick="toggleSetting('voice')"></button>
+    </div>
+
+    <div class="setting-row" style="border-bottom:none;">
+      <div>
+        <div style="font-weight:800;">👨‍✈️ Pilot Callsign</div>
+        <div style="font-size:0.8rem; color:var(--muted);" id="setNamePreview">Ace Pilot</div>
+      </div>
+      <button class="btn secondary" style="padding:8px 14px; font-size:0.88rem;" onclick="changeName()">Rename</button>
+    </div>
+
+    <div class="row" style="margin-top:14px; justify-content:space-between;">
+      <button class="btn red" style="padding:10px 14px; font-size:0.86rem;" onclick="resetProgress()">🔄 Reset All Progress</button>
+      <button class="btn cyan" style="padding:10px 18px;" onclick="closeSettings()">Done</button>
+    </div>
+  </div>
+</div>
+
+<div id="confetti" class="confetti"></div>
+
+<script>
+// ============================================================================
+// 1. CUSTOM SVG VEHICLES REGISTRY (15 CARS & AIRCRAFTS — ZERO EXTERNAL ASSETS)
+// ============================================================================
+let _svgUid = 0;
+function svgVehicle(id) {
+  const specs = {
+    starter_car: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_sc" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff4d6d"/><stop offset="100%" stop-color="#b91c3a"/></linearGradient>
+        <linearGradient id="g_gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+      </defs>
+      <ellipse cx="110" cy="84" rx="82" ry="8" fill="#000" opacity="0.45"/>
+      <path d="M18 68 L28 52 L64 46 L94 28 L152 28 L182 48 L206 54 L208 72 L18 72 Z" fill="url(#g_sc)" stroke="#ffd000" stroke-width="2"/>
+      <path d="M16 44 L36 44 L30 52 L14 52 Z" fill="#ffd000"/>
+      <path d="M96 33 L146 33 L170 48 L78 48 Z" fill="url(#g_gl)" stroke="#e0f2fe" stroke-width="1.5"/>
+      <rect x="46" y="55" width="128" height="5" rx="2.5" fill="#ffd000"/>
+      <ellipse cx="204" cy="59" rx="5" ry="3.5" fill="#fef08a"/>
+      <rect x="14" y="60" width="8" height="5" rx="2" fill="#fb923c"/>
+      <circle cx="62" cy="72" r="15" fill="#111827" stroke="#64748b" stroke-width="3"/><circle cx="62" cy="72" r="6" fill="#ffd000"/>
+      <circle cx="164" cy="72" r="15" fill="#111827" stroke="#64748b" stroke-width="3"/><circle cx="164" cy="72" r="6" fill="#ffd000"/>
+    </svg>`,
+
+    starter_jet: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_sj" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+        <linearGradient id="g_fl" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ff3b5c" stop-opacity="0"/><stop offset="60%" stop-color="#fb923c"/><stop offset="100%" stop-color="#fef08a"/></linearGradient>
+      </defs>
+      <path d="M4 52 L36 44 L36 60 Z" fill="url(#g_fl)"/>
+      <path d="M52 42 L34 16 L66 16 L84 42 Z" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.5"/>
+      <path d="M36 52 L70 38 L158 40 L212 53 L158 64 L66 64 Z" fill="url(#g_sj)" stroke="#e0f2fe" stroke-width="1.8"/>
+      <path d="M98 42 L78 82 L116 82 L144 58 Z" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.5"/>
+      <ellipse cx="146" cy="43" rx="24" ry="7" fill="#ffd000" stroke="#fff" stroke-width="1.5"/>
+      <path d="M74 53 L166 53" stroke="#00f5d4" stroke-width="3" stroke-linecap="round"/>
+    </svg>`,
+
+    v_2: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g_v2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#ea580c"/></linearGradient></defs>
+      <path d="M6 40 L34 35 L34 45 Z" fill="#38bdf8"/><path d="M6 66 L34 61 L34 71 Z" fill="#38bdf8"/>
+      <rect x="34" y="34" width="66" height="12" rx="6" fill="#334155" stroke="#fde047" stroke-width="1.5"/>
+      <rect x="34" y="60" width="66" height="12" rx="6" fill="#334155" stroke="#fde047" stroke-width="1.5"/>
+      <path d="M64 52 L106 38 L212 52 L106 68 Z" fill="url(#g_v2)" stroke="#fff" stroke-width="1.8"/>
+      <path d="M92 22 L124 22 L134 84 L102 84 Z" fill="#f59e0b" opacity="0.88" stroke="#fef08a" stroke-width="1.5"/>
+      <ellipse cx="152" cy="52" rx="20" ry="7" fill="#00f5d4" stroke="#fff" stroke-width="1.5"/>
+    </svg>`,
+
+    v_10: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g_v10" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#84cc16"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+      <ellipse cx="112" cy="84" rx="90" ry="7" fill="#000" opacity="0.45"/>
+      <path d="M2 58 L26 48 L26 68 Z" fill="#fb923c"/>
+      <path d="M24 38 L44 38 L40 54 L22 54 Z" fill="#facc15"/>
+      <path d="M26 54 L86 44 L212 62 L212 72 L26 72 Z" fill="url(#g_v10)" stroke="#fff" stroke-width="1.8"/>
+      <ellipse cx="78" cy="48" rx="18" ry="8" fill="#0f172a" stroke="#00f5d4" stroke-width="2"/>
+      <text x="115" y="66" fill="#04222b" font-size="13" font-weight="900" font-family="sans-serif">MACH 10</text>
+      <circle cx="48" cy="70" r="19" fill="#0f172a" stroke="#a3e635" stroke-width="3.5"/><circle cx="48" cy="70" r="7" fill="#facc15"/>
+      <circle cx="192" cy="74" r="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><circle cx="192" cy="74" r="4" fill="#fff"/>
+    </svg>`,
+
+    v_5: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g_v5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#dc2626"/></linearGradient></defs>
+      <rect x="44" y="14" width="150" height="5" rx="2.5" fill="#e2e8f0"/>
+      <rect x="115" y="18" width="8" height="16" fill="#94a3b8"/>
+      <path d="M22 44 L94 46 L94 56 L26 56 Z" fill="#b91c1c"/>
+      <circle cx="22" cy="48" r="13" fill="none" stroke="#ffd000" stroke-width="3"/>
+      <line x1="22" y1="35" x2="22" y2="61" stroke="#fff" stroke-width="2.5"/>
+      <path d="M80 34 C105 26 168 30 188 52 C194 60 186 72 162 72 L90 72 C76 72 72 44 80 34 Z" fill="url(#g_v5)" stroke="#ffd000" stroke-width="2"/>
+      <path d="M132 36 C158 36 176 46 182 58 L132 58 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+      <line x1="94" y1="72" x2="94" y2="84" stroke="#cbd5e1" stroke-width="3"/><line x1="158" y1="72" x2="158" y2="84" stroke="#cbd5e1" stroke-width="3"/>
+      <line x1="78" y1="85" x2="180" y2="85" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+    </svg>`,
+
+    v_1: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g_v1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#f8fafc"/></linearGradient></defs>
+      <path d="M4 54 L34 47 L34 61 Z" fill="#f97316"/>
+      <path d="M38 48 L28 16 L54 16 L70 46 Z" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
+      <path d="M34 54 L72 42 L156 44 L214 55 L154 65 L34 62 Z" fill="url(#g_v1)" stroke="#ef4444" stroke-width="2"/>
+      <path d="M98 54 L76 80 L114 80 L138 60 Z" fill="#94a3b8" stroke="#fff" stroke-width="1.5"/>
+      <ellipse cx="148" cy="45" rx="22" ry="6.5" fill="#fbbf24" stroke="#fff" stroke-width="1.5"/>
+      <polygon points="104,50 112,55 104,60" fill="#ef4444"/>
+    </svg>`,
+
+    v_4: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g_v4" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/></linearGradient></defs>
+      <ellipse cx="110" cy="84" rx="88" ry="7" fill="#000" opacity="0.45"/>
+      <path d="M16 34 L42 34 L38 56 L18 56 Z" fill="#ffd000" stroke="#fff" stroke-width="1.5"/>
+      <path d="M24 54 L68 48 L108 38 L142 46 L204 60 L206 72 L24 72 Z" fill="url(#g_v4)" stroke="#ffd000" stroke-width="1.8"/>
+      <path d="M188 58 L214 58 L212 72 L188 72 Z" fill="#ffd000"/>
+      <circle cx="106" cy="46" r="8" fill="#fff"/><path d="M100 44 L114 44 L112 50 L100 50 Z" fill="#0ea5e9"/>
+      <circle cx="52" cy="70" r="17" fill="#0f172a" stroke="#94a3b8" stroke-width="3.5"/><circle cx="52" cy="70" r="6" fill="#ef4444"/>
+      <circle cx="170" cy="71" r="16" fill="#0f172a" stroke="#94a3b8" stroke-width="3.5"/><circle cx="170" cy="71" r="6" fill="#ef4444"/>
+    </svg>`,
+
+    v_9: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g_v9" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>
+      <path d="M8 54 L36 48 L36 60 Z" fill="#00f5d4" opacity="0.8"/>
+      <polygon points="34,54 78,24 126,38 214,56 124,70 74,80" fill="url(#g_v9)" stroke="#00f5d4" stroke-width="2"/>
+      <polygon points="104,40 148,44 166,54 114,54" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>
+      <polyline points="56,54 118,54 196,56" fill="none" stroke="#00f5d4" stroke-width="2" opacity="0.7"/>
+    </svg>`,
+
+    v_3: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g_v3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#ffffff"/></linearGradient></defs>
+      <path d="M4 58 L32 52 L32 64 Z" fill="#38bdf8"/>
+      <path d="M36 52 L24 22 L46 22 L66 50 Z" fill="#2563eb"/>
+      <path d="M30 56 L160 46 L216 62 L156 64 L30 64 Z" fill="url(#g_v3)" stroke="#38bdf8" stroke-width="1.8"/>
+      <path d="M58 58 L148 56 L92 84 L48 76 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+      <line x1="72" y1="56" x2="168" y2="54" stroke="#ef4444" stroke-width="3"/>
+    </svg>`,
+
+    v_6: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g_v6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22c55e"/><stop offset="100%" stop-color="#15803d"/></linearGradient></defs>
+      <ellipse cx="110" cy="88" rx="92" ry="6" fill="#000" opacity="0.45"/>
+      <path d="M22 52 L22 36 L86 36 L108 18 L156 18 L174 38 L202 42 L202 60 L22 60 Z" fill="url(#g_v6)" stroke="#ffd000" stroke-width="2"/>
+      <path d="M112 23 L152 23 L166 38 L104 38 Z" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="48" cy="70" r="18" fill="#0f172a" stroke="#64748b" stroke-width="4"/><circle cx="48" cy="70" r="6" fill="#ffd000"/>
+      <circle cx="110" cy="70" r="18" fill="#0f172a" stroke="#64748b" stroke-width="4"/><circle cx="110" cy="70" r="6" fill="#ffd000"/>
+      <circle cx="172" cy="70" r="18" fill="#0f172a" stroke="#64748b" stroke-width="4"/><circle cx="172" cy="70" r="6" fill="#ffd000"/>
+    </svg>`,
+
+    v_8: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g_v8" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#ec4899"/></linearGradient></defs>
+      <ellipse cx="112" cy="84" rx="88" ry="7" fill="#000" opacity="0.45"/>
+      <path d="M16 66 L36 46 L86 34 L148 34 L196 52 L210 62 L208 72 L16 72 Z" fill="url(#g_v8)" stroke="#00f5d4" stroke-width="2"/>
+      <path d="M90 38 L142 38 L172 52 L72 52 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+      <rect x="44" y="54" width="46" height="6" rx="3" fill="#00f5d4"/>
+      <circle cx="58" cy="72" r="15" fill="#0f172a" stroke="#00f5d4" stroke-width="3"/><circle cx="58" cy="72" r="6" fill="#a855f7"/>
+      <circle cx="168" cy="72" r="15" fill="#0f172a" stroke="#00f5d4" stroke-width="3"/><circle cx="168" cy="72" r="6" fill="#a855f7"/>
+    </svg>`,
+
+    v_7: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g_v7" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#020617"/></linearGradient></defs>
+      <path d="M2 42 L34 37 L34 47 Z" fill="#f97316"/><path d="M2 66 L34 61 L34 71 Z" fill="#f97316"/>
+      <path d="M32 54 L80 42 L176 46 L216 54 L176 62 L80 66 Z" fill="url(#g_v7)" stroke="#f97316" stroke-width="1.8"/>
+      <ellipse cx="78" cy="42" rx="32" ry="7" fill="#0f172a" stroke="#fb923c" stroke-width="1.6"/>
+      <ellipse cx="78" cy="66" rx="32" ry="7" fill="#0f172a" stroke="#fb923c" stroke-width="1.6"/>
+      <ellipse cx="162" cy="51" rx="16" ry="4.5" fill="#fb923c" stroke="#fef08a" stroke-width="1.2"/>
+    </svg>`,
+
+    v_11: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g_v11" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+      <path d="M2 58 L32 46 L32 70 Z" fill="#facc15"/>
+      <path d="M28 48 L48 24 L66 48 Z" fill="#ef4444"/>
+      <path d="M28 50 L176 48 L214 60 L176 72 L28 70 Z" fill="url(#g_v11)" stroke="#fff" stroke-width="2"/>
+      <line x1="40" y1="56" x2="190" y2="56" stroke="#fff" stroke-width="3"/><line x1="40" y1="62" x2="190" y2="62" stroke="#ffd000" stroke-width="3"/>
+      <circle cx="64" cy="74" r="11" fill="#0f172a" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="168" cy="74" r="11" fill="#0f172a" stroke="#fff" stroke-width="2.5"/>
+    </svg>`,
+
+    v_12: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g_v12" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient></defs>
+      <path d="M2 54 L36 42 L36 66 Z" fill="#fb923c"/>
+      <path d="M40 48 L26 14 L54 14 L76 48 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+      <path d="M36 44 L164 42 C196 42 212 52 214 58 C212 66 192 70 162 70 L36 70 Z" fill="url(#g_v12)" stroke="#0f172a" stroke-width="2"/>
+      <path d="M62 64 L148 64 L92 86 L46 78 Z" fill="#0f172a" stroke="#ffd000" stroke-width="1.5"/>
+      <path d="M164 46 L184 50 L182 58 L162 56 Z" fill="#0f172a" stroke="#00f5d4" stroke-width="1.5"/>
+      <text x="86" y="60" fill="#0f172a" font-size="11" font-weight="900" font-family="sans-serif">V12 ORBIT</text>
+    </svg>`,
+
+    v_boss: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_vb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ec4899"/></linearGradient>
+      </defs>
+      <path d="M0 52 L40 38 L40 66 Z" fill="#00f5d4"/>
+      <path d="M44 46 L24 12 L68 18 L92 44 Z" fill="#f59e0b" stroke="#fff" stroke-width="1.8"/>
+      <path d="M36 52 L84 36 L166 40 L218 52 L166 66 L84 68 Z" fill="url(#g_vb)" stroke="#fff" stroke-width="2"/>
+      <path d="M96 56 L68 88 L118 86 L154 62 Z" fill="#ec4899" stroke="#fef08a" stroke-width="1.8"/>
+      <ellipse cx="154" cy="46" rx="22" ry="7" fill="#00f5d4" stroke="#fff" stroke-width="1.8"/>
+    </svg>`
+  };
+  const raw = specs[id] || specs.starter_car;
+  const uid = ++_svgUid;
+  return raw
+    .replace(/id="(g_[^"]+)"/g, (_, m) => `id="${m}_${uid}"`)
+    .replace(/url\(#(g_[^)]+)\)/g, (_, m) => `url(#${m}_${uid})`);
+}
+
+const VEHICLES = [
+  { id: 'starter_car', name: 'Nitro GT', type: 'car', cls: 'Street Supercar', speed: '320 km/h', maxNum: 320, unit: 'km/h', unlock: 'starter' },
+  { id: 'starter_jet', name: 'Sky-Dart F-22', type: 'air', cls: 'Starter Fighter', speed: 'Mach 1.8', maxNum: 1.8, unit: 'Mach', unlock: 'starter' },
+  { id: 'v_2',  name: 'Twin-Turbo Lightning', type: 'air', cls: 'Twin-Boom Jet', speed: 'Mach 2.0', maxNum: 2.0, unit: 'Mach', unlock: 2 },
+  { id: 'v_10', name: 'Mach-10 Dragster', type: 'car', cls: 'Jet Dragster', speed: '540 km/h', maxNum: 540, unit: 'km/h', unlock: 10 },
+  { id: 'v_5',  name: 'Valkyrie 5-Blade', type: 'air', cls: 'Stealth Chopper', speed: '410 km/h', maxNum: 410, unit: 'km/h', unlock: 5 },
+  { id: 'v_1',  name: 'Solo Ace F-16', type: 'air', cls: 'Single-Engine Ace', speed: 'Mach 2.1', maxNum: 2.1, unit: 'Mach', unlock: 1 },
+  { id: 'v_4',  name: 'Apex Formula-4', type: 'car', cls: 'Grand Prix F1', speed: '375 km/h', maxNum: 375, unit: 'km/h', unlock: 4 },
+  { id: 'v_9',  name: 'Nighthawk F-117', type: 'air', cls: 'Stealth Jet', speed: 'Mach 1.9', maxNum: 1.9, unit: 'Mach', unlock: 9 },
+  { id: 'v_3',  name: 'Concorde Tri-Jet', type: 'air', cls: 'Delta Supersonic', speed: 'Mach 2.2', maxNum: 2.2, unit: 'Mach', unlock: 3 },
+  { id: 'v_6',  name: 'Titan 6×6 Crusher', type: 'car', cls: 'Monster Truck', speed: '260 km/h', maxNum: 260, unit: 'km/h', unlock: 6 },
+  { id: 'v_8',  name: 'Venom V8 Hypercar', type: 'car', cls: 'V8 Hypercar', speed: '460 km/h', maxNum: 460, unit: 'km/h', unlock: 8 },
+  { id: 'v_7',  name: 'SR-71 Blackbird', type: 'air', cls: 'Mach-3 Spy Jet', speed: 'Mach 3.3', maxNum: 3.3, unit: 'Mach', unlock: 7 },
+  { id: 'v_11', name: 'Sonic Rocket Sled', type: 'car', cls: 'Land-Speed Rocket', speed: 'Mach 1.2', maxNum: 1.2, unit: 'Mach', unlock: 11 },
+  { id: 'v_12', name: 'Starfire V12 Shuttle', type: 'air', cls: 'Orbital Spaceplane', speed: 'Mach 9.5', maxNum: 9.5, unit: 'Mach', unlock: 12 },
+  { id: 'v_boss', name: 'Golden Hyper-Phoenix', type: 'air', cls: 'Legend Hypersonic', speed: 'Mach 12.0', maxNum: 12.0, unit: 'Mach', unlock: 'boss' }
+];
+
+// Cache SVG -> Canvas Image objects for crisp 60fps Canvas drawing
+const _vehImgCache = {};
+function getVehicleImage(id) {
+  if (_vehImgCache[id]) return _vehImgCache[id];
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgVehicle(id));
+  _vehImgCache[id] = img;
+  return img;
+}
+VEHICLES.forEach(v => getVehicleImage(v.id));
+
+// ============================================================================
+// 2. PEDAGOGICAL SEQUENCING & INTUITIVE VEHICLE-MATH METAPHORS
+// ============================================================================
+const ZONES = [
+  { id: 'z1', name: 'Zone 1: Rookie Runway', desc: 'Fastest wins to launch your career', tables: [2, 10, 5, 1] },
+  { id: 'z2', name: 'Zone 2: Pro Pit Lane', desc: 'Smart shortcuts for wheels & stealth jets', tables: [4, 9, 3] },
+  { id: 'z3', name: 'Zone 3: Supersonic Squadron', desc: 'Split big engines into easy pieces', tables: [6, 8, 7] },
+  { id: 'z4', name: 'Zone 4: Mach Legends', desc: 'Rocket-speed mastery to 12', tables: [11, 12] }
+];
+const TABLE_ORDER = [2, 10, 5, 1, 4, 9, 3, 6, 8, 7, 11, 12];
+const RACE_QUESTIONS = 10;
+const BOSS_QUESTIONS = 15;
+
+const TABLE_INFO = {
+  2:  { vehicleId: 'v_2', unitName: 'twin engines', unitIcon: '⚡', hookTitle: 'Twin-Engine Doubling',
+        hookDesc: 'Every Twin-Turbo Jet has 2 engines. Multiplying by 2 just doubles the number!',
+        tip: 'Double it!', trickName: 'Twin-Turbo Doubling',
+        trickExplain: 'Add the number to itself — two identical engines working side by side!',
+        split: null, hint: n => `${n} + ${n} (double ${n})` },
+  10: { vehicleId: 'v_10', unitName: 'nitro cells', unitIcon: '🔋', hookTitle: 'Mach-10 Zero Booster',
+        hookDesc: 'Each Dragster pack holds 10 nitro cells. Multiply by 10 by welding a 0 onto the end!',
+        tip: 'Weld a 0!', trickName: 'Mach-10 Zero Booster',
+        trickExplain: 'To multiply any number by 10, strap a glowing 0 booster to the back!',
+        split: null, hint: n => `${n} with a 0 → ${n}0` },
+  5:  { vehicleId: 'v_5', unitName: 'rotor blades', unitIcon: '🚁', hookTitle: '5-Blade Chopper Count',
+        hookDesc: 'Each Valkyrie Chopper spins 5 rotor blades. Answers ALWAYS end in 5 or 0!',
+        tip: 'Ends in 5 or 0', trickName: '5-Blade Rhythm',
+        trickExplain: 'Count by 5s: 5, 10, 15, 20… Even × 5 ends in 0; Odd × 5 ends in 5!',
+        split: null, hint: n => `count by 5s (${n} times) — ends in ${n % 2 === 0 ? '0' : '5'}` },
+  1:  { vehicleId: 'v_1', unitName: 'solo pilot', unitIcon: '✈️', hookTitle: 'Solo Ace Mirror',
+        hookDesc: '1 pilot per fighter jet — multiplying by 1 keeps the number exactly the same!',
+        tip: 'Stays itself!', trickName: 'Solo Cockpit Mirror',
+        trickExplain: 'Anything × 1 stays unchanged. 1 group of N is just N!',
+        split: null, hint: n => `${n} stays ${n}` },
+  4:  { vehicleId: 'v_4', unitName: 'racing wheels', unitIcon: '🛞', hookTitle: '4-Wheel Formula Shift',
+        hookDesc: 'Every Formula car has 4 wheels (2 front + 2 rear). Shift ×2, then ×2 again!',
+        tip: 'Double × 2', trickName: 'Double-Double Gearbox',
+        trickExplain: '4 is 2 + 2. Shift Gear 1 to double it, then Gear 2 to double it again!',
+        split: { a: 2, b: 2, labelA: '2 front', labelB: '2 rear' },
+        hint: n => `double ${n} (${n*2}), then double again` },
+  9:  { vehicleId: 'v_9', unitName: 'stealth jets', unitIcon: '▲', hookTitle: '10-Minus-1 Stealth Trick',
+        hookDesc: '9 is just 10 minus 1! Launch 1 jet off a 10-jet runway, or do (10 × N) − N!',
+        tip: '10× minus 1×', trickName: '10-Jet Runway Trick',
+        trickExplain: 'Launch jet #N from a 10-jet runway: jets on the left = tens, jets on the right = ones!',
+        split: { a: 10, b: -1, labelA: '10 runway', labelB: '−1 launched' },
+        hint: n => `(${n}×10) − ${n} = ${n*10} − ${n}` },
+  3:  { vehicleId: 'v_3', unitName: 'delta jets', unitIcon: '🔺', hookTitle: '3-Jet Delta Formation',
+        hookDesc: '3 Concorde jets fly in a triangle! Add the number three times (or double + 1 more)!',
+        tip: 'Double + 1 more', trickName: 'Delta Wing Tripler',
+        trickExplain: 'Triple it: double the number (2×N), then add 1 more N!',
+        split: { a: 2, b: 1, labelA: '2 wingmen', labelB: '1 lead' },
+        hint: n => `(${n}×2) + ${n} = ${n*2} + ${n}` },
+  6:  { vehicleId: 'v_6', unitName: 'monster tires', unitIcon: '🛞', hookTitle: '6×6 Twin-Delta Power',
+        hookDesc: 'A 6×6 Monster Truck has 3 tires on the left + 3 on the right! Double your ×3 answer!',
+        tip: 'Double ×3', trickName: 'Twin-Delta Doubler',
+        trickExplain: '6 is two 3s (3 + 3). Find 3 × N, then double it!',
+        split: { a: 3, b: 3, labelA: '3 left', labelB: '3 right' },
+        hint: n => `(3×${n}) doubled = ${3*n} + ${3*n}` },
+  8:  { vehicleId: 'v_8', unitName: 'V8 pistons', unitIcon: '⚙️', hookTitle: 'V8 Triple-Turbo',
+        hookDesc: 'A V8 Hypercar has 2 banks of 4 pistons! Double three times: ×2 → ×4 → ×8!',
+        tip: 'Double 3 times', trickName: 'V8 Triple-Double',
+        trickExplain: '8 is 2 × 2 × 2. Hit Turbo 3 times: double, double, double!',
+        split: { a: 4, b: 4, labelA: '4 left bank', labelB: '4 right bank' },
+        hint: n => `${n} → ${n*2} → ${n*4} → double!` },
+  7:  { vehicleId: 'v_7', unitName: 'Blackbird squad', unitIcon: '🚀', hookTitle: 'Blackbird 5 + 2 Split',
+        hookDesc: '7 is easy when you split it into 5 gold jets + 2 cyan wingmen! (5×N) + (2×N)!',
+        tip: '5× plus 2×', trickName: '5 + 2 Squadron Split',
+        trickExplain: 'Never guess ×7! Split into two easy tables you already know: (5 × N) + (2 × N)!',
+        split: { a: 5, b: 2, labelA: '5 gold squad', labelB: '2 cyan wingmen' },
+        hint: n => `(5×${n}) + (2×${n}) = ${5*n} + ${2*n}` },
+  11: { vehicleId: 'v_11', unitName: 'rocket boosters', unitIcon: '🔥', hookTitle: 'Twin Racing Stripes',
+        hookDesc: 'From 1 to 9, multiplying by 11 just paints the digit twice like twin racing stripes!',
+        tip: 'Twin digits!', trickName: 'Twin Stripe Stamper',
+        trickExplain: 'For 1–9: repeat the digit (11×6 = 66). For 10+: do (10×N) + N!',
+        split: { a: 10, b: 1, labelA: '10×', labelB: '+1×' },
+        hint: n => n <= 9 ? `repeat ${n} → ${n}${n}` : `(10×${n}) + ${n}` },
+  12: { vehicleId: 'v_12', unitName: 'V12 thrusters', unitIcon: '🛸', hookTitle: 'V12 Orbital Split',
+        hookDesc: 'A V12 Space Shuttle fires 10 main thrusters + 2 side boosters: (10×N) + (2×N)!',
+        tip: '10× plus 2×', trickName: 'V12 10 + 2 Split',
+        trickExplain: 'Split 12 into 10 + 2! Multiply by 10, add double the number — blast off!',
+        split: { a: 10, b: 2, labelA: '10 main', labelB: '2 boosters' },
+        hint: n => `(10×${n}) + (2×${n}) = ${10*n} + ${2*n}` }
+};
+
+// ============================================================================
+// 3. PROCEDURAL WEB AUDIO ENGINE (ENGINES, AFTERBURNER, SONIC BOOM, VOICE)
+// ============================================================================
+let _audioCtx = null;
+function getAC() {
+  if (!_audioCtx) {
+    try { _audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch { return null; }
+  }
+  if (_audioCtx.state === 'suspended') _audioCtx.resume().catch(() => {});
+  return _audioCtx;
+}
+function tone(freq, dur = 0.14, type = 'sine', vol = 0.2, when = 0) {
+  if (!settings.sfx) return;
+  const ctx = getAC(); if (!ctx) return;
+  const t = ctx.currentTime + when;
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = type; osc.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  osc.connect(g).connect(ctx.destination);
+  osc.start(t); osc.stop(t + dur + 0.02);
+}
+function sfxTap() { tone(880, 0.045, 'sine', 0.1); }
+function sfxReveal() { tone(523, 0.08, 'triangle', 0.18); tone(784, 0.12, 'triangle', 0.2, 0.07); }
+function sfxCorrect() {
+  tone(523, 0.09, 'triangle', 0.2);
+  tone(659, 0.09, 'triangle', 0.22, 0.08);
+  tone(880, 0.2, 'triangle', 0.24, 0.16);
+}
+function sfxWrong() {
+  if (!settings.sfx) return;
+  const ctx = getAC(); if (!ctx) return;
+  const t = ctx.currentTime;
+  const osc = ctx.createOscillator(), g = ctx.createGain();
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(160, t);
+  osc.frequency.exponentialRampToValueAtTime(85, t + 0.28);
+  g.gain.setValueAtTime(0.11, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+  osc.connect(g).connect(ctx.destination);
+  osc.start(t); osc.stop(t + 0.3);
+}
+function sfxRev(isAir = false) {
+  if (!settings.sfx) return;
+  const ctx = getAC(); if (!ctx) return;
+  const t = ctx.currentTime;
+  if (isAir) {
+    // Jet turbine + afterburner whoosh
+    const bufSize = ctx.sampleRate * 0.45;
+    const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+    const noise = ctx.createBufferSource(); noise.buffer = buf;
+    const filt = ctx.createBiquadFilter(); filt.type = 'bandpass';
+    filt.frequency.setValueAtTime(300, t);
+    filt.frequency.exponentialRampToValueAtTime(2400, t + 0.38);
+    filt.Q.value = 1.6;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.02, t);
+    g.gain.linearRampToValueAtTime(0.18, t + 0.12);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+    noise.connect(filt).connect(g).connect(ctx.destination);
+    noise.start(t); noise.stop(t + 0.46);
+    // Turbine whine
+    const osc = ctx.createOscillator(), og = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(420, t);
+    osc.frequency.exponentialRampToValueAtTime(1250, t + 0.35);
+    og.gain.setValueAtTime(0.07, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+    osc.connect(og).connect(ctx.destination);
+    osc.start(t); osc.stop(t + 0.42);
+  } else {
+    // Muscle / Formula Vroom!
+    const osc = ctx.createOscillator(), osc2 = ctx.createOscillator();
+    const filt = ctx.createBiquadFilter(), g = ctx.createGain();
+    osc.type = 'sawtooth'; osc2.type = 'triangle';
+    osc.frequency.setValueAtTime(75, t);
+    osc.frequency.exponentialRampToValueAtTime(240, t + 0.18);
+    osc.frequency.exponentialRampToValueAtTime(140, t + 0.4);
+    osc2.frequency.setValueAtTime(150, t);
+    osc2.frequency.exponentialRampToValueAtTime(480, t + 0.18);
+    osc2.frequency.exponentialRampToValueAtTime(280, t + 0.4);
+    filt.type = 'lowpass'; filt.frequency.setValueAtTime(900, t);
+    g.gain.setValueAtTime(0.16, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+    osc.connect(filt); osc2.connect(filt); filt.connect(g).connect(ctx.destination);
+    osc.start(t); osc2.start(t); osc.stop(t + 0.44); osc2.stop(t + 0.44);
+  }
+}
+function sfxSonicBoom() {
+  if (!settings.sfx) return;
+  const ctx = getAC(); if (!ctx) return;
+  const t = ctx.currentTime;
+  const osc = ctx.createOscillator(), g = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(190, t);
+  osc.frequency.exponentialRampToValueAtTime(34, t + 0.32);
+  g.gain.setValueAtTime(0.35, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+  osc.connect(g).connect(ctx.destination);
+  osc.start(t); osc.stop(t + 0.36);
+  tone(1046, 0.16, 'triangle', 0.15, 0.05);
+}
+function sfxFanfare() {
+  const notes = [523, 659, 784, 1047, 784, 1047, 1319];
+  notes.forEach((n, i) => tone(n, 0.24, 'triangle', 0.24, i * 0.13));
+}
+const PENTATONIC = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3, 784.0, 880.0, 1046.5, 1174.7, 1318.5];
+function sfxBoostGate(i) {
+  const f = PENTATONIC[Math.min(i, PENTATONIC.length - 1)];
+  tone(f, 0.26, 'triangle', 0.24);
+  tone(f * 1.5, 0.14, 'sine', 0.1, 0.04);
+  tone(90, 0.07, 'sine', 0.25);
+}
+
+// Voice Coach (SpeechSynthesis)
+let _voice = null;
+function refreshVoice() {
+  if (!window.speechSynthesis) return;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return;
+  const prefs = [/Google US English/i, /Microsoft Aria/i, /Microsoft Jenny/i, /Samantha/i, /Daniel/i];
+  for (const re of prefs) {
+    const v = voices.find(x => re.test(x.name) && x.lang.startsWith('en'));
+    if (v) { _voice = v; return; }
+  }
+  _voice = voices.find(x => x.lang.startsWith('en')) || voices[0];
+}
+if (window.speechSynthesis) {
+  window.speechSynthesis.onvoiceschanged = refreshVoice;
+  refreshVoice();
+}
+function speak(text, opts = {}) {
+  if (!settings.voice || !window.speechSynthesis) return Promise.resolve();
+  return new Promise(resolve => {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = opts.rate ?? 0.98;
+      u.pitch = opts.pitch ?? 1.06;
+      if (_voice) u.voice = _voice;
+      u.onend = resolve; u.onerror = resolve;
+      window.speechSynthesis.speak(u);
+    } catch { resolve(); }
+  });
+}
+function speakStop() {
+  if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch {} }
+}
+
+// ============================================================================
+// 4. PERSISTENT STATE (BACKWARDS-COMPATIBLE WITH ORIGINAL localStorage)
+// ============================================================================
+let progress = loadJSON('mathHeroesProgress', {});
+let heroName = localStorage.getItem('mathHeroesName') || '';
+let settings = Object.assign(
+  { sfx: true, voice: true, freeUnlock: false, raceHint: true, selectedVehicle: 'starter_car' },
+  loadJSON('mathHeroesTurboSettings', {})
+);
+
+let currentTable = 2;
+let bossMode = false;
+let _lastRewardVehicleId = 'v_2';
+
+function loadJSON(key, fallback) {
+  try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return v || fallback; }
+  catch { return fallback; }
+}
+function saveProgress() {
+  localStorage.setItem('mathHeroesProgress', JSON.stringify(progress));
+}
+function saveSettings() {
+  localStorage.setItem('mathHeroesTurboSettings', JSON.stringify(settings));
+}
+function getActiveVehicle() {
+  return VEHICLES.find(v => v.id === settings.selectedVehicle) || VEHICLES[0];
+}
+function isVehicleUnlocked(veh) {
+  if (veh.unlock === 'starter') return true;
+  if (settings.freeUnlock) return true;
+  if (veh.unlock === 'boss') return (progress.boss?.stars || 0) >= 1;
+  const p = progress[veh.unlock];
+  return !!(p?.learned || (p?.stars || 0) >= 1);
+}
+function isTableUnlocked(table) {
+  if (settings.freeUnlock) return true;
+  const idx = TABLE_ORDER.indexOf(table);
+  if (idx <= 0) return true;
+  const prev = TABLE_ORDER[idx - 1];
+  return !!(progress[prev]?.learned || (progress[prev]?.stars || 0) >= 1);
+}
+function getStageDone(table, stageNum) {
+  const p = progress[table];
+  if (!p) return false;
+  if (p.stages && p.stages[stageNum]) return true;
+  if (stageNum <= 3 && p.learned) return true;
+  if (stageNum === 4 && (p.stars || 0) >= 1) return true;
+  return false;
+}
+function markStageDone(table, stageNum) {
+  if (!progress[table]) progress[table] = {};
+  if (!progress[table].stages) progress[table].stages = {};
+  progress[table].stages[stageNum] = true;
+  if (stageNum >= 3) {
+    progress[table].learned = true;
+    if (!progress[table].learnedDate) progress[table].learnedDate = new Date().toISOString().slice(0, 10);
+  }
+  saveProgress();
+}
+function getRecommendedTable() {
+  for (const t of TABLE_ORDER) {
+    if (isTableUnlocked(t) && (progress[t]?.stars || 0) < 1) return t;
+  }
+  for (const t of TABLE_ORDER) {
+    if (isTableUnlocked(t) && (progress[t]?.stars || 0) < 3) return t;
+  }
+  return TABLE_ORDER[0];
+}
+function totalStars() {
+  let s = progress.boss?.stars || 0;
+  TABLE_ORDER.forEach(t => s += (progress[t]?.stars || 0));
+  return s;
+}
+function getPilotRank(stars) {
+  if (stars >= 36) return 'Mach Legend Commander';
+  if (stars >= 24) return 'Supersonic Wing Ace';
+  if (stars >= 14) return 'Turbo Squad Captain';
+  if (stars >= 6)  return 'Pro Test Pilot';
+  return 'Rookie Racer';
+}
+
+// ============================================================================
+// 5. TOPBAR, HOME MAP & GARAGE/HANGAR
+// ============================================================================
+function renderTopbar() {
+  const veh = getActiveVehicle();
+  const stars = totalStars();
+  const unlockedCount = VEHICLES.filter(isVehicleUnlocked).length;
+  document.getElementById('pilotAvatar').textContent = veh.type === 'air' ? '✈️' : '🏎️';
+  document.getElementById('greetingName').textContent = heroName || 'Ace Pilot';
+  document.getElementById('pilotRank').textContent = `${getPilotRank(stars)} • ⭐ ${stars}`;
+  document.getElementById('hangarCount').textContent = `${unlockedCount}/${VEHICLES.length}`;
+  document.getElementById('sfxToggleBtn').textContent = settings.sfx ? '🔊' : '🔇';
+  document.getElementById('sfxToggleBtn').classList.toggle('muted', !settings.sfx);
+  document.getElementById('voiceToggleBtn').textContent = settings.voice ? '🗣️' : '🤫';
+  document.getElementById('voiceToggleBtn').classList.toggle('muted', !settings.voice);
+}
+
+function renderHome() {
+  renderTopbar();
+  const veh = getActiveVehicle();
+  const unlockedCount = VEHICLES.filter(isVehicleUnlocked).length;
+  document.getElementById('homeVehicleSvg').innerHTML = svgVehicle(veh.id);
+  document.getElementById('homeVehicleClass').textContent = (veh.type === 'air' ? '✈️ AIRCRAFT • ' : '🏎️ RACECAR • ') + veh.cls;
+  document.getElementById('homeVehicleName').textContent = veh.name;
+  document.getElementById('homeVehicleSpeed').textContent = veh.speed;
+  document.getElementById('homeGarageStat').textContent = `${unlockedCount} / ${VEHICLES.length}`;
+
+  const rec = getRecommendedTable();
+  const recInfo = TABLE_INFO[rec];
+  document.getElementById('nextMissionCta').textContent = `🚀 Mission ×${rec}: ${recInfo.tip}`;
+
+  // Boss banner
+  const masteredCount = TABLE_ORDER.filter(t => (progress[t]?.stars || 0) >= 1).length;
+  const bossWrap = document.getElementById('bossWrap');
+  if (masteredCount >= 2 || settings.freeUnlock) {
+    const bs = progress.boss?.stars || 0;
+    const bScore = progress.boss?.bestScore || 0;
+    bossWrap.innerHTML = `
+      <div class="boss-banner" onclick="startBoss()">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div style="width:110px;">${svgVehicle('v_boss')}</div>
+          <div>
+            <div style="font-size:0.74rem; font-weight:900; color:var(--gold); letter-spacing:2px;">SUPERSONIC FINALE</div>
+            <div style="font-size:1.3rem; font-weight:900;">🏆 GRAND PRIX BOSS RACE</div>
+            <div style="font-size:0.86rem; color:#fde68a;">${BOSS_QUESTIONS} mixed questions • Unlock the Golden Hyper-Phoenix!</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:1.25rem; letter-spacing:3px;">${'⭐'.repeat(bs)}${'☆'.repeat(3 - bs)}</div>
+          <div style="font-size:0.78rem; color:#fef08a; margin-top:2px;">${bScore > 0 ? `Best: ${bScore}/${BOSS_QUESTIONS}` : 'Tap to Launch →'}</div>
+        </div>
+      </div>`;
+  } else {
+    bossWrap.innerHTML = '';
+  }
+
+  // Zones & Track Cards
+  const zonesWrap = document.getElementById('zonesWrap');
+  zonesWrap.innerHTML = '';
+  ZONES.forEach(z => {
+    const doneInZone = z.tables.filter(t => (progress[t]?.stars || 0) >= 1).length;
+    const block = document.createElement('div');
+    block.className = 'zone-block';
+    block.innerHTML = `
+      <div class="zone-header">
+        <div class="zone-title">🏁 ${z.name}</div>
+        <div class="zone-pill">${doneInZone}/${z.tables.length} Won • ${z.desc}</div>
+      </div>
+      <div class="circuit-grid" id="grid_${z.id}"></div>
+    `;
+    zonesWrap.appendChild(block);
+
+    const grid = block.querySelector(`#grid_${z.id}`);
+    z.tables.forEach(t => {
+      const info = TABLE_INFO[t];
+      const unlocked = isTableUnlocked(t);
+      const stars = progress[t]?.stars || 0;
+      const isNext = (t === rec);
+      const vehObj = VEHICLES.find(v => v.id === info.vehicleId);
+      const dots = [1, 2, 3, 4].map(s => `<span class="stage-dot ${getStageDone(t, s) ? 'done' : ''}"></span>`).join('');
+      const badge = !unlocked
+        ? `<span class="track-badge lock">🔒 LOCKED</span>`
+        : stars >= 1
+          ? `<span class="track-badge done">✓ WON</span>`
+          : isNext
+            ? `<span class="track-badge next">NEXT!</span>`
+            : `<span class="track-badge lock">OPEN</span>`;
+
+      const card = document.createElement('div');
+      card.className = 'track-card'
+        + (unlocked ? '' : ' locked')
+        + (isNext ? ' next-up' : '')
+        + (stars >= 1 ? ' mastered' : '');
+      card.innerHTML = `
+        <div class="track-top">
+          <div class="track-num">×${t}</div>
+          ${badge}
+        </div>
+        <div class="track-vehicle-mini">${svgVehicle(info.vehicleId)}</div>
+        <div class="track-hook">${vehObj ? vehObj.name : info.hookTitle}</div>
+        <div class="track-tip">${unlocked ? info.tip : 'Beat previous track'}</div>
+        <div class="track-footer">
+          <div class="stage-dots" title="4 Mission Stages">${dots}</div>
+          <div class="stars-mini">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+        </div>
+      `;
+      if (unlocked) card.onclick = () => { sfxTap(); openMissionHub(t); };
+      grid.appendChild(card);
+    });
+  });
+}
+
+function revActiveVehicle() {
+  const veh = getActiveVehicle();
+  sfxRev(veh.type === 'air');
+  const el = document.getElementById('homeVehicleSvg');
+  el.style.transform = 'translateX(14px) scale(1.06)';
+  setTimeout(() => { el.style.transform = ''; }, 240);
+}
+
+function launchRecommendedMission() {
+  sfxTap();
+  const rec = getRecommendedTable();
+  openMissionHub(rec);
+}
+
+function openHangar() {
+  sfxTap();
+  const grid = document.getElementById('hangarGrid');
+  grid.innerHTML = '';
+  VEHICLES.forEach(v => {
+    const unlocked = isVehicleUnlocked(v);
+    const equipped = settings.selectedVehicle === v.id;
+    const reqText = v.unlock === 'starter' ? 'Starter Machine'
+      : v.unlock === 'boss' ? 'Beat Boss Grand Prix'
+      : `Complete ×${v.unlock} Mission`;
+    const card = document.createElement('div');
+    card.className = 'hangar-card' + (unlocked ? '' : ' locked') + (equipped ? ' equipped' : '');
+    card.innerHTML = `
+      <div class="hangar-svg">${svgVehicle(v.id)}</div>
+      <div class="hangar-name">${unlocked ? v.name : '??? Locked'}</div>
+      <div class="hangar-class">${v.type === 'air' ? '✈️' : '🏎️'} ${v.cls}</div>
+      <div class="hangar-speed">${unlocked ? '⚡ ' + v.speed : '🔒 ' + reqText}</div>
+      <div style="margin-top:8px; font-size:0.78rem; font-weight:800; color:${equipped ? 'var(--gold)' : 'var(--muted)'};">
+        ${equipped ? '✅ EQUIPPED' : (unlocked ? 'Tap to Equip' : 'Locked')}
+      </div>
+    `;
+    if (unlocked) {
+      card.onclick = () => {
+        settings.selectedVehicle = v.id;
+        saveSettings();
+        sfxRev(v.type === 'air');
+        renderTopbar();
+        openHangar();
+      };
+    }
+    grid.appendChild(card);
+  });
+  showSection('hangar');
+}
+
+// ============================================================================
+// 6. TABLE MISSION HUB (GUIDED 1 -> 2 -> 3 -> 4 SEQUENCE)
+// ============================================================================
+function openMissionHub(table) {
+  currentTable = table;
+  bossMode = false;
+  const info = TABLE_INFO[table];
+  const veh = VEHICLES.find(v => v.id === info.vehicleId);
+  const vehUnlocked = isVehicleUnlocked(veh);
+  const stars = progress[table]?.stars || 0;
+  const zone = ZONES.find(z => z.tables.includes(table));
+
+  document.getElementById('hubTitle').textContent = `Mission ×${table}`;
+  document.getElementById('hubZoneTag').textContent = zone ? zone.name : 'MISSION';
+  document.getElementById('hubHookTitle').textContent = info.hookTitle;
+  document.getElementById('hubHookDesc').textContent = info.hookDesc;
+  document.getElementById('hubStarsRow').innerHTML =
+    `Race Stars: <span style="letter-spacing:3px;">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</span>`;
+
+  const box = document.getElementById('hubVehicleBox');
+  box.classList.toggle('locked-veh', !vehUnlocked);
+  document.getElementById('hubVehicleSvg').innerHTML = svgVehicle(veh.id);
+  document.getElementById('hubVehicleLabel').textContent = vehUnlocked ? `✓ ${veh.name}` : `🔒 Win: ${veh.name}`;
+
+  const d1 = getStageDone(table, 1);
+  const d2 = getStageDone(table, 2);
+  const d3 = getStageDone(table, 3);
+  const d4 = getStageDone(table, 4);
+  const nextStage = !d1 ? 1 : !d2 ? 2 : !d3 ? 3 : 4;
+
+  const stages = [
+    { num: 1, title: 'Hangar Build — See It!', desc: `Tap ${info.unitName} & stack squadrons to see how ×${table} grows.`, done: d1, fn: () => startStage1(table) },
+    { num: 2, title: `Mechanic's Trick — ${info.trickName}`, desc: info.trickExplain, done: d2, fn: () => startStage2(table) },
+    { num: 3, title: 'Turbo Boost Runway — Skip Count!', desc: `Blast through ×${table} speed gates to the beat!`, done: d3, fn: () => startStage3(table) },
+    { num: 4, title: `Supersonic Race — Win ${veh.name}!`, desc: `10-question live speed race against a rival to earn ⭐ & unlock the machine!`, done: d4, fn: () => startStage4(table) }
+  ];
+
+  const list = document.getElementById('stageList');
+  list.innerHTML = '';
+  stages.forEach(s => {
+    const isRec = (s.num === nextStage);
+    const el = document.createElement('div');
+    el.className = 'stage-card' + (isRec ? ' recommended' : '') + (s.done ? ' completed' : '');
+    el.innerHTML = `
+      <div class="stage-num-badge">${s.done ? '✓' : s.num}</div>
+      <div class="stage-info">
+        <div class="stage-title">
+          <span>${s.title}</span>
+          ${isRec ? '<span class="stage-pill next">NEXT STEP</span>' : (s.done ? '<span class="stage-pill done">DONE</span>' : '')}
+        </div>
+        <div class="stage-desc">${s.desc}</div>
+      </div>
+      <div style="font-size:1.3rem; color:var(--gold); font-weight:900;">→</div>
+    `;
+    el.onclick = () => { sfxTap(); s.fn(); };
+    list.appendChild(el);
+  });
+
+  showSection('missionHub');
+}
+
+// ============================================================================
+// 7. STAGE 1: HANGAR BUILD (VEHICLE GROUPS + SPLIT-VISION SQUADRON ARRAY)
+// ============================================================================
+let _s1Rows = 3;
+let _s1ShowSplit = true;
+let _s1GroupsCounted = 0;
+
+function startStage1(table) {
+  currentTable = table;
+  const info = TABLE_INFO[table];
+  document.getElementById('s1Title').textContent = `1. Hangar Build — ×${table}`;
+  _s1Rows = 3;
+  _s1ShowSplit = !!info.split;
+  _s1GroupsCounted = 0;
+
+  renderS1Groups(table);
+  renderS1Array(table);
+  switchS1Tab('groups');
+  showSection('stage1');
+  speak(`Hangar build for times ${table}! Tap each bay to count ${info.unitName}.`);
+}
+
+function switchS1Tab(which) {
+  sfxTap();
+  document.getElementById('s1TabA').classList.toggle('active', which === 'groups');
+  document.getElementById('s1TabB').classList.toggle('active', which === 'array');
+  document.getElementById('s1GroupsPane').classList.toggle('hidden', which !== 'groups');
+  document.getElementById('s1ArrayPane').classList.toggle('hidden', which !== 'array');
+}
+
+function renderS1Groups(t) {
+  const info = TABLE_INFO[t];
+  const pane = document.getElementById('s1GroupsPane');
+  const groupCount = 4;
+  pane.innerHTML = `
+    <div style="text-align:center;">
+      <div class="vehicle-tag">MEANING OF ×${t}</div>
+      <h3 style="margin:6px 0 4px; font-size:1.25rem;">Each bay has <span style="color:var(--gold)">${t} ${info.unitName}</span>!</h3>
+      <p style="color:var(--muted); margin:0 0 10px; font-size:0.92rem;">Tap each bay one by one to rev it up and count the total.</p>
+    </div>
+    <div class="bay-grid" id="s1BayGrid"></div>
+    <div class="odometer" id="s1Odometer">Tap Bay 1 to start counting!</div>
+    <div class="row" id="s1GroupNextWrap">
+      <button class="btn cyan" onclick="switchS1Tab('array')">Try Part B: Squadron Builder →</button>
+    </div>
+  `;
+
+  const grid = document.getElementById('s1BayGrid');
+  let counted = 0;
+  const splitA = info.split && info.split.b > 0 ? info.split.a : t;
+  const cols = Math.min(t, 5);
+
+  for (let b = 1; b <= groupCount; b++) {
+    const bay = document.createElement('div');
+    bay.className = 'vehicle-bay';
+    let chipsHtml = '';
+    for (let i = 0; i < t; i++) {
+      const isB = (info.split && info.split.b > 0 && i >= splitA);
+      chipsHtml += `<div class="part-chip ${isB ? 'split-b' : ''}">${info.unitIcon}</div>`;
+    }
+    bay.innerHTML = `
+      <div class="bay-label">Bay ${b} (+${t})</div>
+      <div class="part-dots" style="grid-template-columns: repeat(${cols}, 22px);">${chipsHtml}</div>
+    `;
+    bay.onclick = () => {
+      if (bay.classList.contains('active')) return;
+      bay.classList.add('active');
+      counted++;
+      _s1GroupsCounted = counted;
+      sfxBoostGate(counted);
+      const total = counted * t;
+      const sumStr = Array(counted).fill(t).join(' + ');
+      document.getElementById('s1Odometer').innerHTML =
+        `${sumStr} = <span class="hl">${total}</span>  &nbsp;→&nbsp;  <span class="hl">${counted} × ${t} = ${total}</span>`;
+      speak(`${counted} times ${t} is ${total}`);
+      if (counted === groupCount) {
+        markStageDone(t, 1);
+        sfxCorrect();
+        document.getElementById('s1GroupNextWrap').innerHTML =
+          `<button class="btn big green" onclick="switchS1Tab('array')">Awesome! Open Part B: Squadron Builder →</button>`;
+      }
+    };
+    grid.appendChild(bay);
+  }
+}
+
+function renderS1Array(t) {
+  const info = TABLE_INFO[t];
+  const pane = document.getElementById('s1ArrayPane');
+  const total = _s1Rows * t;
+  const hasSplit = !!info.split;
+
+  let rowsHtml = '';
+  for (let r = 1; r <= _s1Rows; r++) {
+    let cells = '';
+    if (hasSplit && _s1ShowSplit && info.split.b > 0) {
+      for (let c = 0; c < info.split.a; c++) cells += `<div class="array-cell">${info.unitIcon}</div>`;
+      cells += `<div class="split-gap"></div>`;
+      for (let c = 0; c < info.split.b; c++) cells += `<div class="array-cell split-b">${info.unitIcon}</div>`;
+    } else if (hasSplit && _s1ShowSplit && info.split.b === -1) {
+      for (let c = 0; c < 9; c++) cells += `<div class="array-cell">${info.unitIcon}</div>`;
+      cells += `<div class="split-gap"></div><div class="array-cell ghost">−1</div>`;
+    } else {
+      for (let c = 0; c < t; c++) cells += `<div class="array-cell">${info.unitIcon}</div>`;
+    }
+    rowsHtml += `
+      <div class="array-row">
+        <div class="array-row-idx">${r}×</div>
+        ${cells}
+        <div class="array-row-sum">= ${r * t}</div>
+      </div>`;
+  }
+
+  let splitBanner = '';
+  if (hasSplit && _s1ShowSplit && _s1Rows > 0) {
+    if (info.split.b > 0) {
+      const partA = _s1Rows * info.split.a;
+      const partB = _s1Rows * info.split.b;
+      splitBanner = `<div class="split-readout">⚡ Split Vision: <span style="color:var(--gold)">(${_s1Rows}×${info.split.a} = ${partA})</span> + <span style="color:var(--cyan)">(${_s1Rows}×${info.split.b} = ${partB})</span> = <strong>${total}</strong></div>`;
+    } else {
+      const p10 = _s1Rows * 10;
+      splitBanner = `<div class="split-readout">⚡ Stealth Vision: <span style="color:var(--gold)">(${_s1Rows}×10 = ${p10})</span> − <span style="color:var(--red)">${_s1Rows}</span> = <strong>${total}</strong></div>`;
+    }
+  }
+
+  pane.innerHTML = `
+    <div style="text-align:center;">
+      <div class="vehicle-tag">SQUADRON ARRAY BUILDER</div>
+      <div class="odometer" style="margin:8px 0;">
+        <span class="hl">${_s1Rows}</span> × ${t} = <span class="hl">${total}</span>
+      </div>
+      <div class="array-stage">
+        <div class="array-rows-wrap">${rowsHtml || '<div style="color:var(--muted);padding:18px;">Tap + Launch Row to add a squadron!</div>'}</div>
+        <div>${splitBanner}</div>
+      </div>
+      <div class="row" style="margin-top:12px;">
+        <button class="btn secondary" onclick="changeS1Rows(-1)">− Recall Row</button>
+        <button class="btn big" onclick="changeS1Rows(1)">+ Launch Row (+${t})</button>
+        ${hasSplit ? `<button class="btn cyan" onclick="toggleS1Split()">${_s1ShowSplit ? '👁️ Hide Split' : '⚡ Show Secret Split'}</button>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function changeS1Rows(delta) {
+  const next = Math.max(0, Math.min(10, _s1Rows + delta));
+  if (next === _s1Rows) return;
+  _s1Rows = next;
+  if (delta > 0) {
+    sfxBoostGate(_s1Rows);
+    speak(`${_s1Rows} times ${currentTable} equals ${_s1Rows * currentTable}`);
+    if (_s1Rows >= 5) markStageDone(currentTable, 1);
+  } else {
+    sfxTap();
+  }
+  renderS1Array(currentTable);
+}
+function toggleS1Split() {
+  sfxTap();
+  _s1ShowSplit = !_s1ShowSplit;
+  renderS1Array(currentTable);
+}
+function completeStage1AndContinue() {
+  markStageDone(currentTable, 1);
+  startStage2(currentTable);
+}
+
+// ============================================================================
+// 8. STAGE 2: INTERACTIVE MECHANIC'S TRICK LAB + 3 PIT-STOP CHECKS
+// ============================================================================
+let _s2Factor = 4;
+let _s2GearStep = 2;
+let _s2SolvedCount = 0;
+
+function startStage2(table) {
+  currentTable = table;
+  const info = TABLE_INFO[table];
+  _s2Factor = (table === 9) ? 4 : 6;
+  _s2GearStep = 3;
+  _s2SolvedCount = 0;
+
+  document.getElementById('s2Title').textContent = `2. Trick Lab — ×${table}`;
+  renderS2Body(table);
+  showSection('stage2');
+  speak(`Secret mechanic trick for times ${table}! ${info.trickExplain}`);
+}
+
+function renderS2Body(t) {
+  const info = TABLE_INFO[t];
+  const factors = [2, 3, 4, 5, 6, 7, 8, 9];
+  const body = document.getElementById('s2Body');
+
+  // 3 pit-stop checks
+  const checkFactors = t <= 4 ? [4, 7, 9] : [3, 6, 8];
+  const pitHtml = checkFactors.map((f, idx) => {
+    const ans = t * f;
+    const opts = buildSmallChoices(ans, t);
+    return `
+      <div class="pit-card" id="pitCard_${idx}">
+        <div class="pit-q">${t} × ${f} = ?</div>
+        <div class="pit-hint">💡 ${info.hint(f)}</div>
+        <div class="pit-opts">
+          ${opts.map(o => `<button class="pit-opt" onclick="checkPit(${idx}, ${o}, ${ans}, this)">${o}</button>`).join('')}
+        </div>
+      </div>`;
+  }).join('');
+
+  body.innerHTML = `
+    <div style="text-align:center;">
+      <div class="vehicle-tag">${info.trickName}</div>
+      <p style="font-size:1.02rem; color:#e2e8f0; margin:6px 0 10px;">${info.trickExplain}</p>
+    </div>
+
+    <div class="trick-panel">
+      <div style="font-size:0.84rem; color:var(--muted); font-weight:700;">TAP ANY NUMBER TO TEST THE TRICK LIVE:</div>
+      <div class="factor-picker">
+        ${factors.map(f => `<button class="factor-chip ${f === _s2Factor ? 'active' : ''}" onclick="setS2Factor(${f})">${f}</button>`).join('')}
+      </div>
+      <div id="s2InteractiveVisual">${renderTrickVisual(t, _s2Factor)}</div>
+    </div>
+
+    <div style="margin-top:16px;">
+      <div style="text-align:center; font-weight:900; color:var(--gold); letter-spacing:1px; font-size:0.95rem;">
+        🔧 PIT-STOP QUICK CHECK — SOLVE ALL 3 USING THE TRICK!
+      </div>
+      <div class="pit-checks">${pitHtml}</div>
+    </div>
+  `;
+}
+
+function setS2Factor(f) {
+  _s2Factor = f;
+  _s2GearStep = 3;
+  sfxReveal();
+  document.querySelectorAll('.factor-chip').forEach(c => c.classList.toggle('active', parseInt(c.textContent, 10) === f));
+  document.getElementById('s2InteractiveVisual').innerHTML = renderTrickVisual(currentTable, f);
+  speak(`${currentTable} times ${f} is ${currentTable * f}`);
+}
+
+function renderTrickVisual(t, n) {
+  const ans = t * n;
+  if (t === 9) {
+    // Interactive 10-Jet Fighter Runway (Finger trick with jets!)
+    const tens = n - 1;
+    const ones = 10 - n;
+    let jets = '';
+    for (let i = 1; i <= 10; i++) {
+      const cls = i < n ? 'tens' : (i === n ? 'launched' : 'ones');
+      jets += `<div class="mini-jet-slot ${cls}" onclick="setS2Factor(${i <= 9 ? i : 9})" title="Tap Jet #${i}">
+        <div style="font-size:1.25rem;">✈️</div>
+        <div style="font-size:0.7rem; font-weight:800; color:${cls==='launched'?'var(--red)':'#fff'};">${i===n?'GO!':i}</div>
+      </div>`;
+    }
+    return `
+      <div style="font-size:0.86rem; color:var(--cyan); margin-bottom:4px;">Tap any jet to launch it! Left = Tens, Right = Ones:</div>
+      <div class="jet-runway-10">${jets}</div>
+      <div class="odometer" style="margin:8px 0 0;">
+        9 × ${n} = <span style="color:var(--gold)">${tens}</span><span style="color:var(--cyan)">${ones}</span>
+        &nbsp; <span style="font-size:0.95rem; color:#cbd5e1;">(${tens} left, ${ones} right!)</span>
+      </div>`;
+  }
+  if (t === 4) {
+    return `
+      <div class="gear-chain">
+        <div class="gear-box"><div style="font-size:0.75rem;color:var(--muted);">START</div><div style="font-size:1.4rem;font-weight:900;">${n}</div></div>
+        <div class="gear-arrow">×2 →</div>
+        <div class="gear-box lit"><div style="font-size:0.75rem;color:var(--gold);">GEAR 1 (DOUBLE)</div><div style="font-size:1.4rem;font-weight:900;color:var(--gold);">${n*2}</div></div>
+        <div class="gear-arrow">×2 →</div>
+        <div class="gear-box lit"><div style="font-size:0.75rem;color:var(--cyan);">GEAR 2 (DOUBLE!)</div><div style="font-size:1.55rem;font-weight:900;color:var(--cyan);">${ans}</div></div>
+      </div>`;
+  }
+  if (t === 8) {
+    return `
+      <div class="gear-chain">
+        <div class="gear-box"><div style="font-size:0.7rem;color:var(--muted);">START</div><div style="font-size:1.3rem;font-weight:900;">${n}</div></div>
+        <div class="gear-arrow">→</div>
+        <div class="gear-box lit"><div style="font-size:0.7rem;color:var(--gold);">×2</div><div style="font-size:1.3rem;font-weight:900;">${n*2}</div></div>
+        <div class="gear-arrow">→</div>
+        <div class="gear-box lit"><div style="font-size:0.7rem;color:var(--orange);">×4</div><div style="font-size:1.3rem;font-weight:900;">${n*4}</div></div>
+        <div class="gear-arrow">→</div>
+        <div class="gear-box lit"><div style="font-size:0.7rem;color:var(--cyan);">×8 V8!</div><div style="font-size:1.5rem;font-weight:900;color:var(--cyan);">${ans}</div></div>
+      </div>`;
+  }
+  if (t === 7 || t === 6 || t === 12 || t === 3) {
+    const sp = TABLE_INFO[t].split;
+    const pA = sp.a * n, pB = sp.b * n;
+    return `
+      <div class="gear-chain">
+        <div class="gear-box lit" style="border-color:var(--gold);">
+          <div style="font-size:0.74rem; color:var(--gold);">${sp.a} × ${n} (${sp.labelA})</div>
+          <div style="font-size:1.5rem; font-weight:900;">${pA}</div>
+        </div>
+        <div class="gear-arrow">+</div>
+        <div class="gear-box lit" style="border-color:var(--cyan);">
+          <div style="font-size:0.74rem; color:var(--cyan);">${sp.b} × ${n} (${sp.labelB})</div>
+          <div style="font-size:1.5rem; font-weight:900;">${pB}</div>
+        </div>
+        <div class="gear-arrow">=</div>
+        <div class="gear-box lit" style="border-color:var(--green);">
+          <div style="font-size:0.74rem; color:var(--green);">${t} × ${n}</div>
+          <div style="font-size:1.6rem; font-weight:900; color:var(--green);">${ans}</div>
+        </div>
+      </div>`;
+  }
+  if (t === 10) {
+    return `
+      <div class="gear-chain">
+        <div class="gear-box"><div style="font-size:0.75rem;color:var(--muted);">NUMBER</div><div style="font-size:1.6rem;font-weight:900;">${n}</div></div>
+        <div class="gear-arrow">+ 🔥</div>
+        <div class="gear-box lit"><div style="font-size:0.75rem;color:var(--gold);">ZERO BOOSTER</div><div style="font-size:1.6rem;font-weight:900;color:var(--gold);">0</div></div>
+        <div class="gear-arrow">=</div>
+        <div class="gear-box lit"><div style="font-size:0.75rem;color:var(--cyan);">MACH 10!</div><div style="font-size:1.8rem;font-weight:900;color:var(--cyan);">${n}<span style="color:var(--gold)">0</span></div></div>
+      </div>`;
+  }
+  if (t === 11) {
+    return `
+      <div class="gear-chain">
+        <div class="gear-box"><div style="font-size:0.75rem;color:var(--muted);">DIGIT</div><div style="font-size:1.6rem;font-weight:900;">${n}</div></div>
+        <div class="gear-arrow">→ TWIN STRIPES →</div>
+        <div class="gear-box lit"><div style="font-size:0.75rem;color:var(--gold);">11 × ${n}</div><div style="font-size:1.8rem;font-weight:900;color:var(--gold);">${n}${n}</div></div>
+      </div>`;
+  }
+  if (t === 5) {
+    const seq = Array.from({ length: n }, (_, i) => (i + 1) * 5).join(' → ');
+    return `
+      <div style="font-size:1rem; font-weight:800; color:var(--cyan); margin:6px 0;">${seq}</div>
+      <div class="odometer" style="margin:6px 0 0;">5 × ${n} = <span class="hl">${ans}</span> (Ends in <span style="color:var(--gold)">${ans % 10}</span>!)</div>`;
+  }
+  if (t === 2) {
+    return `
+      <div class="gear-chain">
+        <div class="gear-box lit"><div style="font-size:0.74rem;color:var(--gold);">ENGINE 1</div><div style="font-size:1.5rem;font-weight:900;">${n}</div></div>
+        <div class="gear-arrow">+</div>
+        <div class="gear-box lit"><div style="font-size:0.74rem;color:var(--cyan);">ENGINE 2</div><div style="font-size:1.5rem;font-weight:900;">${n}</div></div>
+        <div class="gear-arrow">=</div>
+        <div class="gear-box lit"><div style="font-size:0.74rem;color:var(--green);">TWIN TURBO</div><div style="font-size:1.6rem;font-weight:900;color:var(--green);">${ans}</div></div>
+      </div>`;
+  }
+  return `<div class="odometer">${t} × ${n} = <span class="hl">${ans}</span> (Solo pilot stays ${n}!)</div>`;
+}
+
+function buildSmallChoices(ans, t) {
+  const set = new Set([ans]);
+  const deltas = [t, -t, 2, -2, 1, -1, 3, -3];
+  for (const d of deltas) {
+    if (set.size >= 3) break;
+    if (ans + d > 0) set.add(ans + d);
+  }
+  const arr = Array.from(set);
+  shuffle(arr);
+  return arr;
+}
+
+function checkPit(idx, val, ans, btn) {
+  const card = document.getElementById(`pitCard_${idx}`);
+  if (card.classList.contains('solved')) return;
+  if (val === ans) {
+    btn.classList.add('good');
+    card.classList.add('solved');
+    sfxCorrect();
+    _s2SolvedCount++;
+    if (_s2SolvedCount >= 3) {
+      markStageDone(currentTable, 2);
+      burstConfetti(45);
+      speak(`Trick mastered! Ready for the Turbo Boost Runway!`);
+    }
+  } else {
+    btn.classList.add('bad');
+    sfxWrong();
+    setTimeout(() => btn.classList.remove('bad'), 450);
+  }
+}
+
+// ============================================================================
+// 9. STAGE 3: 60FPS CANVAS TURBO BOOST RUNWAY (SKIP-COUNT + RHYTHM)
+// ============================================================================
+let _runwayRaf = null;
+let _runwayState = null;
+let _runwayBpm = 65;
+
+function stopRunwayLoop() {
+  if (_runwayRaf) { cancelAnimationFrame(_runwayRaf); _runwayRaf = null; }
+  if (_runwayState && _runwayState.timers) {
+    _runwayState.timers.forEach(t => clearTimeout(t));
+  }
+  _runwayState = null;
+}
+
+function startStage3(table) {
+  currentTable = table;
+  stopRunwayLoop();
+  const max = table >= 11 ? 12 : 10;
+  document.getElementById('s3Title').textContent = `3. Turbo Boost Runway — ×${table}`;
+  document.getElementById('s3HitsHud').textContent = `🎯 0 / ${max + 1}`;
+  document.getElementById('s3ComboHud').textContent = `🔥 Combo: 0`;
+  document.getElementById('s3SpeedHud').textContent = `⚡ Ready`;
+  document.getElementById('s3Feedback').textContent = 'Listen with Autopilot first, then launch Pilot Boost Run!';
+  document.getElementById('s3ActionControls').classList.remove('hidden');
+  document.getElementById('s3BoostBtnWrap').classList.add('hidden');
+
+  const strip = document.getElementById('s3GateStrip');
+  strip.innerHTML = '';
+  for (let i = 0; i <= max; i++) {
+    const p = document.createElement('div');
+    p.className = 'gate-pill';
+    p.id = `gatePill_${i}`;
+    p.textContent = i * table;
+    p.onclick = () => {
+      if (_runwayState && _runwayState.mode === 'pilot') { triggerRunwayBoost(); }
+      else { sfxBoostGate(i); speak(String(i * table)); p.classList.add('now'); setTimeout(() => p.classList.remove('now'), 280); }
+    };
+    strip.appendChild(p);
+  }
+
+  initRunwayIdleCanvas();
+  showSection('stage3');
+  speak(`Turbo boost runway for times ${table}! Tap autopilot to listen, or launch pilot boost run!`);
+}
+
+function setRunwayBpm(bpm, btn) {
+  if (_runwayState && _runwayState.active) return;
+  sfxTap();
+  _runwayBpm = bpm;
+  ['bpmSlow', 'bpmMed', 'bpmFast'].forEach(id => document.getElementById(id).classList.remove('accent'));
+  btn.classList.add('accent');
+}
+
+function initRunwayIdleCanvas() {
+  stopRunwayLoop();
+  _runwayState = { active: false, mode: 'idle', scroll: 0, particles: [], gates: [], boostFlash: 0, speed: 120, timers: [] };
+  const loop = () => {
+    if (!_runwayState) return;
+    drawRunwayFrame();
+    _runwayRaf = requestAnimationFrame(loop);
+  };
+  _runwayRaf = requestAnimationFrame(loop);
+}
+
+function startRunwayAutopilot() {
+  launchRunwayRun('autopilot');
+}
+function startRunwayPilot() {
+  launchRunwayRun('pilot');
+}
+
+function launchRunwayRun(mode) {
+  speakStop();
+  stopRunwayLoop();
+  const veh = getActiveVehicle();
+  sfxRev(veh.type === 'air');
+
+  const t = currentTable;
+  const max = t >= 11 ? 12 : 10;
+  const beatMs = 60000 / (mode === 'autopilot' ? 68 : _runwayBpm);
+  const canvasW = 760;
+  const hitX = 195;
+  const pxPerSec = 260 * (beatMs < 700 ? 1.25 : 1);
+
+  document.querySelectorAll('#s3GateStrip .gate-pill').forEach(p => p.classList.remove('now', 'hit', 'miss'));
+  document.getElementById('s3ActionControls').classList.add('hidden');
+  document.getElementById('s3BoostBtnWrap').classList.toggle('hidden', mode !== 'pilot');
+  document.getElementById('s3Feedback').textContent = mode === 'autopilot'
+    ? '🎧 Autopilot engaged — say each number out loud!'
+    : '🔥 Tap HIT NITRO BOOST (or Space) when each gate reaches the glowing ring!';
+
+  const startTs = performance.now() + 900;
+  const gates = [];
+  for (let i = 0; i <= max; i++) {
+    gates.push({ idx: i, val: i * t, targetTime: startTs + i * beatMs, state: 'pending' });
+  }
+
+  _runwayState = {
+    active: true, mode, scroll: 0, particles: [], gates,
+    hitX, pxPerSec, beatMs, boostFlash: 0, speed: 160,
+    hits: 0, combo: 0, maxCombo: 0, total: max + 1, timers: []
+  };
+
+  // Pre-roll countdown clicks
+  for (let c = 0; c < 3; c++) {
+    _runwayState.timers.push(setTimeout(() => tone(960, 0.05, 'sine', 0.14), c * 280));
+  }
+
+  const loop = () => {
+    if (!_runwayState) return;
+    const now = performance.now();
+    const st = _runwayState;
+    let inHotWindow = false;
+
+    for (const g of st.gates) {
+      const dt = (g.targetTime - now) / 1000;
+      g.x = st.hitX + dt * st.pxPerSec;
+      const absMs = Math.abs(g.targetTime - now);
+      const pill = document.getElementById(`gatePill_${g.idx}`);
+
+      if (g.state === 'pending') {
+        if (st.mode === 'autopilot' && now >= g.targetTime) {
+          g.state = 'hit';
+          st.hits++; st.combo++;
+          st.boostFlash = 1;
+          st.speed += 35;
+          sfxBoostGate(g.idx);
+          speak(String(g.val), { rate: 1.08 });
+          spawnRunwayParticles(st.hitX + 25, 128, 14, '#00f5d4');
+          if (pill) { pill.classList.remove('now'); pill.classList.add('hit'); }
+          updateRunwayHud();
+        } else if (st.mode === 'pilot') {
+          if (absMs <= st.beatMs * 0.42) {
+            inHotWindow = true;
+            if (pill) pill.classList.add('now');
+          } else if (now > g.targetTime + st.beatMs * 0.42) {
+            g.state = 'miss';
+            st.combo = 0;
+            if (pill) { pill.classList.remove('now'); pill.classList.add('miss'); }
+            updateRunwayHud();
+          }
+        }
+      }
+    }
+
+    if (st.mode === 'pilot') {
+      document.getElementById('s3BoostBtn').classList.toggle('hot', inHotWindow);
+    }
+
+    drawRunwayFrame();
+
+    const lastGate = st.gates[st.gates.length - 1];
+    if (now > lastGate.targetTime + 850) {
+      finishRunwayRun();
+      return;
+    }
+    _runwayRaf = requestAnimationFrame(loop);
+  };
+  _runwayRaf = requestAnimationFrame(loop);
+}
+
+function triggerRunwayBoost() {
+  if (!_runwayState || !_runwayState.active || _runwayState.mode !== 'pilot') return;
+  const st = _runwayState;
+  const now = performance.now();
+  // Find closest pending gate within generous kid-friendly window
+  let best = null, bestDiff = Infinity;
+  for (const g of st.gates) {
+    if (g.state !== 'pending') continue;
+    const diff = Math.abs(g.targetTime - now);
+    if (diff < bestDiff) { bestDiff = diff; best = g; }
+  }
+  if (best && bestDiff <= st.beatMs * 0.5) {
+    best.state = 'hit';
+    st.hits++; st.combo++;
+    if (st.combo > st.maxCombo) st.maxCombo = st.combo;
+    st.boostFlash = 1;
+    st.speed += 42;
+    sfxBoostGate(best.idx);
+    if (st.combo === 5 || st.combo === 10) sfxSonicBoom();
+    spawnRunwayParticles(st.hitX + 20, 128, 22, st.combo >= 4 ? '#ffd000' : '#00f5d4');
+    const pill = document.getElementById(`gatePill_${best.idx}`);
+    if (pill) { pill.classList.remove('now'); pill.classList.add('hit'); }
+    document.getElementById('s3Feedback').textContent =
+      st.combo >= 3 ? `🔥 ${st.combo}x AFTERBURNER COMBO! (${best.val})` : `⚡ BOOST HIT! ${best.val}!`;
+    updateRunwayHud();
+  } else {
+    tone(220, 0.06, 'triangle', 0.1);
+  }
+}
+
+function updateRunwayHud() {
+  if (!_runwayState) return;
+  const st = _runwayState;
+  const veh = getActiveVehicle();
+  const spdStr = veh.unit === 'Mach'
+    ? `Mach ${(0.6 + st.hits * 0.22).toFixed(1)}`
+    : `${Math.round(st.speed)} km/h`;
+  document.getElementById('s3SpeedHud').textContent = `⚡ ${spdStr}`;
+  document.getElementById('s3ComboHud').textContent = `🔥 Combo: ${st.combo}`;
+  document.getElementById('s3HitsHud').textContent = `🎯 ${st.hits} / ${st.total}`;
+}
+
+function finishRunwayRun() {
+  const st = _runwayState;
+  const mode = st.mode;
+  const hits = st.hits, total = st.total;
+  document.getElementById('s3ActionControls').classList.remove('hidden');
+  document.getElementById('s3BoostBtnWrap').classList.add('hidden');
+  st.active = false;
+  st.mode = 'idle';
+
+  if (mode === 'autopilot') {
+    document.getElementById('s3Feedback').textContent = '🎧 Flyby complete! Now tap "Launch Pilot Boost Run!" for your turn!';
+    sfxCorrect();
+  } else if (hits / total >= 0.6) {
+    markStageDone(currentTable, 3);
+    sfxFanfare();
+    burstConfetti(70);
+    document.getElementById('s3Feedback').textContent = `🏆 RUNWAY CLEARED! ${hits}/${total} Boost Gates Hit — Ready for the Supersonic Race!`;
+    speak(`Awesome flying! You hit ${hits} out of ${total} boost gates!`);
+  } else {
+    document.getElementById('s3Feedback').textContent = `Got ${hits}/${total} gates — try Cruise speed and blast 'em!`;
+    speak(`Good try! You hit ${hits} gates. Try cruise speed!`);
+  }
+  initRunwayIdleCanvas();
+}
+
+function spawnRunwayParticles(x, y, count, color) {
+  if (!_runwayState) return;
+  for (let i = 0; i < count; i++) {
+    _runwayState.particles.push({
+      x, y: y + (Math.random() - 0.5) * 30,
+      vx: -120 - Math.random() * 240,
+      vy: (Math.random() - 0.5) * 140,
+      life: 1, color, size: 3 + Math.random() * 4
+    });
+  }
+}
+
+function drawRunwayFrame() {
+  const canvas = document.getElementById('runwayCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const st = _runwayState;
+  const veh = getActiveVehicle();
+  const isAir = veh.type === 'air';
+
+  st.scroll = (st.scroll + (st.active ? 9 : 3.5)) % 80;
+  st.boostFlash = Math.max(0, st.boostFlash - 0.06);
+
+  // Sky / backdrop
+  const grad = ctx.createLinearGradient(0, 0, 0, H);
+  if (isAir) {
+    grad.addColorStop(0, '#071330'); grad.addColorStop(0.6, '#13326b'); grad.addColorStop(1, '#1e1b4b');
+  } else {
+    grad.addColorStop(0, '#091129'); grad.addColorStop(0.55, '#1d2b53'); grad.addColorStop(0.56, '#1e293b'); grad.addColorStop(1, '#0f172a');
+  }
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+
+  // Speed lines / clouds / road stripes
+  if (isAir) {
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    for (let i = 0; i < 6; i++) {
+      const cx = ((i * 155 - st.scroll * 2.2) % (W + 160) + (W + 160)) % (W + 160) - 80;
+      const cy = 36 + (i % 3) * 58;
+      ctx.beginPath(); ctx.ellipse(cx, cy, 46, 12, 0, 0, Math.PI * 2); ctx.fill();
+    }
+  } else {
+    // Horizon glow + asphalt dashed stripes
+    ctx.fillStyle = '#ffd000';
+    for (let x = -st.scroll; x < W; x += 80) {
+      ctx.fillRect(x, 162, 42, 6);
+    }
+    ctx.fillStyle = 'rgba(0,245,212,0.5)';
+    ctx.fillRect(0, 123, W, 3);
+  }
+
+  // Target Boost Ring (Hit Zone) — aligned cleanly with gate arrival at hitX
+  const hitX = st.hitX || 195;
+  ctx.save();
+  ctx.strokeStyle = st.boostFlash > 0.2 ? '#ffd000' : 'rgba(0,245,212,0.75)';
+  ctx.lineWidth = st.boostFlash > 0.2 ? 5 : 3;
+  ctx.setLineDash([8, 6]);
+  ctx.beginPath(); ctx.ellipse(hitX, 132, 20, 52, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+
+  // Gates rushing in
+  for (const g of st.gates) {
+    if (g.x < -60 || g.x > W + 80) continue;
+    const col = g.state === 'hit' ? '#22c55e' : g.state === 'miss' ? '#ff3b5c' : '#ffd000';
+    ctx.save();
+    ctx.strokeStyle = col; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.ellipse(g.x, 132, 16, 46, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = 'rgba(6,11,24,0.85)';
+    ctx.beginPath(); ctx.roundRect(g.x - 28, 46, 56, 30, 8); ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = '900 18px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(String(g.val), g.x, 67);
+    ctx.restore();
+  }
+
+  // Exhaust flame + Vehicle (nose touches hitX boost ring!)
+  const vy = isAir ? 102 + Math.sin(performance.now() / 220) * 5 : 106;
+  const vx = hitX - 118 + st.boostFlash * 18;
+  // Flame
+  ctx.fillStyle = st.boostFlash > 0.1 ? '#ffd000' : '#fb923c';
+  ctx.beginPath();
+  ctx.moveTo(vx + 8, vy + 32);
+  ctx.lineTo(vx - 18 - st.boostFlash * 46 - Math.random() * 14, vy + 38);
+  ctx.lineTo(vx + 8, vy + 46);
+  ctx.fill();
+
+  const img = getVehicleImage(veh.id);
+  if (img.complete && img.naturalWidth > 0) {
+    ctx.drawImage(img, vx, vy, 138, 63);
+  }
+
+  // Particles
+  for (let i = st.particles.length - 1; i >= 0; i--) {
+    const p = st.particles[i];
+    p.x += p.vx * 0.016; p.y += p.vy * 0.016; p.life -= 0.04;
+    if (p.life <= 0) { st.particles.splice(i, 1); continue; }
+    ctx.globalAlpha = p.life;
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x, p.y, p.size, p.size);
+  }
+  ctx.globalAlpha = 1;
+}
+
+// ============================================================================
+// 10. STAGE 4 & BOSS: 60FPS CANVAS SUPERSONIC RACE / SKY DOGFIGHT
+// ============================================================================
+let _raceRaf = null;
+let _raceState = null;
+let _raceQuestions = [];
+let _raceIdx = 0;
+let _raceScore = 0;
+let _raceStreak = 0;
+let _raceBestStreak = 0;
+let _raceLocked = false;
+let _raceRequeued = new Set();
+
+function stopRaceLoop() {
+  if (_raceRaf) { cancelAnimationFrame(_raceRaf); _raceRaf = null; }
+  _raceState = null;
+}
+
+function startStage4(table) {
+  bossMode = false;
+  currentTable = table;
+  launchRace(generateRaceQuestions([table], RACE_QUESTIONS));
+}
+function startBoss() {
+  sfxTap();
+  const mastered = TABLE_ORDER.filter(t => (progress[t]?.stars || 0) >= 1);
+  const pool = mastered.length >= 2 ? mastered : TABLE_ORDER.slice(0, 4);
+  bossMode = true;
+  currentTable = 'boss';
+  launchRace(generateRaceQuestions(pool, BOSS_QUESTIONS));
+}
+
+function generateRaceQuestions(tables, count) {
+  const qs = [];
+  if (tables.length === 1) {
+    const t = tables[0];
+    const max = t >= 11 ? 12 : 10;
+    const fs = Array.from({ length: max }, (_, i) => i + 1);
+    shuffle(fs);
+    for (let i = 0; i < count; i++) {
+      const f = fs[i % fs.length];
+      qs.push({ a: t, b: f, ans: t * f });
+    }
+  } else {
+    for (let i = 0; i < count; i++) {
+      const t = tables[rand(0, tables.length - 1)];
+      const max = t >= 11 ? 12 : 10;
+      const f = rand(2, max);
+      qs.push({ a: t, b: f, ans: t * f });
+    }
+  }
+  return qs;
+}
+
+function launchRace(questions) {
+  stopRaceLoop();
+  _raceQuestions = questions;
+  _raceIdx = 0;
+  _raceScore = 0;
+  _raceStreak = 0;
+  _raceBestStreak = 0;
+  _raceLocked = false;
+  _raceRequeued = new Set();
+
+  const playerVeh = getActiveVehicle();
+  // Pick a cool rival of same domain (car vs car, air vs air)
+  const sameDomain = VEHICLES.filter(v => v.type === playerVeh.type && v.id !== playerVeh.id);
+  const rivalVeh = bossMode
+    ? VEHICLES.find(v => v.id === 'v_boss')
+    : (sameDomain[rand(0, sameDomain.length - 1)] || VEHICLES[1]);
+
+  document.getElementById('s4Title').textContent = bossMode
+    ? '🏆 GRAND PRIX BOSS RACE'
+    : `🏁 ×${currentTable} Supersonic Race`;
+  document.getElementById('hintToggleBtn').textContent = `💡 Radar: ${settings.raceHint ? 'ON' : 'OFF'}`;
+
+  _raceState = {
+    scroll: 0,
+    playerProg: 0,
+    playerTargetProg: 0,
+    rivalProg: 0.03,
+    rivalTargetProg: 0.03,
+    speed: 180,
+    topSpeed: 180,
+    boostTimer: 0,
+    shakeTimer: 0,
+    sonicRing: 0,
+    particles: [],
+    playerVeh,
+    rivalVeh
+  };
+
+  sfxRev(playerVeh.type === 'air');
+  showSection('stage4');
+  renderRaceQuestion();
+
+  const loop = () => {
+    if (!_raceState) return;
+    drawRaceFrame();
+    _raceRaf = requestAnimationFrame(loop);
+  };
+  _raceRaf = requestAnimationFrame(loop);
+}
+
+function toggleRaceHint() {
+  sfxTap();
+  settings.raceHint = !settings.raceHint;
+  saveSettings();
+  document.getElementById('hintToggleBtn').textContent = `💡 Radar: ${settings.raceHint ? 'ON' : 'OFF'}`;
+  updateRaceHintDisplay();
+}
+
+function updateRaceHintDisplay() {
+  const q = _raceQuestions[_raceIdx];
+  const el = document.getElementById('qHint');
+  if (!q) { el.textContent = ''; return; }
+  el.textContent = settings.raceHint ? `Radar Hint: ${TABLE_INFO[q.a].hint(q.b)}` : 'Ace Mode (No Hints)';
+}
+
+function renderRaceQuestion() {
+  const total = _raceQuestions.length;
+  if (_raceIdx >= total) { finishRace(); return; }
+  const q = _raceQuestions[_raceIdx];
+  document.getElementById('qA').textContent = q.a;
+  document.getElementById('qB').textContent = q.b;
+  document.getElementById('raceProgressHud').textContent = `🏁 Q ${_raceIdx + 1} / ${total}`;
+  document.getElementById('raceStreakHud').textContent = `🔥 Streak: ${_raceStreak}`;
+  document.getElementById('raceFeedback').innerHTML = '';
+  updateRaceHintDisplay();
+
+  const choices = buildSmartChoices(q.a, q.b, q.ans);
+  const grid = document.getElementById('choicesGrid');
+  grid.innerHTML = '';
+  choices.forEach((c, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `<span class="key-badge">${i + 1}</span>${c}`;
+    btn.onclick = () => pickRaceAnswer(btn, c, q);
+    grid.appendChild(btn);
+  });
+  _raceLocked = false;
+}
+
+function buildSmartChoices(a, b, ans) {
+  const set = new Set([ans]);
+  const candidates = [
+    ans + a, ans - a, ans + 2, ans - 2, ans + 1, ans - 1, ans + b, ans - b, ans + 10, ans - 10
+  ].filter(v => v > 0 && v !== ans);
+  shuffle(candidates);
+  for (const c of candidates) {
+    if (set.size >= 4) break;
+    set.add(c);
+  }
+  while (set.size < 4) set.add(ans + rand(1, 12));
+  const arr = Array.from(set);
+  shuffle(arr);
+  return arr;
+}
+
+const RACE_PRAISE = ['NITRO BOOST!', 'TURBO SPEED!', 'SUPERSONIC!', 'ON FIRE!', 'AFTERBURNER!', 'MACH ACE!'];
+function pickRaceAnswer(btn, val, q) {
+  if (_raceLocked) return;
+  _raceLocked = true;
+  const st = _raceState;
+  const total = _raceQuestions.length;
+
+  if (val === q.ans) {
+    btn.classList.add('correct');
+    _raceScore++;
+    _raceStreak++;
+    if (_raceStreak > _raceBestStreak) _raceBestStreak = _raceStreak;
+    st.playerTargetProg = Math.min(1, (_raceIdx + 1) / total);
+    st.rivalTargetProg = Math.min(0.92, st.rivalTargetProg + (0.72 / total));
+    st.boostTimer = 1.0;
+    st.speed = Math.min(999, 220 + _raceStreak * 65 + _raceScore * 18);
+    if (st.speed > st.topSpeed) st.topSpeed = st.speed;
+
+    if (_raceStreak >= 3) {
+      st.sonicRing = 1.0;
+      st.shakeTimer = 0.45;
+      sfxSonicBoom();
+      spawnRaceParticles(240, 140, 32, '#00f5d4');
+      document.getElementById('raceFeedback').innerHTML =
+        `<span style="color:var(--cyan);">💥 SONIC BOOM! ${_raceStreak}x STREAK!</span>`;
+    } else {
+      sfxCorrect();
+      sfxRev(st.playerVeh.type === 'air');
+      spawnRaceParticles(220, 140, 18, '#ffd000');
+      document.getElementById('raceFeedback').innerHTML =
+        `<span style="color:var(--green);">⚡ ${RACE_PRAISE[rand(0, RACE_PRAISE.length - 1)]}</span>`;
+    }
+    document.getElementById('raceStreakHud').textContent = `🔥 Streak: ${_raceStreak}`;
+    setTimeout(() => { _raceIdx++; renderRaceQuestion(); }, 680);
+  } else {
+    btn.classList.add('wrong');
+    _raceStreak = 0;
+    sfxWrong();
+    st.rivalTargetProg = Math.min(0.96, st.rivalTargetProg + (1.2 / total));
+    st.speed = Math.max(140, st.speed - 90);
+    document.getElementById('raceStreakHud').textContent = `🔥 Streak: 0`;
+
+    document.querySelectorAll('.choice-btn').forEach(b => {
+      b.classList.add('disabled');
+      const num = parseInt(b.textContent.slice(1), 10);
+      if (num === q.ans) b.classList.add('reveal');
+    });
+
+    // Adaptive retry: queue missed fact once more so he masters it!
+    const key = `${q.a}x${q.b}`;
+    if (!_raceRequeued.has(key) && _raceQuestions.length < (bossMode ? 18 : 12)) {
+      _raceRequeued.add(key);
+      _raceQuestions.push({ a: q.a, b: q.b, ans: q.ans });
+    }
+
+    const hintText = TABLE_INFO[q.a].hint(q.b);
+    document.getElementById('raceFeedback').innerHTML =
+      `<div class="explainer-pill">🔧 Pit Check: <strong>${q.a} × ${q.b} = ${q.ans}</strong> (${hintText})</div>`;
+    setTimeout(() => { _raceIdx++; renderRaceQuestion(); }, 1850);
+  }
+}
+
+function spawnRaceParticles(x, y, count, color) {
+  if (!_raceState) return;
+  for (let i = 0; i < count; i++) {
+    _raceState.particles.push({
+      x, y: y + (Math.random() - 0.5) * 28,
+      vx: -160 - Math.random() * 280,
+      vy: (Math.random() - 0.5) * 160,
+      life: 1, color, size: 3 + Math.random() * 5
+    });
+  }
+}
+
+function drawRaceFrame() {
+  const canvas = document.getElementById('raceCanvas');
+  if (!canvas || !_raceState) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const st = _raceState;
+  const isAir = st.playerVeh.type === 'air';
+
+  st.playerProg += (st.playerTargetProg - st.playerProg) * 0.08;
+  st.rivalProg += (st.rivalTargetProg - st.rivalProg) * 0.06;
+  st.boostTimer = Math.max(0, st.boostTimer - 0.035);
+  st.shakeTimer = Math.max(0, st.shakeTimer - 0.04);
+  st.sonicRing = Math.max(0, st.sonicRing - 0.03);
+  const scrollSpeed = 6 + (st.speed / 55) + st.boostTimer * 14;
+  st.scroll = (st.scroll + scrollSpeed) % 90;
+
+  // Update speedometer HUD
+  const spdText = st.playerVeh.unit === 'Mach'
+    ? `Mach ${(0.8 + (st.speed - 140) / 240).toFixed(1)}`
+    : `${Math.round(st.speed)} km/h`;
+  document.getElementById('raceSpeedHud').textContent = `⚡ ${spdText}`;
+
+  ctx.save();
+  if (st.shakeTimer > 0) {
+    ctx.translate((Math.random() - 0.5) * 7 * st.shakeTimer, (Math.random() - 0.5) * 5 * st.shakeTimer);
+  }
+
+  // Backdrop
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  if (isAir) {
+    g.addColorStop(0, '#050b1f'); g.addColorStop(0.55, '#0f2b5e'); g.addColorStop(1, '#311b5e');
+  } else {
+    g.addColorStop(0, '#090e24'); g.addColorStop(0.42, '#221d4f'); g.addColorStop(0.43, '#1e293b'); g.addColorStop(1, '#0b1220');
+  }
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+  if (isAir) {
+    // Parallax clouds + speed streaks
+    ctx.fillStyle = 'rgba(255,255,255,0.14)';
+    for (let i = 0; i < 7; i++) {
+      const cx = ((i * 140 - st.scroll * 2.5) % (W + 180) + (W + 180)) % (W + 180) - 90;
+      const cy = 44 + (i % 3) * 56;
+      ctx.beginPath(); ctx.ellipse(cx, cy, 52, 13, 0, 0, Math.PI * 2); ctx.fill();
+    }
+  } else {
+    // Racetrack curb + 2 lanes
+    ctx.fillStyle = '#ff3b5c';
+    for (let x = -st.scroll; x < W; x += 45) {
+      ctx.fillRect(x, 94, 22, 5);
+      ctx.fillStyle = (Math.floor((x + st.scroll) / 45) % 2 === 0) ? '#ffffff' : '#ff3b5c';
+    }
+    ctx.fillStyle = 'rgba(255,208,0,0.75)';
+    for (let x = -st.scroll; x < W; x += 90) {
+      ctx.fillRect(x, 148, 46, 5);
+    }
+  }
+
+  // Hyperspeed streaks during boost
+  if (st.boostTimer > 0.05) {
+    ctx.strokeStyle = `rgba(0,245,212,${st.boostTimer * 0.55})`;
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 10; i++) {
+      const sy = 36 + i * 18;
+      const sx = ((i * 97 - performance.now() * 1.4) % W + W) % W;
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + 75, sy); ctx.stroke();
+    }
+  }
+
+  // Rival lane (upper) & Player lane (lower)
+  const leadDelta = (st.playerProg - st.rivalProg) * 320;
+  const playerX = Math.max(90, Math.min(480, 210 + leadDelta * 0.65 + st.boostTimer * 36));
+  const rivalX = Math.max(40, Math.min(540, 210 - leadDelta * 0.65));
+  const rivalY = isAir ? 54 + Math.sin(performance.now() / 260) * 5 : 88;
+  const playerY = isAir ? 122 + Math.cos(performance.now() / 210) * 5 : 138;
+
+  // Rival vehicle
+  const rImg = getVehicleImage(st.rivalVeh.id);
+  ctx.fillStyle = 'rgba(255,59,92,0.85)';
+  ctx.font = '800 11px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('RIVAL', rivalX + 62, rivalY - 2);
+  if (rImg.complete && rImg.naturalWidth > 0) ctx.drawImage(rImg, rivalX, rivalY, 124, 56);
+
+  // Player Exhaust Flame
+  ctx.fillStyle = st.boostTimer > 0.2 ? '#00f5d4' : '#fb923c';
+  ctx.beginPath();
+  ctx.moveTo(playerX + 10, playerY + 28);
+  ctx.lineTo(playerX - 18 - st.boostTimer * 58 - Math.random() * 12, playerY + 34);
+  ctx.lineTo(playerX + 10, playerY + 42);
+  ctx.fill();
+
+  // Player vehicle
+  const pImg = getVehicleImage(st.playerVeh.id);
+  if (pImg.complete && pImg.naturalWidth > 0) ctx.drawImage(pImg, playerX, playerY, 138, 63);
+
+  // Sonic Boom Shockwave Ring!
+  if (st.sonicRing > 0.02) {
+    const r = (1 - st.sonicRing) * 140 + 18;
+    ctx.strokeStyle = `rgba(0,245,212,${st.sonicRing})`;
+    ctx.lineWidth = 6 * st.sonicRing;
+    ctx.beginPath(); ctx.ellipse(playerX + 80, playerY + 32, r * 0.45, r, 0, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  // Particles
+  for (let i = st.particles.length - 1; i >= 0; i--) {
+    const p = st.particles[i];
+    p.x += p.vx * 0.016; p.y += p.vy * 0.016; p.life -= 0.038;
+    if (p.life <= 0) { st.particles.splice(i, 1); continue; }
+    ctx.globalAlpha = p.life; ctx.fillStyle = p.color;
+    ctx.fillRect(p.x, p.y, p.size, p.size);
+  }
+  ctx.globalAlpha = 1;
+
+  // Mini Track Progress Radar at bottom of Canvas
+  const barX = 18, barY = H - 16, barW = W - 36;
+  ctx.fillStyle = 'rgba(0,0,0,0.55)';
+  ctx.beginPath(); ctx.roundRect(barX, barY, barW, 8, 4); ctx.fill();
+  ctx.fillStyle = '#00f5d4';
+  ctx.beginPath(); ctx.roundRect(barX, barY, Math.max(10, barW * st.playerProg), 8, 4); ctx.fill();
+  // Rival dot
+  ctx.fillStyle = '#ff3b5c';
+  ctx.beginPath(); ctx.arc(barX + barW * st.rivalProg, barY + 4, 5, 0, Math.PI * 2); ctx.fill();
+  // Player dot
+  ctx.fillStyle = '#ffd000';
+  ctx.beginPath(); ctx.arc(barX + barW * st.playerProg, barY + 4, 6, 0, Math.PI * 2); ctx.fill();
+  // Checkered flag marker
+  ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif'; ctx.fillText('🏁', barX + barW - 4, barY - 2);
+
+  ctx.restore();
+}
+
+function exitRace() {
+  stopRaceLoop();
+  if (bossMode) goHome();
+  else openMissionHub(currentTable);
+}
+
+function finishRace() {
+  const topSpdVal = _raceState ? _raceState.topSpeed : 320;
+  const pVeh = _raceState ? _raceState.playerVeh : getActiveVehicle();
+  stopRaceLoop();
+
+  const total = _raceQuestions.length;
+  const pct = _raceScore / total;
+  let earned = 0;
+  if (pct >= 0.9) earned = 3;
+  else if (pct >= 0.78) earned = 2;
+  else if (pct >= 0.65) earned = 1;
+
+  const spdStr = pVeh.unit === 'Mach'
+    ? `Mach ${(0.8 + (topSpdVal - 140) / 240).toFixed(1)}`
+    : `${Math.round(topSpdVal)} km/h`;
+
+  let newlyUnlocked = false;
+  if (bossMode) {
+    const prev = progress.boss || { stars: 0, bestStreak: 0, bestScore: 0 };
+    newlyUnlocked = (prev.stars || 0) === 0 && earned >= 1;
+    progress.boss = {
+      stars: Math.max(prev.stars || 0, earned),
+      bestStreak: Math.max(prev.bestStreak || 0, _raceBestStreak),
+      bestScore: Math.max(prev.bestScore || 0, _raceScore),
+      firstWonDate: prev.firstWonDate || (earned >= 1 ? new Date().toISOString().slice(0, 10) : null)
+    };
+  } else {
+    const prev = progress[currentTable] || { stars: 0, bestStreak: 0, learned: false, stages: {} };
+    newlyUnlocked = (prev.stars || 0) === 0 && earned >= 1;
+    const stages = Object.assign({}, prev.stages || {});
+    if (earned >= 1) stages[4] = true;
+    progress[currentTable] = {
+      learned: prev.learned || earned >= 1,
+      learnedDate: prev.learnedDate || (earned >= 1 ? new Date().toISOString().slice(0, 10) : null),
+      stars: Math.max(prev.stars || 0, earned),
+      bestStreak: Math.max(prev.bestStreak || 0, _raceBestStreak),
+      topSpeed: spdStr,
+      stages
+    };
+  }
+  saveProgress();
+  renderTopbar();
+
+  if (newlyUnlocked) {
+    showReward(true, spdStr);
+    return;
+  }
+
+  document.getElementById('resHeading').textContent = earned >= 1 ? '🏁 Checkered Flag Victory!' : '🔧 Pit Stop — Try Again!';
+  document.getElementById('resSub').textContent = earned >= 1
+    ? `Blazing speed, ${heroName || 'Ace Pilot'}!`
+    : 'Get 7 or more right to win the trophy & unlock the vehicle!';
+  document.getElementById('resStars').textContent = '⭐'.repeat(earned) + '☆'.repeat(3 - earned);
+  document.getElementById('resScore').textContent = `${_raceScore} / ${total}`;
+  document.getElementById('resTopSpeed').textContent = spdStr;
+  document.getElementById('resStreak').textContent = _raceBestStreak;
+  document.getElementById('resCardBtn').classList.toggle('hidden', earned < 1 && !progress[currentTable]?.stars);
+
+  showSection('results');
+  if (earned >= 1) { sfxFanfare(); burstConfetti(110); }
+}
+
+function raceAgain() {
+  sfxTap();
+  if (bossMode) startBoss();
+  else startStage4(currentTable);
+}
+
+// ============================================================================
+// 11. REWARD & PRINTABLE ACE PILOT LICENSE CARD
+// ============================================================================
+function showReward(isNew, topSpeedOverride = '') {
+  ensureName();
+  const card = document.getElementById('licenseCard');
+  const isBoss = bossMode || currentTable === 'boss';
+  card.classList.toggle('boss', isBoss);
+
+  const vehId = isBoss ? 'v_boss' : TABLE_INFO[currentTable].vehicleId;
+  const veh = VEHICLES.find(v => v.id === vehId);
+  _lastRewardVehicleId = veh.id;
+
+  document.getElementById('rewardHeading').textContent = isBoss
+    ? '🏆 GRAND PRIX CHAMPION! 🏆'
+    : `🎉 ${veh.name} UNLOCKED! 🎉`;
+  document.getElementById('rewardSub').textContent = isNew
+    ? 'Brand new machine added to your Garage & Hangar!'
+    : 'Your Official Turbo & Sky Academy License';
+
+  document.getElementById('licKicker').textContent = isBoss
+    ? 'SUPERSONIC GRAND PRIX • CHAMPION LICENSE'
+    : 'TURBO & SKY ACADEMY • MASTER LICENSE';
+  document.getElementById('licTitle').textContent = isBoss
+    ? 'SUPERSONIC BOSS ACE'
+    : `MASTER OF THE ×${currentTable} TABLE`;
+  document.getElementById('licVehicleSvg').innerHTML = svgVehicle(veh.id);
+  document.getElementById('licVehicleName').textContent = `${veh.name} (${veh.cls})`;
+  document.getElementById('licTrick').textContent = isBoss
+    ? `Defeated the Boss Grand Prix! Best Score: ${progress.boss?.bestScore || _raceScore}/${BOSS_QUESTIONS}`
+    : `Secret Trick: ${TABLE_INFO[currentTable].trickName} — ${TABLE_INFO[currentTable].tip}`;
+
+  const stars = isBoss ? (progress.boss?.stars || 3) : Math.max(1, progress[currentTable]?.stars || 3);
+  document.getElementById('licStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+  document.getElementById('licPilot').textContent = heroName || 'Ace Pilot';
+  document.getElementById('licSpeed').textContent = `Top Speed: ${topSpeedOverride || veh.speed}`;
+  const dt = isBoss ? progress.boss?.firstWonDate : progress[currentTable]?.learnedDate;
+  document.getElementById('licDate').textContent = dt ? `Awarded ${dt}` : '';
+
+  const nextRec = getRecommendedTable();
+  document.getElementById('rewardNextBtn').textContent = `Next Mission: ×${nextRec} →`;
+
+  showSection('reward');
+  if (isNew) {
+    sfxFanfare();
+    sfxRev(veh.type === 'air');
+    burstConfetti(180);
+    speak(`Incredible racing ${heroName || 'champion'}! You unlocked the ${veh.name}!`);
+  } else {
+    sfxCorrect();
+    burstConfetti(50);
+  }
+}
+
+function equipRewardVehicle() {
+  settings.selectedVehicle = _lastRewardVehicleId;
+  saveSettings();
+  const veh = getActiveVehicle();
+  sfxRev(veh.type === 'air');
+  renderTopbar();
+  goHome();
+}
+
+function afterRewardNext() {
+  sfxTap();
+  openMissionHub(getRecommendedTable());
+}
+
+// ============================================================================
+// 12. SETTINGS, NAVIGATION, KEYBOARD & UTILS
+// ============================================================================
+function openSettings() {
+  sfxTap();
+  document.getElementById('setFreeUnlock').classList.toggle('on', settings.freeUnlock);
+  document.getElementById('setSfx').classList.toggle('on', settings.sfx);
+  document.getElementById('setVoice').classList.toggle('on', settings.voice);
+  document.getElementById('setNamePreview').textContent = heroName || 'Ace Pilot';
+  document.getElementById('settingsModal').classList.remove('hidden');
+}
+function closeSettings() {
+  sfxTap();
+  document.getElementById('settingsModal').classList.add('hidden');
+  renderHome();
+}
+function toggleSetting(key) {
+  settings[key] = !settings[key];
+  saveSettings();
+  sfxTap();
+  renderTopbar();
+  openSettings();
+}
+function toggleSfx() {
+  settings.sfx = !settings.sfx;
+  saveSettings();
+  if (settings.sfx) sfxTap();
+  renderTopbar();
+}
+function toggleVoice() {
+  settings.voice = !settings.voice;
+  if (!settings.voice) speakStop();
+  saveSettings();
+  sfxTap();
+  renderTopbar();
+}
+function ensureName() {
+  if (heroName) return;
+  const n = prompt("What's your pilot name?", '');
+  heroName = (n && n.trim()) ? n.trim().slice(0, 20) : 'Ace Pilot';
+  localStorage.setItem('mathHeroesName', heroName);
+  renderTopbar();
+}
+function changeName() {
+  const n = prompt('Enter pilot callsign:', heroName || '');
+  if (n && n.trim()) {
+    heroName = n.trim().slice(0, 20);
+    localStorage.setItem('mathHeroesName', heroName);
+    renderTopbar();
+    const prev = document.getElementById('setNamePreview');
+    if (prev) prev.textContent = heroName;
+  }
+}
+function resetProgress() {
+  if (!confirm('Reset all race stars and unlocked cars/jets?')) return;
+  progress = {};
+  settings.selectedVehicle = 'starter_car';
+  saveProgress();
+  saveSettings();
+  closeSettings();
+  goHome();
+}
+
+function showSection(id) {
+  speakStop();
+  if (id !== 'stage3') stopRunwayLoop();
+  if (id !== 'stage4') stopRaceLoop();
+  ['home', 'hangar', 'missionHub', 'stage1', 'stage2', 'stage3', 'stage4', 'results', 'reward'].forEach(s => {
+    document.getElementById(s).classList.toggle('hidden', s !== id);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function goHome() {
+  sfxTap();
+  bossMode = false;
+  renderHome();
+  showSection('home');
+}
+
+function rand(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+function burstConfetti(count) {
+  const root = document.getElementById('confetti');
+  const colors = ['#ffd000', '#00f5d4', '#ff3b5c', '#38bdf8', '#22c55e', '#a855f7'];
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('span');
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.background = colors[i % colors.length];
+    s.style.animationDelay = (Math.random() * 0.45) + 's';
+    s.style.transform = `rotate(${Math.random() * 360}deg)`;
+    root.appendChild(s);
+    setTimeout(() => s.remove(), 2400);
+  }
+}
+
+// Keyboard controls: Space = Runway Boost, 1-4 = Race Answer
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && !document.getElementById('stage3').classList.contains('hidden')) {
+    if (_runwayState && _runwayState.mode === 'pilot') {
+      e.preventDefault();
+      triggerRunwayBoost();
+    }
+  }
+  if (!document.getElementById('stage4').classList.contains('hidden') && !_raceLocked) {
+    const idx = ['Digit1', 'Digit2', 'Digit3', 'Digit4'].indexOf(e.code);
+    if (idx !== -1) {
+      const btns = document.querySelectorAll('#choicesGrid .choice-btn');
+      if (btns[idx]) btns[idx].click();
+    }
+  }
+});
+
+// Canvas tap triggers boost during Pilot Runway Run
+document.getElementById('runwayCanvas').addEventListener('pointerdown', () => {
+  if (_runwayState && _runwayState.mode === 'pilot') triggerRunwayBoost();
+});
+document.addEventListener('click', () => { getAC(); }, { once: true });
+
+// Boot!
+renderHome();
+</script>
+</body>
+</html>
