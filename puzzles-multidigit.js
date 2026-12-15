@@ -111,13 +111,28 @@
     return shuffleArr(Array.from(s));
   }
 
+  const CAT_VEHICLES = {
+    hypercars: ['car_koenig_jesko', 'car_mcmurtry', 'v_16', 'car_koenig_regera', 'car_pagani_zondar', 'car_rimac_nevera', 'car_mclaren_f1'],
+    gt_legends: ['car_bmw_m4', 'v_4', 'v_8', 'v_18', 'car_bmw_m3gtr', 'car_merc_sls', 'car_aston_db5', 'car_porsche_gt3rs'],
+    warbirds: ['air_spitfire', 'air_spitfire_14', 'air_p51', 'v_2', 'air_corsair', 'air_hurricane', 'air_mosquito'],
+    boeing_giants: ['air_boeing_747', 'air_boeing_787', 'air_boeing_777x', 'air_a380', 'v_3', 'air_an225', 'air_boeing_b52'],
+    stealth_space: ['air_f22', 'v_7', 'v_5', 'v_12', 'v_19', 'air_f14', 'air_boeing_chinook', 'air_tejas']
+  };
+
+  function pickCatVehicle(catId) {
+    const ids = CAT_VEHICLES[catId] || CAT_VEHICLES.hypercars;
+    const vid = pickOne(ids);
+    return (window.VEHICLES_DB || []).find(v => v.id === vid) || window.VEHICLES_DB[0];
+  }
+
   // Generate 8 varied, themed puzzles per category
   function generateCategoryPuzzles(catId) {
     const puzzles = [];
     for (let i = 0; i < 8; i++) {
-      const kind = i % 4; // 0: themed story, 1: missing-factor lock, 2: 2x2 grid matrix, 3: division/true-false combo
+      const veh = pickCatVehicle(catId);
+      const kind = i % 4; // 0: themed story, 1: missing-factor lock, 2: 2x2 grid matrix, 3: division fair-share
       if (kind === 0) {
-        puzzles.push(makeStoryPuzzle(catId));
+        puzzles.push(makeStoryPuzzle(catId, veh));
       } else if (kind === 1) {
         const a = randInt(3, 16);
         const b = randInt(3, 10);
@@ -125,8 +140,10 @@
         const hideFirst = i % 2 === 0;
         puzzles.push({
           type: 'lock',
-          kicker: '🔐 NITRO CODE LOCK',
-          prompt: hideFirst ? `Crack the missing gear number:` : `Unlock the missing turbo multiplier:`,
+          vehicleId: veh.id,
+          vehicleName: veh.name,
+          kicker: `🔐 ${veh.name.toUpperCase()} — NITRO LOCK`,
+          prompt: hideFirst ? `Crack the missing gear code to start the <strong>${veh.name}</strong>:` : `Unlock the turbo multiplier for the <strong>${veh.name}</strong>:`,
           visualHtml: `<div class="odometer" style="font-size:1.85rem;">
             ${hideFirst ? `<span style="color:var(--red);">[ ? ]</span> × ${b}` : `${a} × <span style="color:var(--red);">[ ? ]</span>`} = <span class="hl">${prod}</span>
           </div>`,
@@ -136,14 +153,15 @@
           explain: `${a} × ${b} = ${prod} (so ${prod} ÷ ${hideFirst ? b : a} = ${hideFirst ? a : b})`
         });
       } else if (kind === 2) {
-        // 2x2 Squadron Grid Puzzle: Row headers r1, r2; Col headers c1, c2; bottom-right cell is '?'
         const r1 = randInt(2, 9), r2 = randInt(3, 12);
         const c1 = randInt(2, 8), c2 = randInt(3, 9);
         const ans = r2 * c2;
         puzzles.push({
           type: 'matrix',
-          kicker: '📐 SQUADRON FORMATION MATRIX',
-          prompt: `Every bay = Row × Column. Find the missing glowing bay!`,
+          vehicleId: veh.id,
+          vehicleName: veh.name,
+          kicker: `📐 ${veh.name.toUpperCase()} — FORMATION MATRIX`,
+          prompt: `Every hangar bay = Row × Column for the <strong>${veh.name}</strong> fleet. Find the glowing bay!`,
           visualHtml: `
             <div style="display:inline-grid; grid-template-columns: 52px 68px 68px; gap:6px; margin:8px auto; font-weight:900;">
               <div class="hud-chip" style="color:var(--gold);">×</div>
@@ -162,16 +180,17 @@
           explain: `Row ${r2} × Column ${c2} = ${ans}`
         });
       } else {
-        // Division / Fair-share rescue puzzle
         const d = randInt(3, 15);
         const q = randInt(3, 10);
         const total = d * q;
-        const unit = catId === 'boeing_giants' ? 'passengers' : catId === 'warbirds' ? 'Spitfires' : catId === 'stealth_space' ? 'fuel pods' : 'racing tires';
+        const unit = catId === 'boeing_giants' ? 'passengers' : catId === 'warbirds' ? 'propeller parts' : catId === 'stealth_space' ? 'fuel pods' : 'racing tires';
         const container = catId === 'boeing_giants' ? 'rows' : catId === 'warbirds' ? 'squadrons' : catId === 'stealth_space' ? 'jets' : 'cars';
         puzzles.push({
           type: 'div_story',
-          kicker: '➗ FAIR-SHARE HANGAR SPLIT',
-          prompt: `You have <strong>${total} ${unit}</strong>. Each group takes <strong>${d}</strong>. How many full ${container}?`,
+          vehicleId: veh.id,
+          vehicleName: veh.name,
+          kicker: `➗ ${veh.name.toUpperCase()} — FAIR-SHARE SPLIT`,
+          prompt: `Crew loaded <strong>${total} ${unit}</strong> for the <strong>${veh.name}</strong> team (${d} each). How many full ${container}?`,
           visualHtml: `<div class="odometer">${total} ÷ ${d} = <span class="hl">?</span></div>`,
           ans: q,
           choices: makeChoices(q, 2),
@@ -183,14 +202,13 @@
     return puzzles;
   }
 
-  function makeStoryPuzzle(catId) {
+  function makeStoryPuzzle(catId, veh) {
     if (catId === 'hypercars') {
       const laps = randInt(4, 9), km = randInt(11, 18);
-      const car = pickOne(['Koenigsegg Jesko', 'McMurtry Spéirling', 'Bugatti Chiron', 'Pagani Zonda R']);
       const ans = laps * km;
       return {
-        type: 'story', kicker: '🏎️ HYPERCAR LAP CHALLENGE',
-        prompt: `A <strong>${car}</strong> blasts <strong>${laps} laps</strong> on a <strong>${km} km</strong> test track. Total km driven?`,
+        type: 'story', vehicleId: veh.id, vehicleName: veh.name, kicker: '🏎️ HYPERCAR LAP CHALLENGE',
+        prompt: `A <strong>${veh.name}</strong> (${veh.speed}) blasts <strong>${laps} laps</strong> on a <strong>${km} km</strong> track. Total km?`,
         visualHtml: `<div class="odometer">${laps} × ${km} = <span class="hl">?</span> km</div>`,
         ans, choices: makeChoices(ans, laps),
         hint: `Split ${km} into 10 + ${km - 10}: (${laps}×10) + (${laps}×${km - 10})`,
@@ -199,12 +217,11 @@
     }
     if (catId === 'gt_legends') {
       const cars = randInt(5, 16), parts = pickOne([4, 6, 8]);
-      const brand = pickOne(['BMW M4 GT3', 'Mercedes-AMG ONE', 'Aston Martin Valkyrie', 'Porsche 911 GT3 RS']);
       const label = parts === 4 ? 'racing tires' : parts === 6 ? 'titanium bolts' : 'V8 cylinders';
       const ans = cars * parts;
       return {
-        type: 'story', kicker: '🏁 PIT CREW BUILD',
-        prompt: `The pit lane lines up <strong>${cars} ${brand}</strong> cars. Each needs <strong>${parts} ${label}</strong>. How many total?`,
+        type: 'story', vehicleId: veh.id, vehicleName: veh.name, kicker: '🏁 PIT CREW BUILD',
+        prompt: `The pit lane lines up <strong>${cars} ${veh.name}</strong> cars. Each needs <strong>${parts} ${label}</strong>. How many total?`,
         visualHtml: `<div class="odometer">${cars} × ${parts} = <span class="hl">?</span></div>`,
         ans, choices: makeChoices(ans, parts),
         hint: cars > 10 ? `(10×${parts}) + (${cars - 10}×${parts})` : `${cars} groups of ${parts}`,
@@ -213,11 +230,10 @@
     }
     if (catId === 'warbirds') {
       const squads = randInt(4, 9), planes = randInt(6, 14);
-      const plane = pickOne(['Supermarine Spitfires', 'P-51 Mustangs', 'P-38 Lightnings', 'F4U Corsairs']);
       const ans = squads * planes;
       return {
-        type: 'story', kicker: '🛩️ WARBIRD SCRAMBLE',
-        prompt: `<strong>${squads} squadrons</strong> of <strong>${planes} ${plane}</strong> take off together! How many warbirds in the sky?`,
+        type: 'story', vehicleId: veh.id, vehicleName: veh.name, kicker: '🛩️ WARBIRD SCRAMBLE',
+        prompt: `<strong>${squads} squadrons</strong> of <strong>${planes} ${veh.name}</strong> take off together! How many aircrafts?`,
         visualHtml: `<div class="odometer">${squads} × ${planes} = <span class="hl">?</span> planes</div>`,
         ans, choices: makeChoices(ans, squads),
         hint: planes > 10 ? `(${squads}×10) + (${squads}×${planes - 10})` : `${squads} × ${planes}`,
@@ -226,11 +242,10 @@
     }
     if (catId === 'boeing_giants') {
       const rows = randInt(6, 15), seats = pickOne([6, 8, 9, 10]);
-      const jet = pickOne(['Boeing 747-8', 'Boeing 787 Dreamliner', 'Boeing 777X', 'Airbus A380']);
       const ans = rows * seats;
       return {
-        type: 'story', kicker: '🛫 CABIN SEAT MAP',
-        prompt: `A <strong>${jet}</strong> deck has <strong>${rows} rows</strong> with <strong>${seats} seats</strong> in each row. How many passengers fit?`,
+        type: 'story', vehicleId: veh.id, vehicleName: veh.name, kicker: '🛫 CABIN SEAT MAP',
+        prompt: `A <strong>${veh.name}</strong> deck has <strong>${rows} rows</strong> with <strong>${seats} seats</strong> per row. Total passengers?`,
         visualHtml: `<div class="odometer">${rows} × ${seats} = <span class="hl">?</span> seats</div>`,
         ans, choices: makeChoices(ans, seats),
         hint: rows > 10 ? `(10×${seats}) + (${rows - 10}×${seats})` : `${rows} rows of ${seats}`,
@@ -238,11 +253,10 @@
       };
     }
     const jets = randInt(4, 12), mach = randInt(3, 9);
-    const craft = pickOne(['F-22 Raptor', 'SR-71 Blackbird', 'Boeing Apache', 'NASA Space Shuttle']);
     const ans = jets * mach;
     return {
-      type: 'story', kicker: '🚀 RADAR INTERCEPT',
-      prompt: `<strong>${jets} ${craft}</strong> units each carry <strong>${mach} turbo sensors</strong>. Total sensors online?`,
+      type: 'story', vehicleId: veh.id, vehicleName: veh.name, kicker: '🚀 RADAR INTERCEPT',
+      prompt: `<strong>${jets} ${veh.name}</strong> units each carry <strong>${mach} turbo sensors</strong>. Total sensors online?`,
       visualHtml: `<div class="odometer">${jets} × ${mach} = <span class="hl">?</span> sensors</div>`,
       ans, choices: makeChoices(ans, mach),
       hint: `${jets} groups of ${mach}`,
@@ -319,6 +333,7 @@
         <span class="vehicle-tag">${p.kicker}</span>
         <span class="hud-chip">Puzzle ${_puzIdx + 1} / ${_puzList.length} • ⭐ ${_puzScore}</span>
       </div>
+      ${p.vehicleId ? `<div style="width:150px; margin:0 auto 6px;">${window.svgVehicleById(p.vehicleId)}</div>` : ''}
       <div style="text-align:center; font-size:1.08rem; line-height:1.45; margin-bottom:10px;">${p.prompt}</div>
       <div style="text-align:center;">${p.visualHtml}</div>
       <div style="text-align:center; color:var(--cyan); font-size:0.88rem; margin:8px 0 12px;">💡 Hint: ${p.hint}</div>
@@ -343,8 +358,17 @@
       btn.classList.add('correct');
       _puzScore++;
       window.sfxCorrect();
-      document.getElementById('puzFeedback').innerHTML = `<span style="color:var(--green);">⚡ CRACKED IT! ${p.explain}</span>`;
-      setTimeout(() => { _puzIdx++; renderCurrentPuzzle(); }, 900);
+      const factObj = (p.vehicleId && window.FactEngine) ? window.FactEngine.nextFact(p.vehicleId, true) : null;
+      if (window.renderTopbar) window.renderTopbar();
+      const factHtml = factObj
+        ? `<div class="fact-discovery-box" style="margin-top:8px;">
+            <span class="fact-new-pill">${factObj.isBrandNew ? '✨ NEW FACT!' : '💡 FACT ' + factObj.index + '/' + factObj.total}</span>
+            <strong>${factObj.vehicle.name}:</strong> ${factObj.text}
+          </div>`
+        : '';
+      document.getElementById('puzFeedback').innerHTML =
+        `<div style="color:var(--green);">⚡ CRACKED IT! ${p.explain}</div>${factHtml}
+         <div class="row" style="margin-top:8px;"><button class="btn cyan" style="padding:8px 18px;" onclick="window.nextCategoryPuzzle()">Next Puzzle →</button></div>`;
     } else {
       btn.classList.add('wrong');
       window.sfxWrong();
@@ -428,20 +452,36 @@
     });
   }
 
+  window.nextCategoryPuzzle = function () {
+    window.sfxTap();
+    _puzIdx++;
+    renderCurrentPuzzle();
+  };
+
   function makeMultiDigitProblem(levelId) {
-    let a, b;
+    // Pick a real km/h vehicle from VEHICLES_DB to tie 2D & 3D math to real speed/distance!
+    const kmhVehicles = (window.VEHICLES_DB || []).filter(v => v.unit === 'km/h' && v.maxNum >= 210 && v.maxNum <= 999);
+    const veh = pickOne(kmhVehicles.length ? kmhVehicles : window.VEHICLES_DB);
+    let a, b, missionStory;
     if (levelId === 'm2x1') {
       a = randInt(12, 89); if (a % 10 === 0) a += 3;
       b = randInt(2, 9);
+      missionStory = `${veh.type === 'air' ? '✈️' : '🏎️'} <strong>${veh.name}</strong> completes <strong>${b}</strong> runs of <strong>${a} km</strong> each — total distance?`;
     } else if (levelId === 'm2x2') {
       a = randInt(12, 49); if (a % 10 === 0) a += 2;
       b = randInt(11, 29); if (b % 10 === 0) b += 3;
+      missionStory = `${veh.type === 'air' ? '✈️' : '🏎️'} <strong>${veh.name}</strong> fleet: <strong>${b}</strong> squads × <strong>${a} km</strong> test loop!`;
     } else if (levelId === 'm3x1') {
-      a = randInt(112, 689); if (a % 10 === 0) a += 4;
-      b = randInt(2, 9);
+      // Use the vehicle's ACTUAL 3-digit top speed (e.g. 306 km/h McMurtry, 531 km/h Jesko, 657 km/h Spitfire, 988 km/h Boeing 747)!
+      a = (veh.maxNum >= 110 && veh.maxNum <= 995) ? veh.maxNum : randInt(124, 689);
+      if (a % 10 === 0) a += 4;
+      b = randInt(2, 7);
+      missionStory = `${veh.type === 'air' ? '✈️' : '🏎️'} REAL SPEED MISSION: <strong>${veh.name}</strong> ${veh.type === 'air' ? 'flies' : 'drives'} at <strong>${a} km/h</strong> for <strong>${b} hours</strong> — how many km?`;
     } else {
-      a = randInt(112, 345); if (a % 10 === 0) a += 5;
-      b = randInt(11, 19);
+      a = (veh.maxNum >= 110 && veh.maxNum <= 490) ? veh.maxNum : randInt(112, 345);
+      if (a % 10 === 0) a += 5;
+      b = randInt(11, 18);
+      missionStory = `${veh.type === 'air' ? '✈️' : '🏎️'} ORBITAL DISTANCE: <strong>${veh.name}</strong> cruises <strong>${a} km</strong> per stage × <strong>${b} stages</strong>!`;
     }
     const cols = a >= 100
       ? [Math.floor(a / 100) * 100, Math.floor((a % 100) / 10) * 10, a % 10].filter(x => x > 0)
@@ -456,7 +496,7 @@
         cells.push({ r, c, ri, ci, val: r * c, solved: false });
       });
     });
-    return { levelId, a, b, ans: a * b, cols, rows, cells, sumSolved: false };
+    return { levelId, a, b, ans: a * b, cols, rows, cells, sumSolved: false, vehicle: veh, missionStory, unlockedFact: null };
   }
 
   function openMultiDigitLab(levelId) {
@@ -538,12 +578,20 @@
         </div>`;
     } else {
       const partsStr = p.cells.map(c => c.val).join(' + ');
+      const f = p.unlockedFact;
+      const factHtml = f
+        ? `<div class="fact-discovery-box" style="margin:10px 0;">
+            <span class="fact-new-pill">${f.isBrandNew ? '✨ NEW FACT DISCOVERED!' : '💡 FACT ' + f.index + '/' + f.total}</span>
+            <strong>${f.vehicle.name}:</strong> ${f.text}
+          </div>`
+        : '';
       stepPanel = `
         <div class="trick-panel" style="border-color:var(--green); background:rgba(34,197,94,0.12);">
           <div style="font-size:1.65rem; font-weight:900; color:var(--green);">🚀 LAUNCHED! ${p.a} × ${p.b} = ${p.ans}!</div>
-          <div style="color:#cbd5e1; margin:6px 0 12px;">${partsStr} = <strong>${p.ans}</strong></div>
+          <div style="color:#cbd5e1; margin:6px 0 8px;">${partsStr} = <strong>${p.ans}</strong></div>
+          ${factHtml}
           <div class="row">
-            <button class="btn big cyan" onclick="window.openMultiDigitLab('${p.levelId}')">🎲 Try Another Problem</button>
+            <button class="btn big cyan" onclick="window.openMultiDigitLab('${p.levelId}')">🎲 New Real-Speed Mission</button>
             <button class="btn big" onclick="window.startMultiDigitRace('${p.levelId}')">🏁 Race This Level (10 Q)!</button>
           </div>
         </div>`;
@@ -551,6 +599,8 @@
 
     body.innerHTML = `
       <div style="text-align:center;">
+        ${p.vehicle ? `<div style="width:155px; margin:0 auto 4px;">${window.svgVehicleById(p.vehicle.id)}</div>` : ''}
+        ${p.missionStory ? `<div style="font-size:0.96rem; color:#e2e8f0; margin-bottom:8px;">${p.missionStory}</div>` : ''}
         <div class="odometer" style="margin:0 0 10px; font-size:1.8rem;">
           <span class="hl">${p.a}</span> × <span class="hl">${p.b}</span> = ${p.sumSolved ? `<span style="color:var(--green);">${p.ans}</span>` : '<span style="color:var(--cyan);">?</span>'}
         </div>
@@ -581,6 +631,10 @@
     if (val === ans) {
       btn.classList.add('correct');
       _mdProblem.sumSolved = true;
+      if (_mdProblem.vehicle && window.FactEngine) {
+        _mdProblem.unlockedFact = window.FactEngine.nextFact(_mdProblem.vehicle.id, true);
+        if (window.renderTopbar) window.renderTopbar();
+      }
       window.sfxFanfare();
       window.burstConfetti(70);
       window.speak(`Awesome! ${_mdProblem.a} times ${_mdProblem.b} equals ${_mdProblem.ans}!`);
@@ -600,6 +654,8 @@
       qs.push({
         op: '×', a: p.a, b: p.b, ans: p.ans,
         table: null, factor: null,
+        customStory: p.missionStory,
+        vehicleId: p.vehicle ? p.vehicle.id : null,
         customHint: `Split: ${p.cols.join('+')} × ${p.rows.join('+')}`,
         customExplain: hintParts + ` = ${p.ans}`
       });

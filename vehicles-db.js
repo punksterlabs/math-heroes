@@ -345,13 +345,348 @@
     ['air_blueangel', 'Blue Angels F/A-18', 'Boeing', 'fighter', '#1d4ed8', '#1e3a8a', '#ffd000', 'Airshow Diamond', 'Mach 1.8', 1.8, 'Mach', 'stars:48', 'Flies wingtip-to-wingtip just 18 inches apart in famous blue & gold!']
   ];
 
+  // ============================================================================
+  // MULTI-FACT ENCYCLOPEDIA (4-5 UNIQUE REAL FACTS PER VEHICLE -> 450+ FACTS!)
+  // ============================================================================
+  const EXTRA_FACTS = {
+    car_mcmurtry: [
+      'Its twin electric fans create 2,000 kg of downforce even while standing still — theoretically enough to drive upside down on a ceiling!',
+      'Smashed the famous Goodwood Hillclimb record in just 39.08 seconds — beating Formula 1 cars!',
+      'Only 3.45 meters long and barely 1 meter tall, making it look like a miniature Batmobile!',
+      'Weighs under 1,000 kg yet packs 1,000 horsepower — a 1:1 power-to-weight ratio!'
+    ],
+    car_bmw_m4: [
+      'Its 3.0-liter P58 twin-turbo inline-6 engine races non-stop for 24 hours at Spa and Nürburgring!',
+      'Uses a carbon-fiber roof and doors to stay super light through sharp corners!',
+      'The BMW M tri-color stripes stand for Bavaria (light blue), Motorsport (red), and their union (violet)!',
+      'Its huge swan-neck rear wing hangs from the top so air flows smoothly underneath!'
+    ],
+    car_koenig_jesko: [
+      'Features a 9-speed Light Speed Transmission with 7 clutches that shifts gears in 2 milliseconds!',
+      'On E85 biofuel its 5.0L twin-turbo V8 makes 1,600 hp — that is 200 hp from EVERY cylinder!',
+      'Twin F-15-inspired tail fins replace the rear wing to slice wind drag down to 0.278 Cd!',
+      'Named after company founder Christian von Koenigsegg’s father, Jesko!'
+    ],
+    air_spitfire: [
+      'Its graceful elliptical wing was one of the thinnest, most aerodynamic wings of World War II!',
+      'Powered by a 27-liter Rolls-Royce Merlin V12 engine that could climb to 40,000 feet!',
+      'Over 20,300 Spitfires were built — the only British fighter produced continuously throughout WWII!',
+      'Could roll 360 degrees in seconds, out-turning almost every rival plane in the sky!'
+    ],
+    air_boeing_747: [
+      'Its tail fin stands 19.4 meters tall — as high as a 6-story building!',
+      'Its 68.4-meter wingspan is longer than the Wright brothers’ entire first flight in 1903!',
+      'Packed with 6 million parts and 275 kilometers of hidden electrical wiring!',
+      'Four giant turbofan engines can lift 440 tons off the runway — as heavy as 75 elephants!'
+    ],
+    air_f22: [
+      'Twin thrust-vectoring jet nozzles tilt up and down 20 degrees so it can do mid-air backflips!',
+      'Radar cross-section is as tiny as a marble — enemy radar barely sees it coming!',
+      'Carries all its gear inside internal bays so nothing sticks out to slow it down!',
+      'Can climb vertically straight into the clouds like a space rocket!'
+    ],
+    v_4: [
+      'Formula 1 tires reach 100°C so the rubber gets sticky like glue on the racetrack!',
+      'At 200 km/h, an F1 car creates enough downforce to theoretically drive upside down in a tunnel!',
+      'Pit crews change all 4 wheels on a Mercedes F1 car in around 2.0 seconds!',
+      'Its steering wheel has over 20 buttons and dials — like a fighter jet cockpit!'
+    ],
+    v_6: [
+      'Five locking differentials let all 6 giant tires grip deep sand dunes simultaneously!',
+      'Has an onboard air compressor that inflates or deflates all 6 tires in 20 seconds from inside the cabin!',
+      'Portal axles raise the belly nearly half a meter above rocks and rivers!',
+      'Weighs nearly 4 tons yet sprints 0–100 km/h in under 7 seconds!'
+    ],
+    v_8: [
+      'Its Cosworth 6.5-liter V12 screams all the way to 11,100 RPM — like a classic F1 engine!',
+      'Two giant Venturi tunnels under the floor suck the Valkyrie onto the road!',
+      'Even the Aston Martin nose badge is laser-etched aluminum thinner than a human hair to save weight!',
+      'Generates 1,100 kg of downforce at track speed without a giant skyscraper wing!'
+    ],
+    v_7: [
+      'So fast that friction with air heated its nose past 300°C — hot enough to bake a pizza!',
+      'Its fuel tanks actually leaked on the ground until supersonic heat expanded the titanium plates tight!',
+      'Pilots wore full pressurized spacesuits because it cruised at 85,000 feet where the sky turns black!',
+      'Flew from New York to London in just 1 hour and 54 minutes — a record that still stands!'
+    ],
+    v_3: [
+      'Flew at 60,000 feet — high enough for passengers to see the curve of Earth!',
+      'At Mach 2, heat stretched Concorde’s fuselage by 20 centimeters in mid-air!',
+      'Left London and arrived in New York earlier on the clock than when it took off!',
+      'Used 4 Olympus turbojets with afterburners — the only passenger airliner to ever do so!'
+    ],
+    v_12: [
+      'Covered in over 24,000 black thermal tiles to survive 1,650°C fiery re-entry from space!',
+      'Re-entered the atmosphere at Mach 25 — 25 times the speed of sound!',
+      'Landed completely unpowered as the world’s heaviest glider at 340 km/h!',
+      'Launched the Hubble Space Telescope and helped build the International Space Station!'
+    ],
+    v_16: [
+      'At 490 km/h it gulps 60,000 liters of air every minute — as much as a person breathes in 4 days!',
+      'Four massive turbochargers feed 16 cylinders arranged in a compact W shape!',
+      'Its special Michelin tires spin 4,100 times per minute at top speed!',
+      'Uses 10 separate radiators just to keep the monster W16 engine cool!'
+    ],
+    v_18: [
+      'Its tiny 1.6-liter F1 turbo V6 revs to 11,000 RPM and teams up with 4 electric motors!',
+      'In Race Mode, louvres pop open over the front fenders and the rear wing extends automatically!',
+      'Only 275 Mercedes-AMG ONE hypercars were hand-built for the entire world!',
+      'Holds the Nürburgring Nordschleife production car lap record!'
+    ],
+    v_19: [
+      'Spanning 52 meters wide, it carries zero vertical tail fins — computers balance it 100 times per second!',
+      'Its flying-wing shape gives it a radar signature smaller than a pigeon!',
+      'Can fly over 11,000 km non-stop on a single fuel load — and refuel in mid-air!',
+      'Four jet engines are buried deep inside the wing so heat stays hidden from infrared sensors!'
+    ],
+    v_5: [
+      'Two 2,000-horsepower turboshaft engines spin its 4-blade main rotor!',
+      'Its night-vision camera lets pilots fly in pitch-black darkness like daytime!',
+      'Armor around the cockpit can protect the two-pilot crew in tough conditions!',
+      'Can fly sideways and backwards almost as agilely as forwards!'
+    ],
+    v_10: [
+      'Combines an EJ200 fighter jet engine with a high-speed rocket booster!',
+      'Its solid forged-aluminum wheels have zero rubber tires because rubber would shred past 1,000 km/h!',
+      'Wheels spin at 10,200 RPM — 170 full rotations every single second!',
+      'Uses two parachutes plus airbrakes to slow down across the desert salt flats!'
+    ],
+    air_boeing_787: [
+      'Over 50% of its airframe is lightweight carbon-fiber composite instead of heavy aluminum!',
+      'Its windows have no plastic shades — push a button and electronic gel tints the glass dark blue!',
+      'Burns 20% less fuel than older jets of the same size thanks to sleek raked wingtips!',
+      'Can fly non-stop over 14,000 km — halfway around planet Earth!'
+    ],
+    air_boeing_777x: [
+      'Powered by the GE9X — the largest jet engine ever built, wider than a Boeing 737 cabin!',
+      'Its 3.5-meter folding wingtips lock flat before takeoff and fold up right after landing!',
+      'Longest twin-engine airliner in history at nearly 77 meters long!',
+      'Its giant carbon wings span 71.8 meters tip to tip!'
+    ],
+    air_boeing_b52: [
+      'Eight jet engines are paired into 4 twin pods hanging under its massive swept wings!',
+      'Its main landing gear can swivel sideways so it can land in fierce crosswinds like a crab!',
+      'Wingspan is 56.4 meters — flexible enough to flap several meters up and down in turbulence!',
+      'First flew in 1952 and is expected to keep flying past its 100th birthday!'
+    ],
+    air_boeing_chinook: [
+      'Its front and rear rotors spin in opposite directions so it doesn’t need a tail rotor!',
+      'Because the blades overlap, gears keep them perfectly timed so they NEVER collide!',
+      'Can float briefly on water to drop off and pick up rescue boats!',
+      'One of the fastest heavy-lift helicopters ever built at 315 km/h!'
+    ],
+    air_a380: [
+      'Its wings are 54% larger than a Boeing 747 — big enough to park 70 cars on!',
+      'Has 22 landing wheels to spread its 575-ton takeoff weight safely onto runways!',
+      'Two full-length decks give passengers room for lounges, staircases, and 500+ seats!',
+      'Its tail stands 24 meters high — taller than a 7-story building!'
+    ],
+    air_an225: [
+      'Powered by 6 massive Progress D-18T turbofan engines — 3 under each giant wing!',
+      'Its twin tail fin was built so it could carry the Buran space shuttle piggyback on top!',
+      '32 landing gear wheels let the 640-ton giant roll down runways safely!',
+      'Its name "Mriya" means "Dream" in Ukrainian!'
+    ],
+    car_aston_db5: [
+      'Hand-built in England with a sleek aluminum body shaped over lightweight steel tubes!',
+      'Its 4.0-liter inline-6 engine made 282 hp — blistering speed in 1963!',
+      'Famous for rotating license plates and ejector-seat gadgets in spy movies!',
+      'Each DB5 took over 1,200 hours of skilled craftsmanship to build!'
+    ],
+    car_bmw_m3gtr: [
+      'BMW dropped a 4.0-liter racing V8 into the M3 chassis to dominate the American Le Mans Series!',
+      'Its straight-cut gearbox makes a famous high-pitched racing whine as speed climbs!',
+      'Won 7 out of 10 races in the 2001 GT championship season!',
+      'Only 10 street-legal Strassenversion cars were built to satisfy racing rules!'
+    ],
+    car_merc_sls: [
+      'Tiny hidden pyrotechnic bolts can detach the gullwing doors safely if the car ever flips!',
+      'Its hand-built 6.2-liter V8 carries a metal plaque signed by the ONE engineer who built it!',
+      'Inspired directly by the legendary 1955 Mercedes 300 SL Gullwing!',
+      'Its long aluminum hood holds the engine behind the front axle for balanced cornering!'
+    ],
+    car_koenig_regera: [
+      'Uses Direct Drive hydraulics instead of multi-speed gears — zero gearshift interruptions!',
+      'Three electric motors fill in instant torque while the twin-turbo V8 spools up!',
+      'Its entire rear clamshell, doors, and hood open at the press of one "Autoskin" button!',
+      'Reaches 400 km/h from a standstill in under 20 seconds!'
+    ],
+    car_mclaren_f1: [
+      'Real 24-karat gold foil lines the engine bay because gold reflects heat better than silver!',
+      'Held the title of fastest naturally aspirated production car for over 25 years!',
+      'Its 6.1-liter BMW-built V12 makes 618 hp with zero turbos!',
+      'Putting the driver dead-center lets you aim the front wheels like a fighter pilot!'
+    ],
+    car_rimac_nevera: [
+      'Broke 23 world acceleration and braking records in ONE single day!',
+      'Torque vectoring adjusts power to each of the 4 wheels 100 times every second!',
+      'Sprints 0–100 km/h in 1.81 seconds — pulling more G-force than a fighter jet catapult!',
+      'Even set a Guinness World Record for driving 275 km/h in REVERSE!'
+    ],
+    air_p51: [
+      'Its special laminar-flow wing and radiator scoop actually turned engine heat into extra thrust!',
+      'Could fly over 2,600 km with drop tanks — escorting bombers all the way across Europe!',
+      'Powered by the same legendary Rolls-Royce Merlin V12 engine as the Spitfire!',
+      'Designed and built from scratch in just 102 days!'
+    ],
+    air_f14: [
+      'Its variable-sweep wings fold backward automatically past Mach 1 like a folding paper dart!',
+      'Twin tail fins and wide fuselage act like an extra lifting body in tight dogfights!',
+      'Could track 24 airborne targets simultaneously from over 160 km away!',
+      'Starred on aircraft carrier decks for over 30 years!'
+    ],
+    air_tejas: [
+      'India’s homegrown Light Combat Aircraft — smallest and lightest supersonic fighter in its class!',
+      'Its tailless compound-delta wing uses 45% lightweight carbon-fiber composites!',
+      'Digital fly-by-wire computers make 100+ tiny wing adjustments every second!',
+      'Named "Tejas" — Sanskrit for "Radiance"!'
+    ]
+  };
+
+  const BRAND_FACTS = {
+    Boeing: [
+      'William Boeing founded Boeing in Seattle in 1916 — starting inside a wooden boathouse!',
+      'Boeing’s Everett factory is the largest building by volume on planet Earth!'
+    ],
+    Spitfire: [
+      'R.J. Mitchell designed the Spitfire after winning the Schneider Trophy seaplane speed races!',
+      'Spitfire pilots said you did not just sit in a Spitfire — you strapped it on like wings!'
+    ],
+    BMW: [
+      'BMW originally built aircraft engines in 1916 — its blue-and-white logo reflects the Bavarian flag!',
+      'Every BMW M car is tested ruthlessly on the 20.8-km Nürburgring Nordschleife track!'
+    ],
+    Mercedes: [
+      'Carl Benz built the very first gasoline automobile in 1886 — the Mercedes three-pointed star means land, sea, and air!',
+      'Mercedes-AMG follows the "One Man, One Engine" rule where one master builder assembles each engine by hand!'
+    ],
+    Koenigsegg: [
+      'Christian von Koenigsegg started his hypercar company in Sweden when he was just 22 years old!',
+      'Koenigsegg’s factory sits inside a former Swedish Air Force fighter jet hangar — that’s why a Ghost Squadron badge sits on their cars!'
+    ],
+    'Aston Martin': [
+      'Aston Martin got its name from founder Lionel Martin winning the Aston Hillclimb race in 1913!',
+      'Every Aston Martin wings badge represents speed, flight, and British grand-touring heritage!'
+    ],
+    McMurtry: [
+      'McMurtry Automotive is based in Gloucestershire, England, engineering ultra-compact electric fan cars!',
+      'Fan-car suction lets McMurtry corner at over 3 Gs — almost like a fighter jet pulling a turn!'
+    ],
+    Ferrari: [
+      'Ferrari’s Prancing Horse emblem was originally painted on the side of a WWI Italian fighter pilot’s plane!',
+      'Every Ferrari is built in Maranello, Italy, right next to its own private Fiorano test track!'
+    ],
+    Bugatti: [
+      'Ettore Bugatti built his first car in 1909 with the motto: "Nothing is too beautiful, nothing is too expensive!"',
+      'Bugatti’s Molsheim Atelier assembles each hypercar like a giant mechanical Swiss watch!'
+    ],
+    Lamborghini: [
+      'Ferruccio Lamborghini built tractors before founding his supercar company in 1963 — most models are named after famous bulls!',
+      'Lamborghini’s scissor doors swing straight up so wide supercars can park in tight spaces!'
+    ],
+    Porsche: [
+      'Porsche has won the grueling 24 Hours of Le Mans endurance race more times than any other brand (19 wins)!',
+      'Porsche’s flat-boxer engines sit super low to give razor-sharp balance around corners!'
+    ],
+    McLaren: [
+      'Bruce McLaren founded McLaren Racing in 1963 — its signature color is bright Papaya Orange!',
+      'McLaren pioneered carbon-fiber monocoque tubs in Formula 1, making racecars lighter and way safer!'
+    ],
+    Pagani: [
+      'Horacio Pagani invented Carbo-Titanium — weaving titanium threads right into carbon fiber!',
+      'Every single bolt on a Pagani is made of lightweight titanium and engraved with the Pagani logo!'
+    ],
+    Lockheed: [
+      'Lockheed’s famous "Skunk Works" secret lab designed the SR-71 Blackbird, F-117, and F-22 Raptor!',
+      'Skunk Works engineers solved impossible Mach-3 heat problems using slide rules before modern supercomputers!'
+    ],
+    Airbus: [
+      'Airbus pioneered digital fly-by-wire sidesticks in passenger airliners — just like fighter jets!',
+      'Airbus builds plane sections across Europe and flies them together inside its giant Beluga whale jets!'
+    ],
+    NASA: [
+      'NASA’s X-planes pushed aviation past Mach 1, Mach 3, Mach 6, and all the way into orbit!',
+      'Every X-plane test flight teaches engineers new aerodynamics used on everyday airliners!'
+    ]
+  };
+
+  function buildFactsForVehicle(v) {
+    const list = [v.fact];
+    if (EXTRA_FACTS[v.id]) {
+      EXTRA_FACTS[v.id].forEach(f => { if (!list.includes(f)) list.push(f); });
+    }
+    if (BRAND_FACTS[v.brand]) {
+      BRAND_FACTS[v.brand].forEach(f => { if (list.length < 5 && !list.includes(f)) list.push(f); });
+    }
+    // Physics & Speed math facts tailored to this exact machine
+    const kmh = v.unit === 'Mach' ? Math.round(v.maxNum * 1235) : v.maxNum;
+    const perMin = Math.max(1, Math.round(kmh / 60));
+    const speedFact = v.unit === 'Mach'
+      ? `Top speed is ${v.speed} (~${kmh.toLocaleString()} km/h) — zooming about ${perMin} km every single minute!`
+      : `At full throttle (${v.speed}), the ${v.name} covers roughly ${perMin} km every single minute!`;
+    if (list.length < 5 && !list.includes(speedFact)) list.push(speedFact);
+
+    const archTips = {
+      fancar: 'Ground-effect fans pull air out from under the floor, creating vacuum grip even at slow corner speeds!',
+      hyper: 'Active aerodynamics adjust flaps and diffusers automatically to balance blazing top speed with corner grip!',
+      gt: 'GT racecars use wide slick tires and vented carbon brakes that glow bright orange under heavy braking!',
+      f1: 'Open-wheel aerodynamics channel rushing air around the front tires to feed the rear diffuser for huge grip!',
+      classic: 'Classic sports cars were sculpted by hand on wooden bucks long before 3D computer wind tunnels existed!',
+      lemans: 'Endurance prototypes are built to run flat-out at 300+ km/h through day, night, and rain for 24 hours!',
+      monster: 'Giant deep-tread tires act like huge shock absorbers over boulders, mud, and desert dunes!',
+      dragster: 'Long needle-thin dragster bodies slice the air cleanly so shockwaves stay behind the cockpit!',
+      airliner: 'High-bypass turbofan engines push huge columns of air quietly while sipping way less fuel than old jets!',
+      warbird: 'Propeller blades are actually tiny spinning wings — they pull air backward to push the plane forward!',
+      fighter: 'Supersonic fighters use variable air intakes to slow Mach-2 air down before it enters the jet turbines!',
+      stealth: 'Stealth coatings absorb radio waves while sharp angled edges reflect radar beams away from antennas!',
+      delta: 'Triangular delta wings stay super strong and thin, slicing smoothly through the Mach-1 sound barrier!',
+      twin: 'Twin engine nacelles give massive backup power and ultra-stable straight-line speed!',
+      chopper: 'Helicopter blades tilt slightly as they spin (called pitch) to climb, hover, or dart sideways!',
+      space: 'Above 80 km altitude the air disappears, so spaceplanes carry their own oxygen tanks to fire rockets!'
+    };
+    const tip = archTips[v.arch];
+    if (list.length < 5 && tip && !list.includes(tip)) list.push(tip);
+    const secPerKm = Math.max(0.5, Math.round((3600 / Math.max(60, kmh)) * 10) / 10);
+    const timeFact = v.type === 'air'
+      ? `Flying flat-out, the ${v.name} rockets across 1 kilometer of sky in just ${secPerKm} seconds!`
+      : `At full speed, the ${v.name} blasts down a 1-kilometer straight in just ${secPerKm} seconds!`;
+    if (list.length < 4 && !list.includes(timeFact)) list.push(timeFact);
+    return list;
+  }
+
+  // Real physical math unit per table (links authentic cars & aircrafts directly to tables 1..20!)
+  const TABLE_REAL_CONTEXT = {
+    1:  [{ id: 'v_1', unit: 'solo F-16 pilot' }, { id: 'car_mcmurtry', unit: 'center cockpit seat' }],
+    2:  [{ id: 'car_mcmurtry', unit: 'electric suction fans' }, { id: 'air_f22', unit: 'afterburner nozzles' }, { id: 'v_2', unit: 'twin tail booms' }],
+    3:  [{ id: 'car_mclaren_f1', unit: 'cockpit seats' }, { id: 'v_3', unit: 'Concorde landing struts' }],
+    4:  [{ id: 'air_boeing_747', unit: 'giant jet engines' }, { id: 'v_4', unit: 'Formula 1 slick tires' }, { id: 'car_rimac_nevera', unit: 'wheel electric motors' }],
+    5:  [{ id: 'air_spitfire_14', unit: 'Griffon prop blades' }, { id: 'v_5', unit: 'Apache sensor pods' }],
+    6:  [{ id: 'v_6', unit: 'monster G63 wheels' }, { id: 'air_an225', unit: 'massive jet engines' }, { id: 'car_bmw_m4', unit: 'inline-6 cylinders' }],
+    7:  [{ id: 'car_koenig_jesko', unit: 'lightning clutches' }, { id: 'v_7', unit: 'SR-71 stealth sensors' }],
+    8:  [{ id: 'car_koenig_jesko', unit: 'twin-turbo V8 cylinders' }, { id: 'air_boeing_b52', unit: 'B-52 jet engines' }, { id: 'car_merc_gtbs', unit: 'AMG V8 cylinders' }],
+    9:  [{ id: 'car_koenig_jesko', unit: 'Light Speed gears' }, { id: 'v_9', unit: 'stealth diamond facets' }],
+    10: [{ id: 'car_viper_acr', unit: 'V10 cylinders' }, { id: 'car_mclaren_solus', unit: 'screaming V10 pistons' }, { id: 'air_boeing_747', unit: 'seats across a row' }],
+    11: [{ id: 'v_11', unit: 'Tuatara aero fins' }, { id: 'air_boeing_787', unit: 'cabin window bays' }],
+    12: [{ id: 'air_spitfire', unit: 'Merlin V12 cylinders' }, { id: 'v_8', unit: 'Valkyrie V12 cylinders' }, { id: 'car_ferrari_laferrari', unit: 'Ferrari V12 pistons' }],
+    13: [{ id: 'v_13', unit: 'X-15 rocket thrusters' }, { id: 'air_spitfire', unit: 'Spitfire wing ribs' }],
+    14: [{ id: 'v_14', unit: 'Le Mans battery packs' }, { id: 'air_boeing_777x', unit: 'folding-wing bolts' }],
+    15: [{ id: 'v_15', unit: 'F-15EX radar arrays' }, { id: 'air_a380', unit: 'first-class pods' }],
+    16: [{ id: 'v_16', unit: 'Bugatti W16 cylinders' }, { id: 'car_bugatti_tourbillon', unit: 'V16 hybrid cylinders' }],
+    17: [{ id: 'v_17', unit: 'Venom F5 carbon vents' }, { id: 'air_boeing_c17', unit: 'cargo pallets' }],
+    18: [{ id: 'v_18', unit: 'AMG ONE aero louvers' }, { id: 'air_blueangel', unit: 'inch wingtip gap' }],
+    19: [{ id: 'v_19', unit: 'B-2 stealth panels' }, { id: 'car_porsche_919', unit: 'Le Mans trophy wins' }],
+    20: [{ id: 'v_20', unit: 'Mach-20 scramjet cells' }, { id: 'air_a380', unit: 'jumbo luggage carts' }]
+  };
+
   function toVehicleObj(r, type) {
-    return {
+    const v = {
       id: r[0], name: r[1], brand: r[2], arch: r[3],
       c1: r[4], c2: r[5], acc: r[6],
       cls: r[7], speed: r[8], maxNum: r[9], unit: r[10],
       unlock: r[11], fact: r[12], type
     };
+    v.facts = buildFactsForVehicle(v);
+    return v;
   }
 
   const ALL_VEHICLES = [
@@ -362,7 +697,119 @@
   const MAP_BY_ID = {};
   ALL_VEHICLES.forEach(v => { MAP_BY_ID[v.id] = v; });
 
+  // Persistent Non-Repeating Fact Deck
+  let _seenFacts = {};
+  try { _seenFacts = JSON.parse(localStorage.getItem('mathHeroesSeenFacts') || '{}') || {}; } catch { _seenFacts = {}; }
+  let _vehCursor = {};
+
+  function saveSeen() {
+    try { localStorage.setItem('mathHeroesSeenFacts', JSON.stringify(_seenFacts)); } catch {}
+  }
+
+  const FactEngine = {
+    stats() {
+      let total = 0;
+      ALL_VEHICLES.forEach(v => total += v.facts.length);
+      return { seen: Object.keys(_seenFacts).length, total };
+    },
+    seenCountFor(vehId) {
+      const v = MAP_BY_ID[vehId];
+      if (!v) return 0;
+      let n = 0;
+      for (let i = 0; i < v.facts.length; i++) if (_seenFacts[`${vehId}:${i}`]) n++;
+      return n;
+    },
+    nextFact(vehId, markSeen = true) {
+      const v = MAP_BY_ID[vehId] || ALL_VEHICLES[0];
+      const unseen = [];
+      for (let i = 0; i < v.facts.length; i++) {
+        if (!_seenFacts[`${v.id}:${i}`]) unseen.push(i);
+      }
+      let idx;
+      if (unseen.length > 0) {
+        idx = unseen[0];
+      } else {
+        idx = ((_vehCursor[v.id] ?? -1) + 1) % v.facts.length;
+      }
+      _vehCursor[v.id] = idx;
+      const isBrandNew = !_seenFacts[`${v.id}:${idx}`];
+      if (markSeen && isBrandNew) {
+        _seenFacts[`${v.id}:${idx}`] = Date.now();
+        saveSeen();
+      }
+      return {
+        vehicle: v,
+        text: v.facts[idx],
+        index: idx + 1,
+        total: v.facts.length,
+        isBrandNew
+      };
+    },
+    nextRandomFact(preferredIds) {
+      const pool = (preferredIds && preferredIds.length)
+        ? preferredIds.map(id => MAP_BY_ID[id]).filter(Boolean)
+        : ALL_VEHICLES;
+      // Prefer unseen facts across pool first!
+      const unseenPairs = [];
+      pool.forEach(v => {
+        v.facts.forEach((_, i) => {
+          if (!_seenFacts[`${v.id}:${i}`]) unseenPairs.push({ v, i });
+        });
+      });
+      if (unseenPairs.length > 0) {
+        const pick = unseenPairs[Math.floor(Math.random() * unseenPairs.length)];
+        _seenFacts[`${pick.v.id}:${pick.i}`] = Date.now();
+        _vehCursor[pick.v.id] = pick.i;
+        saveSeen();
+        return {
+          vehicle: pick.v,
+          text: pick.v.facts[pick.i],
+          index: pick.i + 1,
+          total: pick.v.facts.length,
+          isBrandNew: true
+        };
+      }
+      const v = pool[Math.floor(Math.random() * pool.length)];
+      return this.nextFact(v.id, true);
+    },
+    getMissionContext(op, a, b, table, factor) {
+      const list = TABLE_REAL_CONTEXT[table];
+      if (!list || !list.length) return null;
+      const pick = list[Math.floor(Math.random() * list.length)];
+      const v = MAP_BY_ID[pick.id] || ALL_VEHICLES[0];
+      const icon = v.type === 'air' ? '✈️' : '🏎️';
+      if (op === '÷') {
+        return {
+          vehicle: v,
+          text: `${icon} ${v.name}: ${a} ${pick.unit} split into ${b} per ${v.type === 'air' ? 'aircraft' : 'car'} = how many?`
+        };
+      }
+      return {
+        vehicle: v,
+        text: `${icon} ${factor} ${v.name}${factor > 1 ? 's' : ''} × ${table} ${pick.unit} each!`
+      };
+    },
+    getRecentDiscovered(limit = 16) {
+      return Object.entries(_seenFacts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, limit)
+        .map(([k]) => {
+          const [vid, idxStr] = k.split(':');
+          const v = MAP_BY_ID[vid];
+          const idx = parseInt(idxStr, 10);
+          return v && v.facts[idx] ? { vehicle: v, text: v.facts[idx], index: idx + 1, total: v.facts.length } : null;
+        })
+        .filter(Boolean);
+    },
+    resetSeen() {
+      _seenFacts = {};
+      _vehCursor = {};
+      saveSeen();
+    }
+  };
+
   window.VEHICLES_DB = ALL_VEHICLES;
+  window.FactEngine = FactEngine;
   window.svgVehicleById = function (id) {
     const v = MAP_BY_ID[id] || ALL_VEHICLES[0];
     const badge = v.brand.length <= 7 ? v.brand.toUpperCase() : '';

@@ -588,6 +588,36 @@
   .hangar-fact {
     font-size: 0.72rem; color: #cbd5e1; margin-top: 5px; line-height: 1.32;
   }
+  .fact-discovery-box {
+    background: linear-gradient(135deg, rgba(14,165,233,0.16), rgba(168,85,247,0.16));
+    border: 1.5px solid rgba(0,245,212,0.45);
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    line-height: 1.42;
+    color: #f1f5f9;
+    text-align: left;
+    animation: pop 0.28s;
+  }
+  .fact-new-pill {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    color: #111; font-size: 0.68rem; font-weight: 900;
+    padding: 2px 7px; border-radius: 99px;
+    margin-right: 6px; letter-spacing: 0.6px; vertical-align: middle;
+  }
+  .race-mission-strip {
+    display: inline-block;
+    background: rgba(56,189,248,0.14);
+    border: 1px solid rgba(56,189,248,0.4);
+    border-radius: 99px;
+    padding: 5px 14px;
+    font-size: 0.86rem; font-weight: 700; color: #e0f2fe;
+    margin-bottom: 6px;
+  }
+  .fact-vault-list {
+    max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 10px;
+  }
   .div-pile {
     display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
     background: rgba(0,0,0,0.28); border: 1.5px dashed rgba(0,245,212,0.4);
@@ -977,7 +1007,8 @@
       </div>
     </div>
     <div class="hud-actions">
-      <button class="icon-btn accent" onclick="openHangar()" id="hangarBtn">🏁 Hangar <span id="hangarCount">2/15</span></button>
+      <button class="icon-btn accent" onclick="openHangar()" id="hangarBtn">🏁 Hangar <span id="hangarCount">6/108</span></button>
+      <button class="icon-btn" onclick="openFactVault()" id="factVaultBtn" title="Car & Aircraft Fact Vault">🧠 <span id="factCount">0/450</span></button>
       <button class="icon-btn" onclick="toggleSfx()" id="sfxToggleBtn" title="Toggle Sound FX">🔊</button>
       <button class="icon-btn" onclick="toggleVoice()" id="voiceToggleBtn" title="Toggle Voice">🗣️</button>
       <button class="icon-btn" onclick="openSettings()" title="Parent & Settings">⚙️</button>
@@ -1009,10 +1040,11 @@
             <span>Top Speed: <strong id="homeVehicleSpeed">306 km/h</strong></span>
             <span>Garage: <strong id="homeGarageStat">6 / 108</strong></span>
           </div>
-          <div id="homeVehicleFact" style="font-size:0.8rem; color:#cbd5e1; margin:4px 0 6px;"></div>
+          <div id="homeVehicleFact" class="fact-discovery-box" style="margin:8px 0; cursor:pointer;" onclick="dealHomeVehicleFact(true)" title="Tap for a new fact!"></div>
           <div class="hero-cta-row">
             <button class="btn big" id="nextMissionCta" onclick="launchRecommendedMission()">🚀 Start Next Mission</button>
             <button class="btn secondary" onclick="openHangar()">🔧 Switch Car / Jet</button>
+            <button class="btn cyan" style="padding:11px 14px; font-size:0.88rem;" onclick="dealHomeVehicleFact(true)">💡 New Fact!</button>
           </div>
         </div>
       </div>
@@ -1177,6 +1209,7 @@
 
     <div class="card" style="padding: 14px 16px;">
       <div class="race-q-box">
+        <div id="raceMissionStrip"></div>
         <div class="race-eq">
           <span id="qA">4</span> <span class="op" id="qOp">×</span> <span id="qB">3</span> <span class="op">=</span> <span style="color:var(--cyan)">?</span>
         </div>
@@ -1287,7 +1320,27 @@
   </div>
 </div>
 
-<div id="confetti" class="confetti"></div>
+  <div id="confetti" class="confetti"></div>
+
+<!-- ====== FACT VAULT MODAL (450+ NON-REPEATING FACTS) ====== -->
+<div class="modal-backdrop hidden" id="factVaultModal" onclick="if(event.target===this) closeFactVault()">
+  <div class="modal-box" style="max-width:540px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="margin:0; color:var(--cyan); font-size:1.25rem;">🧠 Car & Aircraft Fact Vault</h3>
+      <button class="icon-btn" onclick="closeFactVault()">✕</button>
+    </div>
+    <div style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;" id="vaultProgressText">
+      Discover brand-new real-world engineering facts every time you race, solve puzzles, or tap below!
+    </div>
+    <div id="vaultSpotlight" class="card" style="padding:14px; margin-bottom:10px; text-align:center;"></div>
+    <div class="row" style="margin:6px 0 10px;">
+      <button class="btn big cyan" onclick="dealVaultFact(true)">🎲 Deal a Brand-New Fact!</button>
+      <button class="btn secondary" onclick="closeFactVault()">Done</button>
+    </div>
+    <div style="font-size:0.78rem; font-weight:800; color:var(--gold); letter-spacing:1px;">RECENTLY DISCOVERED FACTS:</div>
+    <div class="fact-vault-list" id="vaultRecentList"></div>
+  </div>
+</div>
 
 <script src="vehicles-db.js"></script>
 <script src="puzzles-multidigit.js"></script>
@@ -1756,10 +1809,64 @@ function renderTopbar() {
   document.getElementById('greetingName').textContent = heroName || 'Ace Pilot';
   document.getElementById('pilotRank').textContent = `${getPilotRank(stars)} • ⭐ ${stars}`;
   document.getElementById('hangarCount').textContent = `${unlockedCount}/${VEHICLES.length}`;
+  if (window.FactEngine) {
+    const fs = window.FactEngine.stats();
+    const fc = document.getElementById('factCount');
+    if (fc) fc.textContent = `${fs.seen}/${fs.total}`;
+  }
   document.getElementById('sfxToggleBtn').textContent = settings.sfx ? '🔊' : '🔇';
   document.getElementById('sfxToggleBtn').classList.toggle('muted', !settings.sfx);
   document.getElementById('voiceToggleBtn').textContent = settings.voice ? '🗣️' : '🤫';
   document.getElementById('voiceToggleBtn').classList.toggle('muted', !settings.voice);
+}
+
+function dealHomeVehicleFact(withAudio = false) {
+  const veh = getActiveVehicle();
+  const factEl = document.getElementById('homeVehicleFact');
+  if (!factEl || !window.FactEngine) return;
+  const f = window.FactEngine.nextFact(veh.id, true);
+  factEl.innerHTML = `<span class="fact-new-pill">${f.isBrandNew ? '✨ NEW FACT' : `💡 FACT ${f.index}/${f.total}`}</span>${f.text}`;
+  renderTopbar();
+  if (withAudio) {
+    sfxReveal();
+    speak(`${veh.name} fact: ${f.text}`);
+  }
+}
+
+function openFactVault() {
+  sfxTap();
+  dealVaultFact(false);
+  document.getElementById('factVaultModal').classList.remove('hidden');
+}
+function closeFactVault() {
+  sfxTap();
+  speakStop();
+  document.getElementById('factVaultModal').classList.add('hidden');
+}
+function dealVaultFact(withAudio = false) {
+  if (!window.FactEngine) return;
+  const f = window.FactEngine.nextRandomFact();
+  const fs = window.FactEngine.stats();
+  renderTopbar();
+  document.getElementById('vaultProgressText').innerHTML =
+    `Discovered <strong style="color:var(--gold);">${fs.seen} / ${fs.total}</strong> real-world Car & Aircraft facts! Every click deals a brand-new unseen fact.`;
+  document.getElementById('vaultSpotlight').innerHTML = `
+    <div style="width:170px; margin:0 auto;">${svgVehicle(f.vehicle.id)}</div>
+    <div style="font-weight:900; font-size:1.1rem; color:var(--gold); margin-top:4px;">${f.vehicle.name}</div>
+    <div style="font-size:0.78rem; color:var(--cyan); margin-bottom:8px;">${f.vehicle.type === 'air' ? '✈️' : '🏎️'} ${f.vehicle.cls} • ⚡ ${f.vehicle.speed}</div>
+    <div class="fact-discovery-box">
+      <span class="fact-new-pill">${f.isBrandNew ? '✨ NEW!' : `FACT ${f.index}/${f.total}`}</span>${f.text}
+    </div>
+  `;
+  const recent = window.FactEngine.getRecentDiscovered(12);
+  document.getElementById('vaultRecentList').innerHTML = recent.map(r => `
+    <div style="background:rgba(255,255,255,0.05); border-radius:10px; padding:8px 10px; font-size:0.82rem; line-height:1.35;">
+      <strong style="color:var(--gold);">${r.vehicle.name}</strong> <span style="color:var(--muted);">(${r.index}/${r.total}):</span> ${r.text}
+    </div>`).join('');
+  if (withAudio) {
+    sfxReveal();
+    speak(`${f.vehicle.name}: ${f.text}`);
+  }
 }
 
 function renderHome() {
@@ -1789,8 +1896,7 @@ function renderHome() {
   document.getElementById('homeVehicleName').textContent = veh.name;
   document.getElementById('homeVehicleSpeed').textContent = veh.speed;
   document.getElementById('homeGarageStat').textContent = `${unlockedCount} / ${VEHICLES.length}`;
-  const factEl = document.getElementById('homeVehicleFact');
-  if (factEl) factEl.textContent = veh.fact || '';
+  dealHomeVehicleFact(false);
 
   const rec = getRecommendedTable();
   const recInfo = TABLE_INFO[rec];
@@ -1961,6 +2067,15 @@ function openHangar() {
   showSection('hangar');
 }
 
+function cycleHangarFact(vehId) {
+  if (!window.FactEngine) return;
+  const f = window.FactEngine.nextFact(vehId, true);
+  sfxReveal();
+  const el = document.getElementById(`hfact_${vehId}`);
+  if (el) el.innerHTML = `<span class="fact-new-pill">${f.isBrandNew ? 'NEW' : f.index + '/' + f.total}</span>${f.text}`;
+  renderTopbar();
+}
+
 function renderHangarGrid() {
   const grid = document.getElementById('hangarGrid');
   const q = (document.getElementById('hangarSearch')?.value || '').trim().toLowerCase();
@@ -1998,7 +2113,8 @@ function renderHangarGrid() {
       <div class="hangar-name">${unlocked ? v.name : `${v.brand} (Locked)`}</div>
       <div class="hangar-class">${v.type === 'air' ? '✈️' : '🏎️'} ${v.cls}</div>
       <div class="hangar-speed">${unlocked ? '⚡ ' + v.speed : '🔒 ' + reqText}</div>
-      ${unlocked && v.fact ? `<div class="hangar-fact">${v.fact}</div>` : ''}
+      ${unlocked ? `<div class="hangar-fact" id="hfact_${v.id}">${v.facts ? v.facts[0] : v.fact}</div>
+        <button class="icon-btn" style="margin-top:6px; padding:4px 9px; font-size:0.72rem;" onclick="event.stopPropagation(); cycleHangarFact('${v.id}')">💡 New Fact (${window.FactEngine ? window.FactEngine.seenCountFor(v.id) : 0}/${v.facts ? v.facts.length : 1})</button>` : ''}
       <div style="margin-top:8px; font-size:0.78rem; font-weight:800; color:${equipped ? 'var(--gold)' : 'var(--muted)'};">
         ${equipped ? '✅ EQUIPPED' : (unlocked ? 'Tap to Equip' : 'Locked')}
       </div>
@@ -3221,6 +3337,17 @@ function renderRaceQuestion() {
   document.getElementById('qA').textContent = q.a;
   document.getElementById('qOp').textContent = q.op || '×';
   document.getElementById('qB').textContent = q.b;
+  const stripEl = document.getElementById('raceMissionStrip');
+  if (stripEl) {
+    if (q.customStory) {
+      stripEl.innerHTML = `<div class="race-mission-strip">${q.customStory}</div>`;
+    } else if (window.FactEngine && q.table) {
+      const ctx = window.FactEngine.getMissionContext(q.op || '×', q.a, q.b, q.table, q.factor);
+      stripEl.innerHTML = ctx ? `<div class="race-mission-strip">${ctx.text}</div>` : '';
+    } else {
+      stripEl.innerHTML = '';
+    }
+  }
   document.getElementById('raceProgressHud').textContent = `🏁 Q ${_raceIdx + 1} / ${total}`;
   document.getElementById('raceStreakHud').textContent = `🔥 Streak: ${_raceStreak}`;
   document.getElementById('raceFeedback').innerHTML = '';
@@ -3506,6 +3633,15 @@ function finishRace() {
     document.getElementById('resTopSpeed').textContent = spdStr;
     document.getElementById('resStreak').textContent = _raceBestStreak;
     document.getElementById('resCardBtn').classList.add('hidden');
+    if (window.FactEngine) {
+      const rf = window.FactEngine.nextFact(pVeh.id, true);
+      document.getElementById('resUnlockTease').innerHTML = `
+        <div class="fact-discovery-box" style="max-width:520px; margin:0 auto;">
+          <span class="fact-new-pill">${rf.isBrandNew ? '✨ NEW FACT DISCOVERED!' : '💡 PILOT FACT'}</span>
+          <strong>${rf.vehicle.name}:</strong> ${rf.text}
+        </div>`;
+      renderTopbar();
+    }
     showSection('results');
     if (earned >= 1) { sfxFanfare(); burstConfetti(120); }
     return;
@@ -3553,6 +3689,15 @@ function finishRace() {
   document.getElementById('resTopSpeed').textContent = spdStr;
   document.getElementById('resStreak').textContent = _raceBestStreak;
   document.getElementById('resCardBtn').classList.toggle('hidden', earned < 1 && !ap[currentTable]?.stars);
+  if (window.FactEngine) {
+    const rf = window.FactEngine.nextFact(pVeh.id, true);
+    document.getElementById('resUnlockTease').innerHTML = `
+      <div class="fact-discovery-box" style="max-width:520px; margin:0 auto;">
+        <span class="fact-new-pill">${rf.isBrandNew ? '✨ NEW FACT DISCOVERED!' : '💡 PILOT FACT'}</span>
+        <strong>${rf.vehicle.name}:</strong> ${rf.text}
+      </div>`;
+    renderTopbar();
+  }
 
   showSection('results');
   if (earned >= 1) { sfxFanfare(); burstConfetti(110); }
@@ -3694,6 +3839,7 @@ function resetProgress() {
   divProgress = {};
   puzzleProgress = {};
   multiDigitProgress = {};
+  if (window.FactEngine) window.FactEngine.resetSeen();
   settings.selectedVehicle = 'car_mcmurtry';
   saveProgress();
   saveSettings();
