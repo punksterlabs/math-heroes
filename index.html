@@ -535,6 +535,75 @@
     border: 1.5px dashed var(--red);
     color: var(--red); box-shadow: none;
   }
+  .array-rows-wrap.compact .array-cell {
+    width: 20px; height: 22px; font-size: 0.66rem; border-radius: 5px;
+  }
+  .array-rows-wrap.compact .array-row { gap: 3px; }
+  .array-rows-wrap.compact .split-gap { width: 8px; }
+
+  /* Mode switcher (Multiply / Divide) */
+  .mode-switch {
+    display: inline-flex; gap: 6px; padding: 5px;
+    background: rgba(5, 10, 24, 0.78);
+    border: 1.5px solid rgba(56,189,248,0.35);
+    border-radius: 16px;
+    margin-top: 10px;
+  }
+  .mode-btn {
+    padding: 10px 18px; border: none; border-radius: 12px;
+    background: transparent; color: var(--muted);
+    font-size: 0.96rem; font-weight: 900; cursor: pointer;
+    letter-spacing: 0.4px; transition: all 0.16s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .mode-btn.active-mul {
+    background: linear-gradient(135deg, #ffd000, #f59e0b);
+    color: #111; box-shadow: 0 4px 16px rgba(255,208,0,0.38);
+  }
+  .mode-btn.active-div {
+    background: linear-gradient(135deg, #00f5d4, #0ea5e9);
+    color: #04222b; box-shadow: 0 4px 16px rgba(0,245,212,0.4);
+  }
+  .mode-btn.active-puz {
+    background: linear-gradient(135deg, #fb923c, #f43f5e);
+    color: #fff; box-shadow: 0 4px 16px rgba(244,63,94,0.4);
+  }
+  .mode-btn.active-md {
+    background: linear-gradient(135deg, #c084fc, #6366f1);
+    color: #fff; box-shadow: 0 4px 16px rgba(168,85,247,0.45);
+  }
+  .hangar-filters {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center;
+  }
+  .hangar-search {
+    flex: 1; min-width: 170px;
+    background: rgba(6,11,24,0.85); color: #fff;
+    border: 1.5px solid rgba(56,189,248,0.35); border-radius: 12px;
+    padding: 8px 12px; font-size: 0.9rem; font-weight: 700; outline: none;
+  }
+  .hangar-search:focus { border-color: var(--cyan); }
+  .brand-pills {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;
+  }
+  .hangar-fact {
+    font-size: 0.72rem; color: #cbd5e1; margin-top: 5px; line-height: 1.32;
+  }
+  .div-pile {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+    background: rgba(0,0,0,0.28); border: 1.5px dashed rgba(0,245,212,0.4);
+    border-radius: 14px; padding: 10px; margin: 10px 0; min-height: 52px;
+  }
+  .div-chip {
+    width: 24px; height: 24px; border-radius: 6px;
+    background: rgba(0,245,212,0.22); border: 1.5px solid var(--cyan);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.74rem; transition: transform 0.2s, opacity 0.2s;
+  }
+  .div-chip.used { opacity: 0.18; transform: scale(0.75); border-style: dotted; }
+  .div-badge {
+    background: rgba(0,245,212,0.2); color: var(--cyan);
+    border: 1px solid rgba(0,245,212,0.45);
+  }
   .split-gap { width: 10px; }
   .array-row-sum {
     min-width: 44px; font-size: 0.86rem; font-weight: 900; color: var(--gold);
@@ -890,6 +959,8 @@
     .canvas-frame canvas { height: 185px; }
     .circuit-grid { grid-template-columns: repeat(2, 1fr); }
     .array-cell { width: 22px; height: 22px; font-size: 0.72rem; }
+    .array-rows-wrap.compact .array-cell { width: 13px; height: 17px; font-size: 0.5rem; }
+    .mode-btn { padding: 8px 12px; font-size: 0.86rem; }
   }
 </style>
 </head>
@@ -919,7 +990,13 @@
       <div class="hero-top">
         <div>
           <h1 class="brand-title">⚡ TURBO & SKY MATH ACADEMY</h1>
-          <p class="brand-sub">Master multiplication tables to unlock supersonic jets & racecars!</p>
+          <p class="brand-sub" id="heroSubText">Master tables ×1 to ×20 & division ÷1 to ÷20 to unlock 24 supersonic machines!</p>
+        </div>
+        <div class="mode-switch" role="tablist" aria-label="Math Mode" style="flex-wrap:wrap;">
+          <button class="mode-btn active-mul" id="modeBtnMul" onclick="setMathMode('mul')">✖️ TABLES 1–20</button>
+          <button class="mode-btn" id="modeBtnDiv" onclick="setMathMode('div')">➗ DIVIDE 1–20</button>
+          <button class="mode-btn" id="modeBtnPuz" onclick="setMathMode('puzzles')">🧩 PUZZLES</button>
+          <button class="mode-btn" id="modeBtnMd" onclick="setMathMode('multidigit')">🔢 2D & 3D</button>
         </div>
       </div>
 
@@ -929,9 +1006,10 @@
           <div class="vehicle-tag" id="homeVehicleClass">STREET RACER</div>
           <div class="vehicle-name-big" id="homeVehicleName">Nitro GT</div>
           <div class="vehicle-stats-mini">
-            <span>Top Speed: <strong id="homeVehicleSpeed">320 km/h</strong></span>
-            <span>Garage: <strong id="homeGarageStat">2 / 15</strong></span>
+            <span>Top Speed: <strong id="homeVehicleSpeed">306 km/h</strong></span>
+            <span>Garage: <strong id="homeGarageStat">6 / 108</strong></span>
           </div>
+          <div id="homeVehicleFact" style="font-size:0.8rem; color:#cbd5e1; margin:4px 0 6px;"></div>
           <div class="hero-cta-row">
             <button class="btn big" id="nextMissionCta" onclick="launchRecommendedMission()">🚀 Start Next Mission</button>
             <button class="btn secondary" onclick="openHangar()">🔧 Switch Car / Jet</button>
@@ -950,10 +1028,36 @@
       <h2 class="section-title">🏎️ Garage & Sky Hangar ✈️</h2>
       <button class="btn secondary" onclick="goHome()">← Back to Map</button>
     </div>
-    <p style="color:var(--muted); margin:-6px 0 14px; font-size:0.94rem;">
-      Tap any unlocked Car or Aircraft to equip it for races & runway runs! Master tables to unlock all 15 machines.
+    <p style="color:var(--muted); margin:-6px 0 12px; font-size:0.94rem;">
+      108 real-world Cars & Aircrafts (54 Cars + 54 Aircrafts)! Earn ⭐ in Tables, Division, Category Puzzles & 2D/3D Races to unlock them all.
     </p>
+    <div class="hangar-filters">
+      <button class="icon-btn accent" id="hfAll" onclick="setHangarFilter('all')">🌟 All (108)</button>
+      <button class="icon-btn" id="hfCar" onclick="setHangarFilter('car')">🏎️ Cars (54)</button>
+      <button class="icon-btn" id="hfAir" onclick="setHangarFilter('air')">✈️ Aircrafts (54)</button>
+      <button class="icon-btn" id="hfUnl" onclick="setHangarFilter('unlocked')">🔓 Unlocked</button>
+      <input class="hangar-search" id="hangarSearch" type="text" placeholder="Search Boeing, Spitfire, BMW, Koenigsegg, McMurtry..." oninput="renderHangarGrid()" />
+    </div>
+    <div class="brand-pills" id="brandPills"></div>
     <div class="hangar-grid" id="hangarGrid"></div>
+  </section>
+
+  <!-- ====== CATEGORY PUZZLE ARENA ====== -->
+  <section id="puzzleArena" class="hidden">
+    <div class="section-head">
+      <h2 class="section-title" id="puzTitle">🧩 Category Puzzles</h2>
+      <button class="btn secondary" onclick="goHome()">← Categories</button>
+    </div>
+    <div class="card" id="puzBody"></div>
+  </section>
+
+  <!-- ====== 2-DIGIT & 3-DIGIT BLUEPRINT LAB ====== -->
+  <section id="multiDigitLab" class="hidden">
+    <div class="section-head">
+      <h2 class="section-title" id="mdTitle">🔢 2-Digit & 3-Digit Lab</h2>
+      <button class="btn secondary" onclick="goHome()">← Levels</button>
+    </div>
+    <div class="card" id="mdBody"></div>
   </section>
 
   <!-- ====== TABLE MISSION HUB (4-STAGE SEQUENCE) ====== -->
@@ -1074,7 +1178,7 @@
     <div class="card" style="padding: 14px 16px;">
       <div class="race-q-box">
         <div class="race-eq">
-          <span id="qA">4</span> <span class="op">×</span> <span id="qB">3</span> <span class="op">=</span> <span style="color:var(--cyan)">?</span>
+          <span id="qA">4</span> <span class="op" id="qOp">×</span> <span id="qB">3</span> <span class="op">=</span> <span style="color:var(--cyan)">?</span>
         </div>
         <div class="race-hint-bar" id="qHint"></div>
       </div>
@@ -1147,7 +1251,7 @@
     <div class="setting-row">
       <div>
         <div style="font-weight:800;">🔓 Free-Unlock All Tracks (Parent Mode)</div>
-        <div style="font-size:0.8rem; color:var(--muted);">Let him jump into any table (×1 to ×12) anytime</div>
+        <div style="font-size:0.8rem; color:var(--muted);">Let him jump into any table (×1–×20 or ÷1–÷20) anytime</div>
       </div>
       <button class="toggle-switch" id="setFreeUnlock" onclick="toggleSetting('freeUnlock')"></button>
     </div>
@@ -1185,199 +1289,14 @@
 
 <div id="confetti" class="confetti"></div>
 
+<script src="vehicles-db.js"></script>
+<script src="puzzles-multidigit.js"></script>
 <script>
 // ============================================================================
-// 1. CUSTOM SVG VEHICLES REGISTRY (15 CARS & AIRCRAFTS — ZERO EXTERNAL ASSETS)
+// 1. 108 REAL-WORLD CARS & AIRCRAFTS REGISTRY (LOADED FROM vehicles-db.js)
 // ============================================================================
-let _svgUid = 0;
-function svgVehicle(id) {
-  const specs = {
-    starter_car: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="g_sc" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff4d6d"/><stop offset="100%" stop-color="#b91c3a"/></linearGradient>
-        <linearGradient id="g_gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
-      </defs>
-      <ellipse cx="110" cy="84" rx="82" ry="8" fill="#000" opacity="0.45"/>
-      <path d="M18 68 L28 52 L64 46 L94 28 L152 28 L182 48 L206 54 L208 72 L18 72 Z" fill="url(#g_sc)" stroke="#ffd000" stroke-width="2"/>
-      <path d="M16 44 L36 44 L30 52 L14 52 Z" fill="#ffd000"/>
-      <path d="M96 33 L146 33 L170 48 L78 48 Z" fill="url(#g_gl)" stroke="#e0f2fe" stroke-width="1.5"/>
-      <rect x="46" y="55" width="128" height="5" rx="2.5" fill="#ffd000"/>
-      <ellipse cx="204" cy="59" rx="5" ry="3.5" fill="#fef08a"/>
-      <rect x="14" y="60" width="8" height="5" rx="2" fill="#fb923c"/>
-      <circle cx="62" cy="72" r="15" fill="#111827" stroke="#64748b" stroke-width="3"/><circle cx="62" cy="72" r="6" fill="#ffd000"/>
-      <circle cx="164" cy="72" r="15" fill="#111827" stroke="#64748b" stroke-width="3"/><circle cx="164" cy="72" r="6" fill="#ffd000"/>
-    </svg>`,
-
-    starter_jet: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="g_sj" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
-        <linearGradient id="g_fl" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ff3b5c" stop-opacity="0"/><stop offset="60%" stop-color="#fb923c"/><stop offset="100%" stop-color="#fef08a"/></linearGradient>
-      </defs>
-      <path d="M4 52 L36 44 L36 60 Z" fill="url(#g_fl)"/>
-      <path d="M52 42 L34 16 L66 16 L84 42 Z" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.5"/>
-      <path d="M36 52 L70 38 L158 40 L212 53 L158 64 L66 64 Z" fill="url(#g_sj)" stroke="#e0f2fe" stroke-width="1.8"/>
-      <path d="M98 42 L78 82 L116 82 L144 58 Z" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.5"/>
-      <ellipse cx="146" cy="43" rx="24" ry="7" fill="#ffd000" stroke="#fff" stroke-width="1.5"/>
-      <path d="M74 53 L166 53" stroke="#00f5d4" stroke-width="3" stroke-linecap="round"/>
-    </svg>`,
-
-    v_2: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="g_v2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#ea580c"/></linearGradient></defs>
-      <path d="M6 40 L34 35 L34 45 Z" fill="#38bdf8"/><path d="M6 66 L34 61 L34 71 Z" fill="#38bdf8"/>
-      <rect x="34" y="34" width="66" height="12" rx="6" fill="#334155" stroke="#fde047" stroke-width="1.5"/>
-      <rect x="34" y="60" width="66" height="12" rx="6" fill="#334155" stroke="#fde047" stroke-width="1.5"/>
-      <path d="M64 52 L106 38 L212 52 L106 68 Z" fill="url(#g_v2)" stroke="#fff" stroke-width="1.8"/>
-      <path d="M92 22 L124 22 L134 84 L102 84 Z" fill="#f59e0b" opacity="0.88" stroke="#fef08a" stroke-width="1.5"/>
-      <ellipse cx="152" cy="52" rx="20" ry="7" fill="#00f5d4" stroke="#fff" stroke-width="1.5"/>
-    </svg>`,
-
-    v_10: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="g_v10" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#84cc16"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
-      <ellipse cx="112" cy="84" rx="90" ry="7" fill="#000" opacity="0.45"/>
-      <path d="M2 58 L26 48 L26 68 Z" fill="#fb923c"/>
-      <path d="M24 38 L44 38 L40 54 L22 54 Z" fill="#facc15"/>
-      <path d="M26 54 L86 44 L212 62 L212 72 L26 72 Z" fill="url(#g_v10)" stroke="#fff" stroke-width="1.8"/>
-      <ellipse cx="78" cy="48" rx="18" ry="8" fill="#0f172a" stroke="#00f5d4" stroke-width="2"/>
-      <text x="115" y="66" fill="#04222b" font-size="13" font-weight="900" font-family="sans-serif">MACH 10</text>
-      <circle cx="48" cy="70" r="19" fill="#0f172a" stroke="#a3e635" stroke-width="3.5"/><circle cx="48" cy="70" r="7" fill="#facc15"/>
-      <circle cx="192" cy="74" r="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><circle cx="192" cy="74" r="4" fill="#fff"/>
-    </svg>`,
-
-    v_5: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="g_v5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#dc2626"/></linearGradient></defs>
-      <rect x="44" y="14" width="150" height="5" rx="2.5" fill="#e2e8f0"/>
-      <rect x="115" y="18" width="8" height="16" fill="#94a3b8"/>
-      <path d="M22 44 L94 46 L94 56 L26 56 Z" fill="#b91c1c"/>
-      <circle cx="22" cy="48" r="13" fill="none" stroke="#ffd000" stroke-width="3"/>
-      <line x1="22" y1="35" x2="22" y2="61" stroke="#fff" stroke-width="2.5"/>
-      <path d="M80 34 C105 26 168 30 188 52 C194 60 186 72 162 72 L90 72 C76 72 72 44 80 34 Z" fill="url(#g_v5)" stroke="#ffd000" stroke-width="2"/>
-      <path d="M132 36 C158 36 176 46 182 58 L132 58 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
-      <line x1="94" y1="72" x2="94" y2="84" stroke="#cbd5e1" stroke-width="3"/><line x1="158" y1="72" x2="158" y2="84" stroke="#cbd5e1" stroke-width="3"/>
-      <line x1="78" y1="85" x2="180" y2="85" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
-    </svg>`,
-
-    v_1: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="g_v1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#f8fafc"/></linearGradient></defs>
-      <path d="M4 54 L34 47 L34 61 Z" fill="#f97316"/>
-      <path d="M38 48 L28 16 L54 16 L70 46 Z" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
-      <path d="M34 54 L72 42 L156 44 L214 55 L154 65 L34 62 Z" fill="url(#g_v1)" stroke="#ef4444" stroke-width="2"/>
-      <path d="M98 54 L76 80 L114 80 L138 60 Z" fill="#94a3b8" stroke="#fff" stroke-width="1.5"/>
-      <ellipse cx="148" cy="45" rx="22" ry="6.5" fill="#fbbf24" stroke="#fff" stroke-width="1.5"/>
-      <polygon points="104,50 112,55 104,60" fill="#ef4444"/>
-    </svg>`,
-
-    v_4: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="g_v4" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/></linearGradient></defs>
-      <ellipse cx="110" cy="84" rx="88" ry="7" fill="#000" opacity="0.45"/>
-      <path d="M16 34 L42 34 L38 56 L18 56 Z" fill="#ffd000" stroke="#fff" stroke-width="1.5"/>
-      <path d="M24 54 L68 48 L108 38 L142 46 L204 60 L206 72 L24 72 Z" fill="url(#g_v4)" stroke="#ffd000" stroke-width="1.8"/>
-      <path d="M188 58 L214 58 L212 72 L188 72 Z" fill="#ffd000"/>
-      <circle cx="106" cy="46" r="8" fill="#fff"/><path d="M100 44 L114 44 L112 50 L100 50 Z" fill="#0ea5e9"/>
-      <circle cx="52" cy="70" r="17" fill="#0f172a" stroke="#94a3b8" stroke-width="3.5"/><circle cx="52" cy="70" r="6" fill="#ef4444"/>
-      <circle cx="170" cy="71" r="16" fill="#0f172a" stroke="#94a3b8" stroke-width="3.5"/><circle cx="170" cy="71" r="6" fill="#ef4444"/>
-    </svg>`,
-
-    v_9: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="g_v9" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>
-      <path d="M8 54 L36 48 L36 60 Z" fill="#00f5d4" opacity="0.8"/>
-      <polygon points="34,54 78,24 126,38 214,56 124,70 74,80" fill="url(#g_v9)" stroke="#00f5d4" stroke-width="2"/>
-      <polygon points="104,40 148,44 166,54 114,54" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>
-      <polyline points="56,54 118,54 196,56" fill="none" stroke="#00f5d4" stroke-width="2" opacity="0.7"/>
-    </svg>`,
-
-    v_3: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="g_v3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#ffffff"/></linearGradient></defs>
-      <path d="M4 58 L32 52 L32 64 Z" fill="#38bdf8"/>
-      <path d="M36 52 L24 22 L46 22 L66 50 Z" fill="#2563eb"/>
-      <path d="M30 56 L160 46 L216 62 L156 64 L30 64 Z" fill="url(#g_v3)" stroke="#38bdf8" stroke-width="1.8"/>
-      <path d="M58 58 L148 56 L92 84 L48 76 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
-      <line x1="72" y1="56" x2="168" y2="54" stroke="#ef4444" stroke-width="3"/>
-    </svg>`,
-
-    v_6: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="g_v6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22c55e"/><stop offset="100%" stop-color="#15803d"/></linearGradient></defs>
-      <ellipse cx="110" cy="88" rx="92" ry="6" fill="#000" opacity="0.45"/>
-      <path d="M22 52 L22 36 L86 36 L108 18 L156 18 L174 38 L202 42 L202 60 L22 60 Z" fill="url(#g_v6)" stroke="#ffd000" stroke-width="2"/>
-      <path d="M112 23 L152 23 L166 38 L104 38 Z" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
-      <circle cx="48" cy="70" r="18" fill="#0f172a" stroke="#64748b" stroke-width="4"/><circle cx="48" cy="70" r="6" fill="#ffd000"/>
-      <circle cx="110" cy="70" r="18" fill="#0f172a" stroke="#64748b" stroke-width="4"/><circle cx="110" cy="70" r="6" fill="#ffd000"/>
-      <circle cx="172" cy="70" r="18" fill="#0f172a" stroke="#64748b" stroke-width="4"/><circle cx="172" cy="70" r="6" fill="#ffd000"/>
-    </svg>`,
-
-    v_8: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="g_v8" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#ec4899"/></linearGradient></defs>
-      <ellipse cx="112" cy="84" rx="88" ry="7" fill="#000" opacity="0.45"/>
-      <path d="M16 66 L36 46 L86 34 L148 34 L196 52 L210 62 L208 72 L16 72 Z" fill="url(#g_v8)" stroke="#00f5d4" stroke-width="2"/>
-      <path d="M90 38 L142 38 L172 52 L72 52 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-      <rect x="44" y="54" width="46" height="6" rx="3" fill="#00f5d4"/>
-      <circle cx="58" cy="72" r="15" fill="#0f172a" stroke="#00f5d4" stroke-width="3"/><circle cx="58" cy="72" r="6" fill="#a855f7"/>
-      <circle cx="168" cy="72" r="15" fill="#0f172a" stroke="#00f5d4" stroke-width="3"/><circle cx="168" cy="72" r="6" fill="#a855f7"/>
-    </svg>`,
-
-    v_7: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="g_v7" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#020617"/></linearGradient></defs>
-      <path d="M2 42 L34 37 L34 47 Z" fill="#f97316"/><path d="M2 66 L34 61 L34 71 Z" fill="#f97316"/>
-      <path d="M32 54 L80 42 L176 46 L216 54 L176 62 L80 66 Z" fill="url(#g_v7)" stroke="#f97316" stroke-width="1.8"/>
-      <ellipse cx="78" cy="42" rx="32" ry="7" fill="#0f172a" stroke="#fb923c" stroke-width="1.6"/>
-      <ellipse cx="78" cy="66" rx="32" ry="7" fill="#0f172a" stroke="#fb923c" stroke-width="1.6"/>
-      <ellipse cx="162" cy="51" rx="16" ry="4.5" fill="#fb923c" stroke="#fef08a" stroke-width="1.2"/>
-    </svg>`,
-
-    v_11: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="g_v11" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
-      <path d="M2 58 L32 46 L32 70 Z" fill="#facc15"/>
-      <path d="M28 48 L48 24 L66 48 Z" fill="#ef4444"/>
-      <path d="M28 50 L176 48 L214 60 L176 72 L28 70 Z" fill="url(#g_v11)" stroke="#fff" stroke-width="2"/>
-      <line x1="40" y1="56" x2="190" y2="56" stroke="#fff" stroke-width="3"/><line x1="40" y1="62" x2="190" y2="62" stroke="#ffd000" stroke-width="3"/>
-      <circle cx="64" cy="74" r="11" fill="#0f172a" stroke="#fff" stroke-width="2.5"/>
-      <circle cx="168" cy="74" r="11" fill="#0f172a" stroke="#fff" stroke-width="2.5"/>
-    </svg>`,
-
-    v_12: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="g_v12" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient></defs>
-      <path d="M2 54 L36 42 L36 66 Z" fill="#fb923c"/>
-      <path d="M40 48 L26 14 L54 14 L76 48 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
-      <path d="M36 44 L164 42 C196 42 212 52 214 58 C212 66 192 70 162 70 L36 70 Z" fill="url(#g_v12)" stroke="#0f172a" stroke-width="2"/>
-      <path d="M62 64 L148 64 L92 86 L46 78 Z" fill="#0f172a" stroke="#ffd000" stroke-width="1.5"/>
-      <path d="M164 46 L184 50 L182 58 L162 56 Z" fill="#0f172a" stroke="#00f5d4" stroke-width="1.5"/>
-      <text x="86" y="60" fill="#0f172a" font-size="11" font-weight="900" font-family="sans-serif">V12 ORBIT</text>
-    </svg>`,
-
-    v_boss: `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="g_vb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ec4899"/></linearGradient>
-      </defs>
-      <path d="M0 52 L40 38 L40 66 Z" fill="#00f5d4"/>
-      <path d="M44 46 L24 12 L68 18 L92 44 Z" fill="#f59e0b" stroke="#fff" stroke-width="1.8"/>
-      <path d="M36 52 L84 36 L166 40 L218 52 L166 66 L84 68 Z" fill="url(#g_vb)" stroke="#fff" stroke-width="2"/>
-      <path d="M96 56 L68 88 L118 86 L154 62 Z" fill="#ec4899" stroke="#fef08a" stroke-width="1.8"/>
-      <ellipse cx="154" cy="46" rx="22" ry="7" fill="#00f5d4" stroke="#fff" stroke-width="1.8"/>
-    </svg>`
-  };
-  const raw = specs[id] || specs.starter_car;
-  const uid = ++_svgUid;
-  return raw
-    .replace(/id="(g_[^"]+)"/g, (_, m) => `id="${m}_${uid}"`)
-    .replace(/url\(#(g_[^)]+)\)/g, (_, m) => `url(#${m}_${uid})`);
-}
-
-const VEHICLES = [
-  { id: 'starter_car', name: 'Nitro GT', type: 'car', cls: 'Street Supercar', speed: '320 km/h', maxNum: 320, unit: 'km/h', unlock: 'starter' },
-  { id: 'starter_jet', name: 'Sky-Dart F-22', type: 'air', cls: 'Starter Fighter', speed: 'Mach 1.8', maxNum: 1.8, unit: 'Mach', unlock: 'starter' },
-  { id: 'v_2',  name: 'Twin-Turbo Lightning', type: 'air', cls: 'Twin-Boom Jet', speed: 'Mach 2.0', maxNum: 2.0, unit: 'Mach', unlock: 2 },
-  { id: 'v_10', name: 'Mach-10 Dragster', type: 'car', cls: 'Jet Dragster', speed: '540 km/h', maxNum: 540, unit: 'km/h', unlock: 10 },
-  { id: 'v_5',  name: 'Valkyrie 5-Blade', type: 'air', cls: 'Stealth Chopper', speed: '410 km/h', maxNum: 410, unit: 'km/h', unlock: 5 },
-  { id: 'v_1',  name: 'Solo Ace F-16', type: 'air', cls: 'Single-Engine Ace', speed: 'Mach 2.1', maxNum: 2.1, unit: 'Mach', unlock: 1 },
-  { id: 'v_4',  name: 'Apex Formula-4', type: 'car', cls: 'Grand Prix F1', speed: '375 km/h', maxNum: 375, unit: 'km/h', unlock: 4 },
-  { id: 'v_9',  name: 'Nighthawk F-117', type: 'air', cls: 'Stealth Jet', speed: 'Mach 1.9', maxNum: 1.9, unit: 'Mach', unlock: 9 },
-  { id: 'v_3',  name: 'Concorde Tri-Jet', type: 'air', cls: 'Delta Supersonic', speed: 'Mach 2.2', maxNum: 2.2, unit: 'Mach', unlock: 3 },
-  { id: 'v_6',  name: 'Titan 6×6 Crusher', type: 'car', cls: 'Monster Truck', speed: '260 km/h', maxNum: 260, unit: 'km/h', unlock: 6 },
-  { id: 'v_8',  name: 'Venom V8 Hypercar', type: 'car', cls: 'V8 Hypercar', speed: '460 km/h', maxNum: 460, unit: 'km/h', unlock: 8 },
-  { id: 'v_7',  name: 'SR-71 Blackbird', type: 'air', cls: 'Mach-3 Spy Jet', speed: 'Mach 3.3', maxNum: 3.3, unit: 'Mach', unlock: 7 },
-  { id: 'v_11', name: 'Sonic Rocket Sled', type: 'car', cls: 'Land-Speed Rocket', speed: 'Mach 1.2', maxNum: 1.2, unit: 'Mach', unlock: 11 },
-  { id: 'v_12', name: 'Starfire V12 Shuttle', type: 'air', cls: 'Orbital Spaceplane', speed: 'Mach 9.5', maxNum: 9.5, unit: 'Mach', unlock: 12 },
-  { id: 'v_boss', name: 'Golden Hyper-Phoenix', type: 'air', cls: 'Legend Hypersonic', speed: 'Mach 12.0', maxNum: 12.0, unit: 'Mach', unlock: 'boss' }
-];
+const VEHICLES = window.VEHICLES_DB;
+function svgVehicle(id) { return window.svgVehicleById(id); }
 
 // Cache SVG -> Canvas Image objects for crisp 60fps Canvas drawing
 const _vehImgCache = {};
@@ -1388,7 +1307,7 @@ function getVehicleImage(id) {
   _vehImgCache[id] = img;
   return img;
 }
-VEHICLES.forEach(v => getVehicleImage(v.id));
+// Lazy-loaded on demand in Canvas for fast startup
 
 // ============================================================================
 // 2. PEDAGOGICAL SEQUENCING & INTUITIVE VEHICLE-MATH METAPHORS
@@ -1397,9 +1316,11 @@ const ZONES = [
   { id: 'z1', name: 'Zone 1: Rookie Runway', desc: 'Fastest wins to launch your career', tables: [2, 10, 5, 1] },
   { id: 'z2', name: 'Zone 2: Pro Pit Lane', desc: 'Smart shortcuts for wheels & stealth jets', tables: [4, 9, 3] },
   { id: 'z3', name: 'Zone 3: Supersonic Squadron', desc: 'Split big engines into easy pieces', tables: [6, 8, 7] },
-  { id: 'z4', name: 'Zone 4: Mach Legends', desc: 'Rocket-speed mastery to 12', tables: [11, 12] }
+  { id: 'z4', name: 'Zone 4: Mach Legends', desc: 'Rocket-speed mastery to 12', tables: [11, 12] },
+  { id: 'z5', name: 'Zone 5: Orbital Afterburners', desc: 'Smart 10+ splits up to 20', tables: [20, 15, 14, 16] },
+  { id: 'z6', name: 'Zone 6: Deep Space Hypersonic', desc: 'Ultimate teen legends 13–19', tables: [13, 18, 19, 17] }
 ];
-const TABLE_ORDER = [2, 10, 5, 1, 4, 9, 3, 6, 8, 7, 11, 12];
+const TABLE_ORDER = [2, 10, 5, 1, 4, 9, 3, 6, 8, 7, 11, 12, 20, 15, 14, 16, 13, 18, 19, 17];
 const RACE_QUESTIONS = 10;
 const BOSS_QUESTIONS = 15;
 
@@ -1471,8 +1392,80 @@ const TABLE_INFO = {
         tip: '10× plus 2×', trickName: 'V12 10 + 2 Split',
         trickExplain: 'Split 12 into 10 + 2! Multiply by 10, add double the number — blast off!',
         split: { a: 10, b: 2, labelA: '10 main', labelB: '2 boosters' },
-        hint: n => `(10×${n}) + (2×${n}) = ${10*n} + ${2*n}` }
+        hint: n => `(10×${n}) + (2×${n}) = ${10*n} + ${2*n}` },
+  20: { vehicleId: 'v_20', unitName: 'Mach-20 pods', unitIcon: '✈️', hookTitle: 'Double & Weld a Zero!',
+        hookDesc: '20 is just 2 with a 0 booster! Double the number, then strap a 0 to the end!',
+        tip: 'Double + 0!', trickName: 'Mach-20 Double-Zero',
+        trickExplain: 'To do 20 × N, double N (2 × N), then weld a glowing 0 onto the back!',
+        split: { a: 10, b: 10, labelA: '10 left wing', labelB: '10 right wing' },
+        hint: n => `double ${n} (${n*2}), then add 0 → ${n*2}0` },
+  15: { vehicleId: 'v_15', unitName: 'hyper-cells', unitIcon: '⚡', hookTitle: '10× Plus Half (10 + 5)',
+        hookDesc: '15 is 10 + 5! Take 10×N, then add half of it (5×N) — super fast!',
+        tip: '10× plus 5×', trickName: '15 = 10 + 5 Booster',
+        trickExplain: 'Split 15 into 10 + 5! Do (10 × N) + (5 × N). Notice 5×N is half of 10×N!',
+        split: { a: 10, b: 5, labelA: '10 main', labelB: '5 afterburner' },
+        hint: n => `(10×${n}) + (5×${n}) = ${10*n} + ${5*n}` },
+  14: { vehicleId: 'v_14', unitName: 'Le Mans cells', unitIcon: '🏎️', hookTitle: '10× Plus 4× Split',
+        hookDesc: '14 is 10 + 4 (or double ×7)! Multiply by 10, then add 4×N!',
+        tip: '10× plus 4×', trickName: '14 = 10 + 4 Pit Split',
+        trickExplain: 'Split 14 into 10 + 4! Find 10 × N, then add 4 × N!',
+        split: { a: 10, b: 4, labelA: '10 chassis', labelB: '4 wheels' },
+        hint: n => `(10×${n}) + (4×${n}) = ${10*n} + ${4*n}` },
+  16: { vehicleId: 'v_16', unitName: 'quad-turbos', unitIcon: '🔥', hookTitle: 'Quad-Double (×2 Four Times!)',
+        hookDesc: '16 is 2 × 2 × 2 × 2 (or 10 + 6)! Double four times or split into 10× + 6×!',
+        tip: '10× + 6× (or ×2×2×2×2)', trickName: 'Quad-Turbo Doubler',
+        trickExplain: 'Hit Turbo 4 times (×2 → ×4 → ×8 → ×16), or split into (10 × N) + (6 × N)!',
+        split: { a: 10, b: 6, labelA: '10 core', labelB: '6 turbo' },
+        hint: n => `(10×${n}) + (6×${n}) = ${10*n} + ${6*n}` },
+  13: { vehicleId: 'v_13', unitName: 'scramjet pods', unitIcon: '🚀', hookTitle: 'Scramjet 10 + 3 Split',
+        hookDesc: '13 looks scary until you split it! Just do (10 × N) + (3 × N)!',
+        tip: '10× plus 3×', trickName: '13 = 10 + 3 Scramjet',
+        trickExplain: 'Split 13 into 10 + 3! Multiply by 10, then add 3 × N!',
+        split: { a: 10, b: 3, labelA: '10 fuselage', labelB: '3 delta' },
+        hint: n => `(10×${n}) + (3×${n}) = ${10*n} + ${3*n}` },
+  18: { vehicleId: 'v_18', unitName: 'phantom cells', unitIcon: '⚙️', hookTitle: '20× Minus 2× (or 10 + 8)',
+        hookDesc: '18 is just 2 less than 20 — OR 10 + 8! Both ways make it a breeze!',
+        tip: '10× plus 8×', trickName: '18 = 10 + 8 (or 20 − 2)',
+        trickExplain: 'Split 18 into (10 × N) + (8 × N) — or take (20 × N) and subtract (2 × N)!',
+        split: { a: 10, b: 8, labelA: '10 core', labelB: '8 V8' },
+        hint: n => `(10×${n}) + (8×${n}) = ${10*n} + ${8*n}` },
+  19: { vehicleId: 'v_19', unitName: 'stealth wings', unitIcon: '▲', hookTitle: 'Almost 20! (20× Minus 1×)',
+        hookDesc: '19 is just 20 minus 1! Do 20 × N (double + 0), then subtract 1 group of N!',
+        tip: '20× minus 1×', trickName: '19 = 20 − 1 Stealth',
+        trickExplain: 'Just like 9 = 10 − 1! Find 20 × N, then launch 1 group away: (20 × N) − N!',
+        split: { a: 20, b: -1, labelA: '20 runway', labelB: '−1 launched' },
+        hint: n => `(20×${n}) − ${n} = ${20*n} − ${n}` },
+  17: { vehicleId: 'v_17', unitName: 'rocket cells', unitIcon: '🛸', hookTitle: 'Nebula 10 + 7 Split',
+        hookDesc: 'The ultimate teen boss! Split 17 into 10×N + 7×N and crush it!',
+        tip: '10× plus 7×', trickName: '17 = 10 + 7 Split',
+        trickExplain: 'Split 17 into 10 + 7! Multiply by 10, then add 7 × N!',
+        split: { a: 10, b: 7, labelA: '10 main', labelB: '7 Blackbird' },
+        hint: n => `(10×${n}) + (7×${n}) = ${10*n} + ${7*n}` }
 };
+
+function getTableMaxFactor(t) {
+  return (t === 11 || t === 12) ? 12 : 10;
+}
+
+function getDivHint(d, q) {
+  const total = d * q;
+  if (d === 1) return `${total} ÷ 1 stays ${total}`;
+  if (d === 2) return `cut ${total} in half!`;
+  if (d === 4) return `half of ${total} (${total / 2}), then half again!`;
+  if (d === 10) return `drop the 0 off ${total}!`;
+  if (d === 20) return `drop the 0 (${total / 10}), then cut in half!`;
+  if (d === 5) return `how many 5s in ${total}? (? × 5 = ${total})`;
+  return `reverse gear: ? × ${d} = ${total}`;
+}
+function getDivTip(d) {
+  if (d === 1) return 'Stays itself!';
+  if (d === 2) return 'Cut in half!';
+  if (d === 4) return 'Half, then half!';
+  if (d === 5) return 'Count 5s up!';
+  if (d === 10) return 'Drop the 0!';
+  if (d === 20) return 'Drop 0 + half!';
+  return `Reverse ×${d}!`;
+}
 
 // ============================================================================
 // 3. PROCEDURAL WEB AUDIO ENGINE (ENGINES, AFTERBURNER, SONIC BOOM, VOICE)
@@ -1630,15 +1623,32 @@ function speakStop() {
 // 4. PERSISTENT STATE (BACKWARDS-COMPATIBLE WITH ORIGINAL localStorage)
 // ============================================================================
 let progress = loadJSON('mathHeroesProgress', {});
+let divProgress = loadJSON('mathHeroesDivProgress', {});
+let puzzleProgress = loadJSON('mathHeroesPuzzleProgress', {});
+let multiDigitProgress = loadJSON('mathHeroesMultiDigitProgress', {});
 let heroName = localStorage.getItem('mathHeroesName') || '';
 let settings = Object.assign(
-  { sfx: true, voice: true, freeUnlock: false, raceHint: true, selectedVehicle: 'starter_car' },
+  { sfx: true, voice: true, freeUnlock: false, raceHint: true, selectedVehicle: 'car_mcmurtry', mathMode: 'mul' },
   loadJSON('mathHeroesTurboSettings', {})
 );
+if (settings.selectedVehicle === 'starter_car') settings.selectedVehicle = 'car_mcmurtry';
+if (settings.selectedVehicle === 'starter_jet') settings.selectedVehicle = 'air_f22';
 
+let mathMode = ['mul', 'div', 'puzzles', 'multidigit'].includes(settings.mathMode) ? settings.mathMode : 'mul';
 let currentTable = 2;
 let bossMode = false;
+let multiDigitRaceLevel = null;
 let _lastRewardVehicleId = 'v_2';
+
+window.getPuzzleProgress = () => puzzleProgress;
+window.getMultiDigitProgress = () => multiDigitProgress;
+window.saveExtraProgress = () => {
+  localStorage.setItem('mathHeroesPuzzleProgress', JSON.stringify(puzzleProgress));
+  localStorage.setItem('mathHeroesMultiDigitProgress', JSON.stringify(multiDigitProgress));
+};
+
+function activeProg() { return mathMode === 'div' ? divProgress : progress; }
+function opSym() { return mathMode === 'div' ? '÷' : '×'; }
 
 function loadJSON(key, fallback) {
   try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return v || fallback; }
@@ -1646,9 +1656,19 @@ function loadJSON(key, fallback) {
 }
 function saveProgress() {
   localStorage.setItem('mathHeroesProgress', JSON.stringify(progress));
+  localStorage.setItem('mathHeroesDivProgress', JSON.stringify(divProgress));
+  window.saveExtraProgress();
 }
 function saveSettings() {
+  settings.mathMode = mathMode;
   localStorage.setItem('mathHeroesTurboSettings', JSON.stringify(settings));
+}
+function setMathMode(mode) {
+  if (!['mul', 'div', 'puzzles', 'multidigit'].includes(mode)) return;
+  sfxTap();
+  mathMode = mode;
+  saveSettings();
+  renderHome();
 }
 function getActiveVehicle() {
   return VEHICLES.find(v => v.id === settings.selectedVehicle) || VEHICLES[0];
@@ -1657,18 +1677,28 @@ function isVehicleUnlocked(veh) {
   if (veh.unlock === 'starter') return true;
   if (settings.freeUnlock) return true;
   if (veh.unlock === 'boss') return (progress.boss?.stars || 0) >= 1;
-  const p = progress[veh.unlock];
-  return !!(p?.learned || (p?.stars || 0) >= 1);
+  if (veh.unlock === 'div_boss') return (divProgress.boss?.stars || 0) >= 1;
+  if (typeof veh.unlock === 'string' && veh.unlock.startsWith('stars:')) {
+    const req = parseInt(veh.unlock.split(':')[1], 10);
+    return totalStars() >= req;
+  }
+  const pm = progress[veh.unlock];
+  const pd = divProgress[veh.unlock];
+  return !!(pm?.learned || (pm?.stars || 0) >= 1 || pd?.learned || (pd?.stars || 0) >= 1);
 }
 function isTableUnlocked(table) {
   if (settings.freeUnlock) return true;
   const idx = TABLE_ORDER.indexOf(table);
   if (idx <= 0) return true;
+  const ap = activeProg();
   const prev = TABLE_ORDER[idx - 1];
-  return !!(progress[prev]?.learned || (progress[prev]?.stars || 0) >= 1);
+  if (ap[prev]?.learned || (ap[prev]?.stars || 0) >= 1) return true;
+  // In Division mode, any table already mastered in Multiply is immediately unlocked too!
+  if (mathMode === 'div' && (progress[table]?.stars || 0) >= 1) return true;
+  return false;
 }
 function getStageDone(table, stageNum) {
-  const p = progress[table];
+  const p = activeProg()[table];
   if (!p) return false;
   if (p.stages && p.stages[stageNum]) return true;
   if (stageNum <= 3 && p.learned) return true;
@@ -1676,30 +1706,38 @@ function getStageDone(table, stageNum) {
   return false;
 }
 function markStageDone(table, stageNum) {
-  if (!progress[table]) progress[table] = {};
-  if (!progress[table].stages) progress[table].stages = {};
-  progress[table].stages[stageNum] = true;
+  const ap = activeProg();
+  if (!ap[table]) ap[table] = {};
+  if (!ap[table].stages) ap[table].stages = {};
+  ap[table].stages[stageNum] = true;
   if (stageNum >= 3) {
-    progress[table].learned = true;
-    if (!progress[table].learnedDate) progress[table].learnedDate = new Date().toISOString().slice(0, 10);
+    ap[table].learned = true;
+    if (!ap[table].learnedDate) ap[table].learnedDate = new Date().toISOString().slice(0, 10);
   }
   saveProgress();
 }
 function getRecommendedTable() {
+  const ap = activeProg();
   for (const t of TABLE_ORDER) {
-    if (isTableUnlocked(t) && (progress[t]?.stars || 0) < 1) return t;
+    if (isTableUnlocked(t) && (ap[t]?.stars || 0) < 1) return t;
   }
   for (const t of TABLE_ORDER) {
-    if (isTableUnlocked(t) && (progress[t]?.stars || 0) < 3) return t;
+    if (isTableUnlocked(t) && (ap[t]?.stars || 0) < 3) return t;
   }
   return TABLE_ORDER[0];
 }
 function totalStars() {
-  let s = progress.boss?.stars || 0;
-  TABLE_ORDER.forEach(t => s += (progress[t]?.stars || 0));
+  let s = (progress.boss?.stars || 0) + (divProgress.boss?.stars || 0);
+  TABLE_ORDER.forEach(t => {
+    s += (progress[t]?.stars || 0) + (divProgress[t]?.stars || 0);
+  });
+  Object.values(puzzleProgress).forEach(v => { s += (v?.stars || 0); });
+  Object.values(multiDigitProgress).forEach(v => { s += (v?.stars || 0); });
   return s;
 }
 function getPilotRank(stars) {
+  if (stars >= 90) return 'Galactic Mach Commander';
+  if (stars >= 60) return 'Orbital Ace Admiral';
   if (stars >= 36) return 'Mach Legend Commander';
   if (stars >= 24) return 'Supersonic Wing Ace';
   if (stars >= 14) return 'Turbo Squad Captain';
@@ -1726,6 +1764,24 @@ function renderTopbar() {
 
 function renderHome() {
   renderTopbar();
+  const isDiv = mathMode === 'div';
+  const isPuz = mathMode === 'puzzles';
+  const isMd  = mathMode === 'multidigit';
+  const ap = activeProg();
+  const sym = opSym();
+  document.getElementById('modeBtnMul').className = 'mode-btn' + (mathMode === 'mul' ? ' active-mul' : '');
+  document.getElementById('modeBtnDiv').className = 'mode-btn' + (isDiv ? ' active-div' : '');
+  document.getElementById('modeBtnPuz').className = 'mode-btn' + (isPuz ? ' active-puz' : '');
+  document.getElementById('modeBtnMd').className  = 'mode-btn' + (isMd ? ' active-md' : '');
+
+  document.getElementById('heroSubText').textContent = isPuz
+    ? 'Crack themed car & aircraft puzzles across 5 legendary categories!'
+    : isMd
+      ? 'Master 2-Digit & 3-Digit multiplication visually with the Hangar Blueprint Box!'
+      : isDiv
+        ? 'Split fuel & squadrons in reverse! Master ÷1 to ÷20 to unlock all 108 machines!'
+        : 'Master ×1 to ×20, ÷1 to ÷20, Category Puzzles & 2D/3D Multiply — unlock 108 real cars & aircrafts!';
+
   const veh = getActiveVehicle();
   const unlockedCount = VEHICLES.filter(isVehicleUnlocked).length;
   document.getElementById('homeVehicleSvg').innerHTML = svgVehicle(veh.id);
@@ -1733,25 +1789,53 @@ function renderHome() {
   document.getElementById('homeVehicleName').textContent = veh.name;
   document.getElementById('homeVehicleSpeed').textContent = veh.speed;
   document.getElementById('homeGarageStat').textContent = `${unlockedCount} / ${VEHICLES.length}`;
+  const factEl = document.getElementById('homeVehicleFact');
+  if (factEl) factEl.textContent = veh.fact || '';
 
   const rec = getRecommendedTable();
   const recInfo = TABLE_INFO[rec];
-  document.getElementById('nextMissionCta').textContent = `🚀 Mission ×${rec}: ${recInfo.tip}`;
+  const ctaBtn = document.getElementById('nextMissionCta');
+  if (isPuz) {
+    ctaBtn.className = 'btn big red';
+    ctaBtn.textContent = '🧩 Play Hypercar Puzzles!';
+  } else if (isMd) {
+    ctaBtn.className = 'btn big cyan';
+    ctaBtn.textContent = '🔢 Launch 2-Digit × 1-Digit Lab!';
+  } else if (isDiv) {
+    ctaBtn.className = 'btn big cyan';
+    ctaBtn.textContent = `➗ Mission ÷${rec}: ${getDivTip(rec)}`;
+  } else {
+    ctaBtn.className = 'btn big';
+    ctaBtn.textContent = `🚀 Mission ×${rec}: ${recInfo.tip}`;
+  }
+
+  if (isPuz) {
+    document.getElementById('bossWrap').innerHTML = '';
+    window.renderPuzzlesHome();
+    return;
+  }
+  if (isMd) {
+    document.getElementById('bossWrap').innerHTML = '';
+    window.renderMultiDigitHome();
+    return;
+  }
 
   // Boss banner
-  const masteredCount = TABLE_ORDER.filter(t => (progress[t]?.stars || 0) >= 1).length;
+  const masteredCount = TABLE_ORDER.filter(t => (ap[t]?.stars || 0) >= 1).length;
   const bossWrap = document.getElementById('bossWrap');
   if (masteredCount >= 2 || settings.freeUnlock) {
-    const bs = progress.boss?.stars || 0;
-    const bScore = progress.boss?.bestScore || 0;
+    const bs = ap.boss?.stars || 0;
+    const bScore = ap.boss?.bestScore || 0;
+    const bVehId = isDiv ? 'v_div_boss' : 'v_boss';
+    const bVehName = isDiv ? 'Aegis Sky-Carrier' : 'Golden Hyper-Phoenix';
     bossWrap.innerHTML = `
-      <div class="boss-banner" onclick="startBoss()">
+      <div class="boss-banner" style="${isDiv ? 'background:linear-gradient(135deg,#083344 0%,#1d4ed8 48%,#4c1d95 100%);border-color:rgba(0,245,212,0.75);' : ''}" onclick="startBoss()">
         <div style="display:flex; align-items:center; gap:14px;">
-          <div style="width:110px;">${svgVehicle('v_boss')}</div>
+          <div style="width:110px;">${svgVehicle(bVehId)}</div>
           <div>
-            <div style="font-size:0.74rem; font-weight:900; color:var(--gold); letter-spacing:2px;">SUPERSONIC FINALE</div>
-            <div style="font-size:1.3rem; font-weight:900;">🏆 GRAND PRIX BOSS RACE</div>
-            <div style="font-size:0.86rem; color:#fde68a;">${BOSS_QUESTIONS} mixed questions • Unlock the Golden Hyper-Phoenix!</div>
+            <div style="font-size:0.74rem; font-weight:900; color:${isDiv ? 'var(--cyan)' : 'var(--gold)'}; letter-spacing:2px;">${isDiv ? 'DIVISION RESCUE FINALE' : 'SUPERSONIC FINALE'}</div>
+            <div style="font-size:1.3rem; font-weight:900;">🏆 ${isDiv ? 'SKY-CARRIER DIVISION BOSS' : 'GRAND PRIX BOSS RACE'}</div>
+            <div style="font-size:0.86rem; color:#fde68a;">${BOSS_QUESTIONS} mixed ${isDiv ? 'division' : 'multiply'} questions • Unlock the ${bVehName}!</div>
           </div>
         </div>
         <div style="text-align:right;">
@@ -1767,12 +1851,12 @@ function renderHome() {
   const zonesWrap = document.getElementById('zonesWrap');
   zonesWrap.innerHTML = '';
   ZONES.forEach(z => {
-    const doneInZone = z.tables.filter(t => (progress[t]?.stars || 0) >= 1).length;
+    const doneInZone = z.tables.filter(t => (ap[t]?.stars || 0) >= 1).length;
     const block = document.createElement('div');
     block.className = 'zone-block';
     block.innerHTML = `
       <div class="zone-header">
-        <div class="zone-title">🏁 ${z.name}</div>
+        <div class="zone-title">${isDiv ? '➗' : '🏁'} ${z.name}</div>
         <div class="zone-pill">${doneInZone}/${z.tables.length} Won • ${z.desc}</div>
       </div>
       <div class="circuit-grid" id="grid_${z.id}"></div>
@@ -1783,7 +1867,7 @@ function renderHome() {
     z.tables.forEach(t => {
       const info = TABLE_INFO[t];
       const unlocked = isTableUnlocked(t);
-      const stars = progress[t]?.stars || 0;
+      const stars = ap[t]?.stars || 0;
       const isNext = (t === rec);
       const vehObj = VEHICLES.find(v => v.id === info.vehicleId);
       const dots = [1, 2, 3, 4].map(s => `<span class="stage-dot ${getStageDone(t, s) ? 'done' : ''}"></span>`).join('');
@@ -1802,12 +1886,12 @@ function renderHome() {
         + (stars >= 1 ? ' mastered' : '');
       card.innerHTML = `
         <div class="track-top">
-          <div class="track-num">×${t}</div>
+          <div class="track-num" style="${isDiv ? 'color:var(--cyan);' : ''}">${sym}${t}</div>
           ${badge}
         </div>
         <div class="track-vehicle-mini">${svgVehicle(info.vehicleId)}</div>
         <div class="track-hook">${vehObj ? vehObj.name : info.hookTitle}</div>
-        <div class="track-tip">${unlocked ? info.tip : 'Beat previous track'}</div>
+        <div class="track-tip">${unlocked ? (isDiv ? getDivTip(t) : info.tip) : 'Beat previous track'}</div>
         <div class="track-footer">
           <div class="stage-dots" title="4 Mission Stages">${dots}</div>
           <div class="stars-mini">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
@@ -1829,27 +1913,92 @@ function revActiveVehicle() {
 
 function launchRecommendedMission() {
   sfxTap();
+  if (mathMode === 'puzzles') { window.startCategoryPuzzle('hypercars'); return; }
+  if (mathMode === 'multidigit') { window.openMultiDigitLab('m2x1'); return; }
   const rec = getRecommendedTable();
   openMissionHub(rec);
 }
 
+let _hangarFilter = 'all';
+let _hangarBrand = '';
+const FEATURED_BRANDS = ['All Brands', 'Boeing', 'Spitfire', 'BMW', 'Mercedes', 'Koenigsegg', 'Aston Martin', 'McMurtry', 'Ferrari', 'Bugatti', 'Lockheed', 'Airbus'];
+
+function setHangarFilter(f) {
+  sfxTap();
+  _hangarFilter = f;
+  ['hfAll', 'hfCar', 'hfAir', 'hfUnl'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('accent');
+  });
+  const map = { all: 'hfAll', car: 'hfCar', air: 'hfAir', unlocked: 'hfUnl' };
+  const activeEl = document.getElementById(map[f]);
+  if (activeEl) activeEl.classList.add('accent');
+  renderHangarGrid();
+}
+
+function setHangarBrand(b) {
+  sfxTap();
+  _hangarBrand = (b === 'All Brands') ? '' : b;
+  const searchEl = document.getElementById('hangarSearch');
+  if (searchEl) searchEl.value = _hangarBrand;
+  renderBrandPills();
+  renderHangarGrid();
+}
+
+function renderBrandPills() {
+  const wrap = document.getElementById('brandPills');
+  if (!wrap) return;
+  wrap.innerHTML = FEATURED_BRANDS.map(b => {
+    const active = (_hangarBrand === '' && b === 'All Brands') || _hangarBrand === b;
+    return `<button class="icon-btn ${active ? 'accent' : ''}" style="padding:5px 10px; font-size:0.78rem;" onclick="setHangarBrand('${b}')">${b}</button>`;
+  }).join('');
+}
+
 function openHangar() {
   sfxTap();
+  renderBrandPills();
+  renderHangarGrid();
+  showSection('hangar');
+}
+
+function renderHangarGrid() {
   const grid = document.getElementById('hangarGrid');
+  const q = (document.getElementById('hangarSearch')?.value || '').trim().toLowerCase();
   grid.innerHTML = '';
-  VEHICLES.forEach(v => {
+
+  const filtered = VEHICLES.filter(v => {
+    if (_hangarFilter === 'car' && v.type !== 'car') return false;
+    if (_hangarFilter === 'air' && v.type !== 'air') return false;
+    if (_hangarFilter === 'unlocked' && !isVehicleUnlocked(v)) return false;
+    if (q) {
+      const hay = `${v.name} ${v.brand} ${v.cls} ${v.fact || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--muted); padding:24px;">No machines match "${q}". Clear the search to see all 108!</div>`;
+    return;
+  }
+
+  filtered.forEach(v => {
     const unlocked = isVehicleUnlocked(v);
     const equipped = settings.selectedVehicle === v.id;
-    const reqText = v.unlock === 'starter' ? 'Starter Machine'
-      : v.unlock === 'boss' ? 'Beat Boss Grand Prix'
-      : `Complete ×${v.unlock} Mission`;
+    let reqText = 'Starter Machine';
+    if (v.unlock === 'boss') reqText = 'Beat Multiply Boss';
+    else if (v.unlock === 'div_boss') reqText = 'Beat Division Boss';
+    else if (typeof v.unlock === 'string' && v.unlock.startsWith('stars:')) reqText = `Earn ${v.unlock.split(':')[1]} ⭐`;
+    else if (typeof v.unlock === 'number') reqText = `Complete ×${v.unlock} or ÷${v.unlock}`;
+
     const card = document.createElement('div');
     card.className = 'hangar-card' + (unlocked ? '' : ' locked') + (equipped ? ' equipped' : '');
     card.innerHTML = `
       <div class="hangar-svg">${svgVehicle(v.id)}</div>
-      <div class="hangar-name">${unlocked ? v.name : '??? Locked'}</div>
+      <div class="hangar-name">${unlocked ? v.name : `${v.brand} (Locked)`}</div>
       <div class="hangar-class">${v.type === 'air' ? '✈️' : '🏎️'} ${v.cls}</div>
       <div class="hangar-speed">${unlocked ? '⚡ ' + v.speed : '🔒 ' + reqText}</div>
+      ${unlocked && v.fact ? `<div class="hangar-fact">${v.fact}</div>` : ''}
       <div style="margin-top:8px; font-size:0.78rem; font-weight:800; color:${equipped ? 'var(--gold)' : 'var(--muted)'};">
         ${equipped ? '✅ EQUIPPED' : (unlocked ? 'Tap to Equip' : 'Locked')}
       </div>
@@ -1860,12 +2009,11 @@ function openHangar() {
         saveSettings();
         sfxRev(v.type === 'air');
         renderTopbar();
-        openHangar();
+        renderHangarGrid();
       };
     }
     grid.appendChild(card);
   });
-  showSection('hangar');
 }
 
 // ============================================================================
@@ -1874,18 +2022,25 @@ function openHangar() {
 function openMissionHub(table) {
   currentTable = table;
   bossMode = false;
+  const isDiv = mathMode === 'div';
+  const sym = opSym();
+  const ap = activeProg();
   const info = TABLE_INFO[table];
   const veh = VEHICLES.find(v => v.id === info.vehicleId);
   const vehUnlocked = isVehicleUnlocked(veh);
-  const stars = progress[table]?.stars || 0;
+  const stars = ap[table]?.stars || 0;
   const zone = ZONES.find(z => z.tables.includes(table));
 
-  document.getElementById('hubTitle').textContent = `Mission ×${table}`;
-  document.getElementById('hubZoneTag').textContent = zone ? zone.name : 'MISSION';
-  document.getElementById('hubHookTitle').textContent = info.hookTitle;
-  document.getElementById('hubHookDesc').textContent = info.hookDesc;
+  document.getElementById('hubTitle').textContent = isDiv ? `Division Mission ÷${table}` : `Mission ×${table}`;
+  document.getElementById('hubZoneTag').textContent = (isDiv ? '➗ DIVISION • ' : '✖️ MULTIPLY • ') + (zone ? zone.name : 'MISSION');
+  document.getElementById('hubHookTitle').textContent = isDiv
+    ? `Fair-Share Split by ${table} (${getDivTip(table)})`
+    : info.hookTitle;
+  document.getElementById('hubHookDesc').textContent = isDiv
+    ? `Division is multiplication in reverse! Pack ${info.unitName} into equal bays of ${table} to find how many bays launch.`
+    : info.hookDesc;
   document.getElementById('hubStarsRow').innerHTML =
-    `Race Stars: <span style="letter-spacing:3px;">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</span>`;
+    `${isDiv ? 'Division' : 'Race'} Stars: <span style="letter-spacing:3px;">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</span>`;
 
   const box = document.getElementById('hubVehicleBox');
   box.classList.toggle('locked-veh', !vehUnlocked);
@@ -1898,7 +2053,12 @@ function openMissionHub(table) {
   const d4 = getStageDone(table, 4);
   const nextStage = !d1 ? 1 : !d2 ? 2 : !d3 ? 3 : 4;
 
-  const stages = [
+  const stages = isDiv ? [
+    { num: 1, title: 'Pit Crew Pack & Split — See ÷!', desc: `Pack ${info.unitName} into equal bays of ${table} & flip between ÷ and ×.`, done: d1, fn: () => startStage1(table) },
+    { num: 2, title: `Reverse-Turbo Trick — ${getDivTip(table)}`, desc: `Use the Fact-Family Gearbox (? × ${table} = total) + 3 pit checks.`, done: d2, fn: () => startStage2(table) },
+    { num: 3, title: 'Countdown Landing Runway!', desc: `Count DOWN by ${table}s from ${getTableMaxFactor(table) * table} back to 0 on the beat!`, done: d3, fn: () => startStage3(table) },
+    { num: 4, title: `Division Rescue Race — Win ÷${table}!`, desc: `10-question live speed intercept against a rival to earn ⭐ & your Division License!`, done: d4, fn: () => startStage4(table) }
+  ] : [
     { num: 1, title: 'Hangar Build — See It!', desc: `Tap ${info.unitName} & stack squadrons to see how ×${table} grows.`, done: d1, fn: () => startStage1(table) },
     { num: 2, title: `Mechanic's Trick — ${info.trickName}`, desc: info.trickExplain, done: d2, fn: () => startStage2(table) },
     { num: 3, title: 'Turbo Boost Runway — Skip Count!', desc: `Blast through ×${table} speed gates to the beat!`, done: d3, fn: () => startStage3(table) },
@@ -1930,25 +2090,161 @@ function openMissionHub(table) {
 }
 
 // ============================================================================
-// 7. STAGE 1: HANGAR BUILD (VEHICLE GROUPS + SPLIT-VISION SQUADRON ARRAY)
+// 7. STAGE 1: HANGAR BUILD (MULTIPLY GROUPS/ARRAY + DIVISION PACK/SPLIT)
 // ============================================================================
 let _s1Rows = 3;
 let _s1ShowSplit = true;
 let _s1GroupsCounted = 0;
+let _s1DivPacked = 0;
+let _s1DivFlipMul = false;
 
 function startStage1(table) {
   currentTable = table;
   const info = TABLE_INFO[table];
-  document.getElementById('s1Title').textContent = `1. Hangar Build — ×${table}`;
+  const isDiv = mathMode === 'div';
+  document.getElementById('s1Title').textContent = isDiv
+    ? `1. Pit Crew Pack & Split — ÷${table}`
+    : `1. Hangar Build — ×${table}`;
+  document.getElementById('s1TabA').textContent = isDiv ? 'Part A: Fair-Share Packing' : 'Part A: Vehicle Groups';
+  document.getElementById('s1TabB').textContent = isDiv ? 'Part B: Reverse Garage (÷ ↔ ×)' : 'Part B: Squadron Builder';
   _s1Rows = 3;
   _s1ShowSplit = !!info.split;
   _s1GroupsCounted = 0;
+  _s1DivPacked = 0;
+  _s1DivFlipMul = false;
 
-  renderS1Groups(table);
-  renderS1Array(table);
+  if (isDiv) {
+    renderS1DivPack(table);
+    renderS1DivArray(table);
+  } else {
+    renderS1Groups(table);
+    renderS1Array(table);
+  }
   switchS1Tab('groups');
   showSection('stage1');
-  speak(`Hangar build for times ${table}! Tap each bay to count ${info.unitName}.`);
+  speak(isDiv
+    ? `Pit crew packing for divided by ${table}! Pack ${table} ${info.unitName} into each bay.`
+    : `Hangar build for times ${table}! Tap each bay to count ${info.unitName}.`);
+}
+
+function renderS1DivPack(t) {
+  const info = TABLE_INFO[t];
+  const pane = document.getElementById('s1GroupsPane');
+  const totalBays = 4;
+  const totalParts = totalBays * t;
+  const leftParts = (totalBays - _s1DivPacked) * t;
+
+  let pileHtml = '';
+  if (t <= 10) {
+    for (let i = 0; i < totalParts; i++) {
+      const used = i < _s1DivPacked * t;
+      pileHtml += `<div class="div-chip ${used ? 'used' : ''}">${info.unitIcon}</div>`;
+    }
+  } else {
+    // For 11..20 show crisp 10+extra pack blocks so it stays clean & subitizable
+    for (let b = 0; b < totalBays; b++) {
+      const used = b < _s1DivPacked;
+      pileHtml += `<div class="hud-chip" style="opacity:${used ? 0.25 : 1}; border-color:var(--cyan); color:${used ? 'var(--muted)' : 'var(--gold)'};">
+        ${info.unitIcon} ${t} pack
+      </div>`;
+    }
+  }
+
+  let baysHtml = '';
+  for (let b = 1; b <= totalBays; b++) {
+    const filled = b <= _s1DivPacked;
+    baysHtml += `
+      <div class="vehicle-bay ${filled ? 'active' : ''}" onclick="packDivBay()">
+        <div class="bay-label">Bay ${b}</div>
+        <div style="font-size:1.35rem; font-weight:900; color:${filled ? 'var(--gold)' : 'var(--muted)'}; margin:6px 0;">
+          ${filled ? `${info.unitIcon} ${t}` : 'Empty'}
+        </div>
+      </div>`;
+  }
+
+  pane.innerHTML = `
+    <div style="text-align:center;">
+      <div class="vehicle-tag">MEANING OF ÷${t} (FAIR SHARING)</div>
+      <h3 style="margin:6px 0 4px; font-size:1.22rem;">
+        Supply Crate has <span style="color:var(--cyan)">${leftParts}</span> of <strong>${totalParts} ${info.unitName}</strong> left!
+      </h3>
+      <p style="color:var(--muted); margin:0 0 8px; font-size:0.9rem;">
+        Each bay needs <strong>${t} ${info.unitName}</strong>. Tap <strong>Pack 1 Bay</strong> to see how many bays get full!
+      </p>
+      <div class="div-pile">${pileHtml}</div>
+      <div class="bay-grid">${baysHtml}</div>
+      <div class="odometer">
+        ${_s1DivPacked === 0
+          ? `Start: <span class="hl">${totalParts}</span> ÷ ${t} = ? (Tap Pack 1 Bay!)`
+          : _s1DivPacked < totalBays
+            ? `Packed <span class="hl">${_s1DivPacked}</span> bay${_s1DivPacked > 1 ? 's' : ''} (${_s1DivPacked * t} used, ${leftParts} left)`
+            : `🎉 <span class="hl">${totalParts} ÷ ${t} = ${totalBays}</span> bays! (Because ${totalBays} × ${t} = ${totalParts})`
+        }
+      </div>
+      <div class="row">
+        ${_s1DivPacked < totalBays
+          ? `<button class="btn big cyan" onclick="packDivBay()">📦 Pack 1 Bay (−${t})</button>`
+          : `<button class="btn big green" onclick="switchS1Tab('array')">Awesome! Open Part B: Reverse Garage →</button>`}
+        ${_s1DivPacked > 0 ? `<button class="btn secondary" onclick="_s1DivPacked=0; renderS1DivPack(currentTable)">↺ Reset Crate</button>` : ''}
+      </div>
+    </div>`;
+}
+
+function packDivBay() {
+  if (_s1DivPacked >= 4) return;
+  _s1DivPacked++;
+  const t = currentTable;
+  sfxBoostGate(_s1DivPacked);
+  const totalParts = 4 * t;
+  const left = totalParts - _s1DivPacked * t;
+  if (_s1DivPacked === 4) {
+    markStageDone(t, 1);
+    sfxCorrect();
+    speak(`${totalParts} divided by ${t} equals 4!`);
+  } else {
+    speak(`${_s1DivPacked} bay packed, ${left} left.`);
+  }
+  renderS1DivPack(t);
+}
+
+function renderS1DivArray(t) {
+  const info = TABLE_INFO[t];
+  const pane = document.getElementById('s1ArrayPane');
+  const total = _s1Rows * t;
+  const isCompact = t >= 13;
+
+  let rowsHtml = '';
+  for (let r = 1; r <= _s1Rows; r++) {
+    let cells = '';
+    for (let c = 0; c < t; c++) {
+      const isB = info.split && info.split.b > 0 && c >= info.split.a;
+      cells += `<div class="array-cell ${isB ? 'split-b' : ''}">${info.unitIcon}</div>`;
+    }
+    rowsHtml += `
+      <div class="array-row">
+        <div class="array-row-idx">Bay ${r}</div>
+        ${cells}
+        <div class="array-row-sum">${r * t}</div>
+      </div>`;
+  }
+
+  pane.innerHTML = `
+    <div style="text-align:center;">
+      <div class="vehicle-tag">REVERSE GARAGE — DIVISION ↔ MULTIPLICATION</div>
+      <div class="odometer" style="margin:8px 0;">
+        ${_s1DivFlipMul
+          ? `<span class="hl">${_s1Rows}</span> × ${t} = <span class="hl">${total}</span> &nbsp;<span style="font-size:0.9rem;color:var(--muted);">(Multiply!)</span>`
+          : `<span class="hl">${total}</span> ÷ ${t} = <span class="hl">${_s1Rows}</span> &nbsp;<span style="font-size:0.9rem;color:var(--muted);">(${_s1Rows} equal bays!)</span>`}
+      </div>
+      <div class="array-stage">
+        <div class="array-rows-wrap ${isCompact ? 'compact' : ''}">${rowsHtml || '<div style="color:var(--muted);padding:18px;">Tap + Add Bay to build!</div>'}</div>
+      </div>
+      <div class="row" style="margin-top:12px;">
+        <button class="btn secondary" onclick="changeS1Rows(-1)">− Remove Bay</button>
+        <button class="btn big cyan" onclick="changeS1Rows(1)">+ Add Bay (+${t})</button>
+        <button class="btn" onclick="_s1DivFlipMul=!_s1DivFlipMul; sfxReveal(); renderS1DivArray(currentTable);">🔄 Flip: ${_s1DivFlipMul ? 'Show ÷' : 'Show ×'}</button>
+      </div>
+    </div>`;
 }
 
 function switchS1Tab(which) {
@@ -2022,6 +2318,7 @@ function renderS1Array(t) {
   const hasSplit = !!info.split;
 
   let rowsHtml = '';
+  const isCompact = t >= 13;
   for (let r = 1; r <= _s1Rows; r++) {
     let cells = '';
     if (hasSplit && _s1ShowSplit && info.split.b > 0) {
@@ -2029,7 +2326,7 @@ function renderS1Array(t) {
       cells += `<div class="split-gap"></div>`;
       for (let c = 0; c < info.split.b; c++) cells += `<div class="array-cell split-b">${info.unitIcon}</div>`;
     } else if (hasSplit && _s1ShowSplit && info.split.b === -1) {
-      for (let c = 0; c < 9; c++) cells += `<div class="array-cell">${info.unitIcon}</div>`;
+      for (let c = 0; c < info.split.a - 1; c++) cells += `<div class="array-cell">${info.unitIcon}</div>`;
       cells += `<div class="split-gap"></div><div class="array-cell ghost">−1</div>`;
     } else {
       for (let c = 0; c < t; c++) cells += `<div class="array-cell">${info.unitIcon}</div>`;
@@ -2049,8 +2346,8 @@ function renderS1Array(t) {
       const partB = _s1Rows * info.split.b;
       splitBanner = `<div class="split-readout">⚡ Split Vision: <span style="color:var(--gold)">(${_s1Rows}×${info.split.a} = ${partA})</span> + <span style="color:var(--cyan)">(${_s1Rows}×${info.split.b} = ${partB})</span> = <strong>${total}</strong></div>`;
     } else {
-      const p10 = _s1Rows * 10;
-      splitBanner = `<div class="split-readout">⚡ Stealth Vision: <span style="color:var(--gold)">(${_s1Rows}×10 = ${p10})</span> − <span style="color:var(--red)">${_s1Rows}</span> = <strong>${total}</strong></div>`;
+      const pBase = _s1Rows * info.split.a;
+      splitBanner = `<div class="split-readout">⚡ Stealth Vision: <span style="color:var(--gold)">(${_s1Rows}×${info.split.a} = ${pBase})</span> − <span style="color:var(--red)">${_s1Rows}</span> = <strong>${total}</strong></div>`;
     }
   }
 
@@ -2061,7 +2358,7 @@ function renderS1Array(t) {
         <span class="hl">${_s1Rows}</span> × ${t} = <span class="hl">${total}</span>
       </div>
       <div class="array-stage">
-        <div class="array-rows-wrap">${rowsHtml || '<div style="color:var(--muted);padding:18px;">Tap + Launch Row to add a squadron!</div>'}</div>
+        <div class="array-rows-wrap ${isCompact ? 'compact' : ''}">${rowsHtml || '<div style="color:var(--muted);padding:18px;">Tap + Launch Row to add a squadron!</div>'}</div>
         <div>${splitBanner}</div>
       </div>
       <div class="row" style="margin-top:12px;">
@@ -2079,12 +2376,15 @@ function changeS1Rows(delta) {
   _s1Rows = next;
   if (delta > 0) {
     sfxBoostGate(_s1Rows);
-    speak(`${_s1Rows} times ${currentTable} equals ${_s1Rows * currentTable}`);
+    speak(mathMode === 'div'
+      ? `${_s1Rows * currentTable} divided by ${currentTable} equals ${_s1Rows}`
+      : `${_s1Rows} times ${currentTable} equals ${_s1Rows * currentTable}`);
     if (_s1Rows >= 5) markStageDone(currentTable, 1);
   } else {
     sfxTap();
   }
-  renderS1Array(currentTable);
+  if (mathMode === 'div') renderS1DivArray(currentTable);
+  else renderS1Array(currentTable);
 }
 function toggleS1Split() {
   sfxTap();
@@ -2106,30 +2406,38 @@ let _s2SolvedCount = 0;
 function startStage2(table) {
   currentTable = table;
   const info = TABLE_INFO[table];
-  _s2Factor = (table === 9) ? 4 : 6;
+  const isDiv = mathMode === 'div';
+  _s2Factor = (table === 9 && !isDiv) ? 4 : 6;
   _s2GearStep = 3;
   _s2SolvedCount = 0;
 
-  document.getElementById('s2Title').textContent = `2. Trick Lab — ×${table}`;
+  document.getElementById('s2Title').textContent = isDiv
+    ? `2. Reverse-Turbo Trick Lab — ÷${table}`
+    : `2. Trick Lab — ×${table}`;
   renderS2Body(table);
   showSection('stage2');
-  speak(`Secret mechanic trick for times ${table}! ${info.trickExplain}`);
+  speak(isDiv
+    ? `Reverse turbo trick for divided by ${table}! Division is just multiplication backwards!`
+    : `Secret mechanic trick for times ${table}! ${info.trickExplain}`);
 }
 
 function renderS2Body(t) {
   const info = TABLE_INFO[t];
+  const isDiv = mathMode === 'div';
   const factors = [2, 3, 4, 5, 6, 7, 8, 9];
   const body = document.getElementById('s2Body');
 
   // 3 pit-stop checks
   const checkFactors = t <= 4 ? [4, 7, 9] : [3, 6, 8];
   const pitHtml = checkFactors.map((f, idx) => {
-    const ans = t * f;
-    const opts = buildSmallChoices(ans, t);
+    const ans = isDiv ? f : t * f;
+    const opts = isDiv ? buildSmallDivChoices(f) : buildSmallChoices(ans, t);
+    const qText = isDiv ? `${t * f} ÷ ${t} = ?` : `${t} × ${f} = ?`;
+    const hintText = isDiv ? getDivHint(t, f) : info.hint(f);
     return `
       <div class="pit-card" id="pitCard_${idx}">
-        <div class="pit-q">${t} × ${f} = ?</div>
-        <div class="pit-hint">💡 ${info.hint(f)}</div>
+        <div class="pit-q">${qText}</div>
+        <div class="pit-hint">💡 ${hintText}</div>
         <div class="pit-opts">
           ${opts.map(o => `<button class="pit-opt" onclick="checkPit(${idx}, ${o}, ${ans}, this)">${o}</button>`).join('')}
         </div>
@@ -2138,16 +2446,20 @@ function renderS2Body(t) {
 
   body.innerHTML = `
     <div style="text-align:center;">
-      <div class="vehicle-tag">${info.trickName}</div>
-      <p style="font-size:1.02rem; color:#e2e8f0; margin:6px 0 10px;">${info.trickExplain}</p>
+      <div class="vehicle-tag">${isDiv ? `REVERSE GEAR: ${getDivTip(t)}` : info.trickName}</div>
+      <p style="font-size:1.02rem; color:#e2e8f0; margin:6px 0 10px;">
+        ${isDiv ? `Every division problem hides a multiplication fact you already know! Ask: <strong>? × ${t} = Total</strong>.` : info.trickExplain}
+      </p>
     </div>
 
     <div class="trick-panel">
-      <div style="font-size:0.84rem; color:var(--muted); font-weight:700;">TAP ANY NUMBER TO TEST THE TRICK LIVE:</div>
-      <div class="factor-picker">
-        ${factors.map(f => `<button class="factor-chip ${f === _s2Factor ? 'active' : ''}" onclick="setS2Factor(${f})">${f}</button>`).join('')}
+      <div style="font-size:0.84rem; color:var(--muted); font-weight:700;">
+        ${isDiv ? `TAP A TARGET DIVIDEND TO SHIFT INTO REVERSE GEAR:` : `TAP ANY NUMBER TO TEST THE TRICK LIVE:`}
       </div>
-      <div id="s2InteractiveVisual">${renderTrickVisual(t, _s2Factor)}</div>
+      <div class="factor-picker">
+        ${factors.map(f => `<button class="factor-chip ${f === _s2Factor ? 'active' : ''}" data-f="${f}" onclick="setS2Factor(${f})">${isDiv ? (f * t) : f}</button>`).join('')}
+      </div>
+      <div id="s2InteractiveVisual">${isDiv ? renderDivTrickVisual(t, _s2Factor) : renderTrickVisual(t, _s2Factor)}</div>
     </div>
 
     <div style="margin-top:16px;">
@@ -2163,9 +2475,81 @@ function setS2Factor(f) {
   _s2Factor = f;
   _s2GearStep = 3;
   sfxReveal();
-  document.querySelectorAll('.factor-chip').forEach(c => c.classList.toggle('active', parseInt(c.textContent, 10) === f));
-  document.getElementById('s2InteractiveVisual').innerHTML = renderTrickVisual(currentTable, f);
-  speak(`${currentTable} times ${f} is ${currentTable * f}`);
+  document.querySelectorAll('.factor-chip').forEach(c => c.classList.toggle('active', parseInt(c.dataset.f, 10) === f));
+  if (mathMode === 'div') {
+    document.getElementById('s2InteractiveVisual').innerHTML = renderDivTrickVisual(currentTable, f);
+    speak(`${currentTable * f} divided by ${currentTable} equals ${f}`);
+  } else {
+    document.getElementById('s2InteractiveVisual').innerHTML = renderTrickVisual(currentTable, f);
+    speak(`${currentTable} times ${f} is ${currentTable * f}`);
+  }
+}
+
+function renderDivTrickVisual(d, q) {
+  const total = d * q;
+  if (d === 2) {
+    return `
+      <div class="gear-chain">
+        <div class="gear-box"><div style="font-size:0.74rem;color:var(--muted);">TOTAL</div><div style="font-size:1.5rem;font-weight:900;">${total}</div></div>
+        <div class="gear-arrow">✂️ CUT IN HALF →</div>
+        <div class="gear-box lit"><div style="font-size:0.74rem;color:var(--cyan);">HALF 1</div><div style="font-size:1.5rem;font-weight:900;color:var(--cyan);">${q}</div></div>
+        <div class="gear-arrow">+</div>
+        <div class="gear-box lit"><div style="font-size:0.74rem;color:var(--gold);">HALF 2</div><div style="font-size:1.5rem;font-weight:900;color:var(--gold);">${q}</div></div>
+      </div>
+      <div class="odometer" style="margin:6px 0 0;">${total} ÷ 2 = <span class="hl">${q}</span></div>`;
+  }
+  if (d === 4) {
+    return `
+      <div class="gear-chain">
+        <div class="gear-box"><div style="font-size:0.72rem;color:var(--muted);">START</div><div style="font-size:1.4rem;font-weight:900;">${total}</div></div>
+        <div class="gear-arrow">÷2 →</div>
+        <div class="gear-box lit"><div style="font-size:0.72rem;color:var(--gold);">HALF ONCE</div><div style="font-size:1.4rem;font-weight:900;color:var(--gold);">${total / 2}</div></div>
+        <div class="gear-arrow">÷2 →</div>
+        <div class="gear-box lit"><div style="font-size:0.72rem;color:var(--cyan);">HALF AGAIN!</div><div style="font-size:1.55rem;font-weight:900;color:var(--cyan);">${q}</div></div>
+      </div>`;
+  }
+  if (d === 10) {
+    return `
+      <div class="gear-chain">
+        <div class="gear-box"><div style="font-size:0.74rem;color:var(--muted);">TOTAL</div><div style="font-size:1.6rem;font-weight:900;">${q}<span style="color:var(--red);text-decoration:line-through;">0</span></div></div>
+        <div class="gear-arrow">✂️ DROP ZERO →</div>
+        <div class="gear-box lit"><div style="font-size:0.74rem;color:var(--cyan);">${total} ÷ 10</div><div style="font-size:1.8rem;font-weight:900;color:var(--cyan);">${q}</div></div>
+      </div>`;
+  }
+  if (d === 20) {
+    return `
+      <div class="gear-chain">
+        <div class="gear-box"><div style="font-size:0.72rem;color:var(--muted);">START</div><div style="font-size:1.4rem;font-weight:900;">${total}</div></div>
+        <div class="gear-arrow">÷10 →</div>
+        <div class="gear-box lit"><div style="font-size:0.72rem;color:var(--gold);">DROP 0</div><div style="font-size:1.4rem;font-weight:900;">${total / 10}</div></div>
+        <div class="gear-arrow">÷2 →</div>
+        <div class="gear-box lit"><div style="font-size:0.72rem;color:var(--cyan);">CUT IN HALF!</div><div style="font-size:1.55rem;font-weight:900;color:var(--cyan);">${q}</div></div>
+      </div>`;
+  }
+  return `
+    <div class="gear-chain">
+      <div class="gear-box lit" style="border-color:var(--cyan);">
+        <div style="font-size:0.74rem;color:var(--cyan);">DIVISION QUESTION</div>
+        <div style="font-size:1.45rem;font-weight:900;">${total} ÷ ${d} = <span style="color:var(--gold)">${q}</span></div>
+      </div>
+      <div class="gear-arrow">🔄</div>
+      <div class="gear-box lit" style="border-color:var(--green);">
+        <div style="font-size:0.74rem;color:var(--green);">REVERSE MULTIPLY CHECK</div>
+        <div style="font-size:1.45rem;font-weight:900;"><span style="color:var(--gold)">${q}</span> × ${d} = ${total}</div>
+      </div>
+    </div>`;
+}
+
+function buildSmallDivChoices(ans) {
+  const set = new Set([ans]);
+  const deltas = [1, -1, 2, -2, 3, -3, 4];
+  for (const d of deltas) {
+    if (set.size >= 3) break;
+    if (ans + d >= 1) set.add(ans + d);
+  }
+  const arr = Array.from(set);
+  shuffle(arr);
+  return arr;
 }
 
 function renderTrickVisual(t, n) {
@@ -2212,7 +2596,50 @@ function renderTrickVisual(t, n) {
         <div class="gear-box lit"><div style="font-size:0.7rem;color:var(--cyan);">×8 V8!</div><div style="font-size:1.5rem;font-weight:900;color:var(--cyan);">${ans}</div></div>
       </div>`;
   }
-  if (t === 7 || t === 6 || t === 12 || t === 3) {
+  if (t === 20) {
+    return `
+      <div class="gear-chain">
+        <div class="gear-box"><div style="font-size:0.74rem;color:var(--muted);">START</div><div style="font-size:1.45rem;font-weight:900;">${n}</div></div>
+        <div class="gear-arrow">×2 →</div>
+        <div class="gear-box lit"><div style="font-size:0.74rem;color:var(--gold);">DOUBLE IT</div><div style="font-size:1.45rem;font-weight:900;color:var(--gold);">${n*2}</div></div>
+        <div class="gear-arrow">+ 0 →</div>
+        <div class="gear-box lit"><div style="font-size:0.74rem;color:var(--cyan);">MACH 20!</div><div style="font-size:1.65rem;font-weight:900;color:var(--cyan);">${n*2}<span style="color:var(--gold)">0</span></div></div>
+      </div>`;
+  }
+  if (t === 19) {
+    return `
+      <div class="gear-chain">
+        <div class="gear-box lit" style="border-color:var(--gold);">
+          <div style="font-size:0.74rem;color:var(--gold);">20 × ${n} (EASY!)</div>
+          <div style="font-size:1.5rem;font-weight:900;">${20*n}</div>
+        </div>
+        <div class="gear-arrow">−</div>
+        <div class="gear-box lit" style="border-color:var(--red);">
+          <div style="font-size:0.74rem;color:var(--red);">LAUNCH 1×${n}</div>
+          <div style="font-size:1.5rem;font-weight:900;color:var(--red);">${n}</div>
+        </div>
+        <div class="gear-arrow">=</div>
+        <div class="gear-box lit" style="border-color:var(--green);">
+          <div style="font-size:0.74rem;color:var(--green);">19 × ${n}</div>
+          <div style="font-size:1.6rem;font-weight:900;color:var(--green);">${ans}</div>
+        </div>
+      </div>`;
+  }
+  if (t === 16) {
+    return `
+      <div class="gear-chain">
+        <div class="gear-box"><div style="font-size:0.68rem;color:var(--muted);">START</div><div style="font-size:1.25rem;font-weight:900;">${n}</div></div>
+        <div class="gear-arrow">→</div>
+        <div class="gear-box lit"><div style="font-size:0.68rem;color:var(--gold);">×2</div><div style="font-size:1.25rem;font-weight:900;">${n*2}</div></div>
+        <div class="gear-arrow">→</div>
+        <div class="gear-box lit"><div style="font-size:0.68rem;color:var(--orange);">×4</div><div style="font-size:1.25rem;font-weight:900;">${n*4}</div></div>
+        <div class="gear-arrow">→</div>
+        <div class="gear-box lit"><div style="font-size:0.68rem;color:var(--sky);">×8</div><div style="font-size:1.25rem;font-weight:900;">${n*8}</div></div>
+        <div class="gear-arrow">→</div>
+        <div class="gear-box lit"><div style="font-size:0.68rem;color:var(--cyan);">×16 QUAD!</div><div style="font-size:1.45rem;font-weight:900;color:var(--cyan);">${ans}</div></div>
+      </div>`;
+  }
+  if (t === 7 || t === 6 || t === 12 || t === 3 || t === 13 || t === 14 || t === 15 || t === 17 || t === 18) {
     const sp = TABLE_INFO[t].split;
     const pA = sp.a * n, pB = sp.b * n;
     return `
@@ -2320,32 +2747,42 @@ function stopRunwayLoop() {
 function startStage3(table) {
   currentTable = table;
   stopRunwayLoop();
-  const max = table >= 11 ? 12 : 10;
-  document.getElementById('s3Title').textContent = `3. Turbo Boost Runway — ×${table}`;
+  const isDiv = mathMode === 'div';
+  const max = getTableMaxFactor(table);
+  document.getElementById('s3Title').textContent = isDiv
+    ? `3. Countdown Landing Runway — ÷${table}`
+    : `3. Turbo Boost Runway — ×${table}`;
   document.getElementById('s3HitsHud').textContent = `🎯 0 / ${max + 1}`;
   document.getElementById('s3ComboHud').textContent = `🔥 Combo: 0`;
   document.getElementById('s3SpeedHud').textContent = `⚡ Ready`;
-  document.getElementById('s3Feedback').textContent = 'Listen with Autopilot first, then launch Pilot Boost Run!';
+  document.getElementById('s3Feedback').textContent = isDiv
+    ? `Count DOWN by ${table}s to land! Try Autopilot first, then Pilot Boost Run!`
+    : 'Listen with Autopilot first, then launch Pilot Boost Run!';
   document.getElementById('s3ActionControls').classList.remove('hidden');
   document.getElementById('s3BoostBtnWrap').classList.add('hidden');
 
   const strip = document.getElementById('s3GateStrip');
   strip.innerHTML = '';
   for (let i = 0; i <= max; i++) {
+    const q = isDiv ? (max - i) : i;
+    const val = q * table;
     const p = document.createElement('div');
     p.className = 'gate-pill';
     p.id = `gatePill_${i}`;
-    p.textContent = i * table;
+    p.textContent = val;
+    p.title = isDiv ? `${val} ÷ ${table} = ${q}` : `${q} × ${table} = ${val}`;
     p.onclick = () => {
       if (_runwayState && _runwayState.mode === 'pilot') { triggerRunwayBoost(); }
-      else { sfxBoostGate(i); speak(String(i * table)); p.classList.add('now'); setTimeout(() => p.classList.remove('now'), 280); }
+      else { sfxBoostGate(i); speak(isDiv ? `${val} divided by ${table} is ${q}` : String(val)); p.classList.add('now'); setTimeout(() => p.classList.remove('now'), 280); }
     };
     strip.appendChild(p);
   }
 
   initRunwayIdleCanvas();
   showSection('stage3');
-  speak(`Turbo boost runway for times ${table}! Tap autopilot to listen, or launch pilot boost run!`);
+  speak(isDiv
+    ? `Countdown landing runway for divided by ${table}! Count backwards by ${table}s!`
+    : `Turbo boost runway for times ${table}! Tap autopilot to listen, or launch pilot boost run!`);
 }
 
 function setRunwayBpm(bpm, btn) {
@@ -2381,7 +2818,8 @@ function launchRunwayRun(mode) {
   sfxRev(veh.type === 'air');
 
   const t = currentTable;
-  const max = t >= 11 ? 12 : 10;
+  const isDiv = mathMode === 'div';
+  const max = getTableMaxFactor(t);
   const beatMs = 60000 / (mode === 'autopilot' ? 68 : _runwayBpm);
   const canvasW = 760;
   const hitX = 195;
@@ -2397,7 +2835,10 @@ function launchRunwayRun(mode) {
   const startTs = performance.now() + 900;
   const gates = [];
   for (let i = 0; i <= max; i++) {
-    gates.push({ idx: i, val: i * t, targetTime: startTs + i * beatMs, state: 'pending' });
+    const q = isDiv ? (max - i) : i;
+    const val = q * t;
+    const label = isDiv ? `${val}÷${t}=${q}` : String(val);
+    gates.push({ idx: i, val, label, targetTime: startTs + i * beatMs, state: 'pending' });
   }
 
   _runwayState = {
@@ -2598,11 +3039,13 @@ function drawRunwayFrame() {
     ctx.save();
     ctx.strokeStyle = col; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.ellipse(g.x, 132, 16, 46, 0, 0, Math.PI * 2); ctx.stroke();
-    ctx.fillStyle = 'rgba(6,11,24,0.85)';
-    ctx.beginPath(); ctx.roundRect(g.x - 28, 46, 56, 30, 8); ctx.fill();
+    const labelTxt = g.label || String(g.val);
+    const boxW = Math.max(58, labelTxt.length * 10 + 18);
+    ctx.fillStyle = 'rgba(6,11,24,0.88)';
+    ctx.beginPath(); ctx.roundRect(g.x - boxW / 2, 46, boxW, 30, 8); ctx.fill();
     ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.font = '900 18px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(String(g.val), g.x, 67);
+    ctx.fillStyle = '#fff'; ctx.font = `900 ${labelTxt.length > 5 ? 14 : 18}px sans-serif`; ctx.textAlign = 'center';
+    ctx.fillText(labelTxt, g.x, 66);
     ctx.restore();
   }
 
@@ -2654,35 +3097,46 @@ function stopRaceLoop() {
 
 function startStage4(table) {
   bossMode = false;
+  multiDigitRaceLevel = null;
   currentTable = table;
   launchRace(generateRaceQuestions([table], RACE_QUESTIONS));
 }
 function startBoss() {
   sfxTap();
-  const mastered = TABLE_ORDER.filter(t => (progress[t]?.stars || 0) >= 1);
+  multiDigitRaceLevel = null;
+  const ap = activeProg();
+  const mastered = TABLE_ORDER.filter(t => (ap[t]?.stars || 0) >= 1);
   const pool = mastered.length >= 2 ? mastered : TABLE_ORDER.slice(0, 4);
   bossMode = true;
   currentTable = 'boss';
   launchRace(generateRaceQuestions(pool, BOSS_QUESTIONS));
 }
+window.launchMultiDigitRace = function (levelId, qs) {
+  bossMode = false;
+  multiDigitRaceLevel = levelId;
+  launchRace(qs);
+};
 
 function generateRaceQuestions(tables, count) {
   const qs = [];
+  const isDiv = mathMode === 'div';
   if (tables.length === 1) {
     const t = tables[0];
-    const max = t >= 11 ? 12 : 10;
+    const max = getTableMaxFactor(t);
     const fs = Array.from({ length: max }, (_, i) => i + 1);
     shuffle(fs);
     for (let i = 0; i < count; i++) {
       const f = fs[i % fs.length];
-      qs.push({ a: t, b: f, ans: t * f });
+      if (isDiv) qs.push({ op: '÷', a: t * f, b: t, ans: f, table: t, factor: f });
+      else qs.push({ op: '×', a: t, b: f, ans: t * f, table: t, factor: f });
     }
   } else {
     for (let i = 0; i < count; i++) {
       const t = tables[rand(0, tables.length - 1)];
-      const max = t >= 11 ? 12 : 10;
+      const max = getTableMaxFactor(t);
       const f = rand(2, max);
-      qs.push({ a: t, b: f, ans: t * f });
+      if (isDiv) qs.push({ op: '÷', a: t * f, b: t, ans: f, table: t, factor: f });
+      else qs.push({ op: '×', a: t, b: f, ans: t * f, table: t, factor: f });
     }
   }
   return qs;
@@ -2702,12 +3156,15 @@ function launchRace(questions) {
   // Pick a cool rival of same domain (car vs car, air vs air)
   const sameDomain = VEHICLES.filter(v => v.type === playerVeh.type && v.id !== playerVeh.id);
   const rivalVeh = bossMode
-    ? VEHICLES.find(v => v.id === 'v_boss')
+    ? VEHICLES.find(v => v.id === (mathMode === 'div' ? 'v_div_boss' : 'v_boss'))
     : (sameDomain[rand(0, sameDomain.length - 1)] || VEHICLES[1]);
 
-  document.getElementById('s4Title').textContent = bossMode
-    ? '🏆 GRAND PRIX BOSS RACE'
-    : `🏁 ×${currentTable} Supersonic Race`;
+  const mdLv = multiDigitRaceLevel ? window.MULTI_LEVELS.find(l => l.id === multiDigitRaceLevel) : null;
+  document.getElementById('s4Title').textContent = mdLv
+    ? `🔢 ${mdLv.title} Speed Race`
+    : bossMode
+      ? (mathMode === 'div' ? '🏆 SKY-CARRIER DIVISION BOSS' : '🏆 GRAND PRIX BOSS RACE')
+      : (mathMode === 'div' ? `➗ ÷${currentTable} Division Rescue Race` : `🏁 ×${currentTable} Supersonic Race`);
   document.getElementById('hintToggleBtn').textContent = `💡 Radar: ${settings.raceHint ? 'ON' : 'OFF'}`;
 
   _raceState = {
@@ -2750,7 +3207,11 @@ function updateRaceHintDisplay() {
   const q = _raceQuestions[_raceIdx];
   const el = document.getElementById('qHint');
   if (!q) { el.textContent = ''; return; }
-  el.textContent = settings.raceHint ? `Radar Hint: ${TABLE_INFO[q.a].hint(q.b)}` : 'Ace Mode (No Hints)';
+  if (!settings.raceHint) { el.textContent = 'Ace Mode (No Hints)'; return; }
+  if (q.customHint) { el.textContent = `Blueprint Hint: ${q.customHint}`; return; }
+  el.textContent = q.op === '÷'
+    ? `Radar Hint: ${getDivHint(q.table, q.factor)}`
+    : `Radar Hint: ${TABLE_INFO[q.table].hint(q.factor)}`;
 }
 
 function renderRaceQuestion() {
@@ -2758,18 +3219,20 @@ function renderRaceQuestion() {
   if (_raceIdx >= total) { finishRace(); return; }
   const q = _raceQuestions[_raceIdx];
   document.getElementById('qA').textContent = q.a;
+  document.getElementById('qOp').textContent = q.op || '×';
   document.getElementById('qB').textContent = q.b;
   document.getElementById('raceProgressHud').textContent = `🏁 Q ${_raceIdx + 1} / ${total}`;
   document.getElementById('raceStreakHud').textContent = `🔥 Streak: ${_raceStreak}`;
   document.getElementById('raceFeedback').innerHTML = '';
   updateRaceHintDisplay();
 
-  const choices = buildSmartChoices(q.a, q.b, q.ans);
+  const choices = buildSmartChoices(q);
   const grid = document.getElementById('choicesGrid');
   grid.innerHTML = '';
   choices.forEach((c, i) => {
     const btn = document.createElement('button');
     btn.className = 'choice-btn';
+    btn.dataset.val = String(c);
     btn.innerHTML = `<span class="key-badge">${i + 1}</span>${c}`;
     btn.onclick = () => pickRaceAnswer(btn, c, q);
     grid.appendChild(btn);
@@ -2777,17 +3240,20 @@ function renderRaceQuestion() {
   _raceLocked = false;
 }
 
-function buildSmartChoices(a, b, ans) {
+function buildSmartChoices(q) {
+  const ans = q.ans;
   const set = new Set([ans]);
-  const candidates = [
-    ans + a, ans - a, ans + 2, ans - 2, ans + 1, ans - 1, ans + b, ans - b, ans + 10, ans - 10
-  ].filter(v => v > 0 && v !== ans);
+  const candidates = q.op === '÷'
+    ? [ans + 1, ans - 1, ans + 2, ans - 2, ans + 3, ans - 3, ans + 4].filter(v => v >= 1 && v !== ans)
+    : q.customHint
+      ? [ans + 10, ans - 10, ans + 20, ans - 20, ans + 100, ans - 100, ans + q.b, ans - q.b, ans + 2, ans - 2].filter(v => v > 0 && v !== ans)
+      : [ans + q.table, ans - q.table, ans + 2, ans - 2, ans + 1, ans - 1, ans + 10, ans - 10, ans + q.factor, ans - q.factor].filter(v => v > 0 && v !== ans);
   shuffle(candidates);
   for (const c of candidates) {
     if (set.size >= 4) break;
     set.add(c);
   }
-  while (set.size < 4) set.add(ans + rand(1, 12));
+  while (set.size < 4) set.add(ans + rand(1, 15));
   const arr = Array.from(set);
   shuffle(arr);
   return arr;
@@ -2837,20 +3303,24 @@ function pickRaceAnswer(btn, val, q) {
 
     document.querySelectorAll('.choice-btn').forEach(b => {
       b.classList.add('disabled');
-      const num = parseInt(b.textContent.slice(1), 10);
+      const num = parseInt(b.dataset.val, 10);
       if (num === q.ans) b.classList.add('reveal');
     });
 
     // Adaptive retry: queue missed fact once more so he masters it!
-    const key = `${q.a}x${q.b}`;
+    const key = `${q.op}${q.a}_${q.b}`;
     if (!_raceRequeued.has(key) && _raceQuestions.length < (bossMode ? 18 : 12)) {
       _raceRequeued.add(key);
-      _raceQuestions.push({ a: q.a, b: q.b, ans: q.ans });
+      _raceQuestions.push(Object.assign({}, q));
     }
 
-    const hintText = TABLE_INFO[q.a].hint(q.b);
+    const explainer = q.customExplain
+      ? q.customExplain
+      : q.op === '÷'
+        ? `because ${q.ans} × ${q.b} = ${q.a}`
+        : TABLE_INFO[q.table].hint(q.factor);
     document.getElementById('raceFeedback').innerHTML =
-      `<div class="explainer-pill">🔧 Pit Check: <strong>${q.a} × ${q.b} = ${q.ans}</strong> (${hintText})</div>`;
+      `<div class="explainer-pill">🔧 Pit Check: <strong>${q.a} ${q.op} ${q.b} = ${q.ans}</strong> (${explainer})</div>`;
     setTimeout(() => { _raceIdx++; renderRaceQuestion(); }, 1850);
   }
 }
@@ -2999,7 +3469,7 @@ function drawRaceFrame() {
 
 function exitRace() {
   stopRaceLoop();
-  if (bossMode) goHome();
+  if (bossMode || multiDigitRaceLevel) { multiDigitRaceLevel = null; goHome(); }
   else openMissionHub(currentTable);
 }
 
@@ -3019,22 +3489,45 @@ function finishRace() {
     ? `Mach ${(0.8 + (topSpdVal - 140) / 240).toFixed(1)}`
     : `${Math.round(topSpdVal)} km/h`;
 
+  if (multiDigitRaceLevel) {
+    const prev = multiDigitProgress[multiDigitRaceLevel] || { stars: 0, bestScore: 0 };
+    multiDigitProgress[multiDigitRaceLevel] = {
+      stars: Math.max(prev.stars, earned),
+      bestScore: Math.max(prev.bestScore, _raceScore)
+    };
+    saveProgress();
+    renderTopbar();
+    document.getElementById('resHeading').textContent = earned >= 1 ? '🚀 Multi-Digit Speed Victory!' : '🔧 Pit Stop — Try Again!';
+    document.getElementById('resSub').textContent = earned >= 1
+      ? `Stars added — check your 108-Machine Hangar for new unlocks!`
+      : 'Use the Blueprint Box Lab to practice splitting, then race again!';
+    document.getElementById('resStars').textContent = '⭐'.repeat(earned) + '☆'.repeat(3 - earned);
+    document.getElementById('resScore').textContent = `${_raceScore} / ${total}`;
+    document.getElementById('resTopSpeed').textContent = spdStr;
+    document.getElementById('resStreak').textContent = _raceBestStreak;
+    document.getElementById('resCardBtn').classList.add('hidden');
+    showSection('results');
+    if (earned >= 1) { sfxFanfare(); burstConfetti(120); }
+    return;
+  }
+
+  const ap = activeProg();
   let newlyUnlocked = false;
   if (bossMode) {
-    const prev = progress.boss || { stars: 0, bestStreak: 0, bestScore: 0 };
+    const prev = ap.boss || { stars: 0, bestStreak: 0, bestScore: 0 };
     newlyUnlocked = (prev.stars || 0) === 0 && earned >= 1;
-    progress.boss = {
+    ap.boss = {
       stars: Math.max(prev.stars || 0, earned),
       bestStreak: Math.max(prev.bestStreak || 0, _raceBestStreak),
       bestScore: Math.max(prev.bestScore || 0, _raceScore),
       firstWonDate: prev.firstWonDate || (earned >= 1 ? new Date().toISOString().slice(0, 10) : null)
     };
   } else {
-    const prev = progress[currentTable] || { stars: 0, bestStreak: 0, learned: false, stages: {} };
+    const prev = ap[currentTable] || { stars: 0, bestStreak: 0, learned: false, stages: {} };
     newlyUnlocked = (prev.stars || 0) === 0 && earned >= 1;
     const stages = Object.assign({}, prev.stages || {});
     if (earned >= 1) stages[4] = true;
-    progress[currentTable] = {
+    ap[currentTable] = {
       learned: prev.learned || earned >= 1,
       learnedDate: prev.learnedDate || (earned >= 1 ? new Date().toISOString().slice(0, 10) : null),
       stars: Math.max(prev.stars || 0, earned),
@@ -3059,7 +3552,7 @@ function finishRace() {
   document.getElementById('resScore').textContent = `${_raceScore} / ${total}`;
   document.getElementById('resTopSpeed').textContent = spdStr;
   document.getElementById('resStreak').textContent = _raceBestStreak;
-  document.getElementById('resCardBtn').classList.toggle('hidden', earned < 1 && !progress[currentTable]?.stars);
+  document.getElementById('resCardBtn').classList.toggle('hidden', earned < 1 && !ap[currentTable]?.stars);
 
   showSection('results');
   if (earned >= 1) { sfxFanfare(); burstConfetti(110); }
@@ -3067,7 +3560,8 @@ function finishRace() {
 
 function raceAgain() {
   sfxTap();
-  if (bossMode) startBoss();
+  if (multiDigitRaceLevel) window.startMultiDigitRace(multiDigitRaceLevel);
+  else if (bossMode) startBoss();
   else startStage4(currentTable);
 }
 
@@ -3076,42 +3570,44 @@ function raceAgain() {
 // ============================================================================
 function showReward(isNew, topSpeedOverride = '') {
   ensureName();
+  const isDiv = mathMode === 'div';
+  const ap = activeProg();
   const card = document.getElementById('licenseCard');
   const isBoss = bossMode || currentTable === 'boss';
   card.classList.toggle('boss', isBoss);
 
-  const vehId = isBoss ? 'v_boss' : TABLE_INFO[currentTable].vehicleId;
+  const vehId = isBoss ? (isDiv ? 'v_div_boss' : 'v_boss') : TABLE_INFO[currentTable].vehicleId;
   const veh = VEHICLES.find(v => v.id === vehId);
   _lastRewardVehicleId = veh.id;
 
   document.getElementById('rewardHeading').textContent = isBoss
-    ? '🏆 GRAND PRIX CHAMPION! 🏆'
-    : `🎉 ${veh.name} UNLOCKED! 🎉`;
+    ? (isDiv ? '🏆 DIVISION SKY-CARRIER CHAMPION! 🏆' : '🏆 GRAND PRIX CHAMPION! 🏆')
+    : (isDiv ? `🎉 ÷${currentTable} DIVISION ACE UNLOCKED! 🎉` : `🎉 ${veh.name} UNLOCKED! 🎉`);
   document.getElementById('rewardSub').textContent = isNew
-    ? 'Brand new machine added to your Garage & Hangar!'
+    ? 'Added to your Garage & Hangar!'
     : 'Your Official Turbo & Sky Academy License';
 
   document.getElementById('licKicker').textContent = isBoss
-    ? 'SUPERSONIC GRAND PRIX • CHAMPION LICENSE'
-    : 'TURBO & SKY ACADEMY • MASTER LICENSE';
+    ? (isDiv ? 'DIVISION RESCUE FINALE • CHAMPION LICENSE' : 'SUPERSONIC GRAND PRIX • CHAMPION LICENSE')
+    : (isDiv ? 'TURBO & SKY ACADEMY • DIVISION RESCUE LICENSE' : 'TURBO & SKY ACADEMY • MASTER LICENSE');
   document.getElementById('licTitle').textContent = isBoss
-    ? 'SUPERSONIC BOSS ACE'
-    : `MASTER OF THE ×${currentTable} TABLE`;
+    ? (isDiv ? 'DIVISION SKY-CARRIER ACE' : 'SUPERSONIC BOSS ACE')
+    : `MASTER OF ${opSym()}${currentTable}`;
   document.getElementById('licVehicleSvg').innerHTML = svgVehicle(veh.id);
   document.getElementById('licVehicleName').textContent = `${veh.name} (${veh.cls})`;
   document.getElementById('licTrick').textContent = isBoss
-    ? `Defeated the Boss Grand Prix! Best Score: ${progress.boss?.bestScore || _raceScore}/${BOSS_QUESTIONS}`
-    : `Secret Trick: ${TABLE_INFO[currentTable].trickName} — ${TABLE_INFO[currentTable].tip}`;
+    ? `Defeated the ${isDiv ? 'Division' : 'Multiply'} Boss! Best Score: ${ap.boss?.bestScore || _raceScore}/${BOSS_QUESTIONS}`
+    : (isDiv ? `Division Trick: ${getDivTip(currentTable)}` : `Secret Trick: ${TABLE_INFO[currentTable].trickName} — ${TABLE_INFO[currentTable].tip}`);
 
-  const stars = isBoss ? (progress.boss?.stars || 3) : Math.max(1, progress[currentTable]?.stars || 3);
+  const stars = isBoss ? (ap.boss?.stars || 3) : Math.max(1, ap[currentTable]?.stars || 3);
   document.getElementById('licStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
   document.getElementById('licPilot').textContent = heroName || 'Ace Pilot';
   document.getElementById('licSpeed').textContent = `Top Speed: ${topSpeedOverride || veh.speed}`;
-  const dt = isBoss ? progress.boss?.firstWonDate : progress[currentTable]?.learnedDate;
+  const dt = isBoss ? ap.boss?.firstWonDate : ap[currentTable]?.learnedDate;
   document.getElementById('licDate').textContent = dt ? `Awarded ${dt}` : '';
 
   const nextRec = getRecommendedTable();
-  document.getElementById('rewardNextBtn').textContent = `Next Mission: ×${nextRec} →`;
+  document.getElementById('rewardNextBtn').textContent = `Next Mission: ${opSym()}${nextRec} →`;
 
   showSection('reward');
   if (isNew) {
@@ -3193,9 +3689,12 @@ function changeName() {
   }
 }
 function resetProgress() {
-  if (!confirm('Reset all race stars and unlocked cars/jets?')) return;
+  if (!confirm('Reset all multiply, division, puzzle & 2D/3D stars and unlocked cars/jets?')) return;
   progress = {};
-  settings.selectedVehicle = 'starter_car';
+  divProgress = {};
+  puzzleProgress = {};
+  multiDigitProgress = {};
+  settings.selectedVehicle = 'car_mcmurtry';
   saveProgress();
   saveSettings();
   closeSettings();
@@ -3206,7 +3705,7 @@ function showSection(id) {
   speakStop();
   if (id !== 'stage3') stopRunwayLoop();
   if (id !== 'stage4') stopRaceLoop();
-  ['home', 'hangar', 'missionHub', 'stage1', 'stage2', 'stage3', 'stage4', 'results', 'reward'].forEach(s => {
+  ['home', 'hangar', 'missionHub', 'stage1', 'stage2', 'stage3', 'stage4', 'results', 'reward', 'puzzleArena', 'multiDigitLab'].forEach(s => {
     document.getElementById(s).classList.toggle('hidden', s !== id);
   });
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3214,6 +3713,7 @@ function showSection(id) {
 function goHome() {
   sfxTap();
   bossMode = false;
+  multiDigitRaceLevel = null;
   renderHome();
   showSection('home');
 }
