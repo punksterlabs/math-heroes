@@ -654,6 +654,48 @@
   .fact-vault-list {
     max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 10px;
   }
+  .hangar-card.hyper-elite {
+    border-color: rgba(255, 208, 0, 0.48);
+    background: linear-gradient(160deg, rgba(45, 22, 72, 0.9), rgba(14, 24, 54, 0.94));
+  }
+  .hangar-card.hyper-elite.locked {
+    opacity: 0.88;
+    cursor: default;
+  }
+  .hangar-card.hyper-elite.locked svg {
+    filter: brightness(0.32) contrast(1.25) drop-shadow(0 0 10px rgba(255, 208, 0, 0.35));
+  }
+  .hyper-req-box {
+    background: rgba(6, 11, 24, 0.72);
+    border: 1px solid rgba(255, 208, 0, 0.35);
+    border-radius: 10px;
+    padding: 7px 8px;
+    margin-top: 7px;
+    text-align: left;
+  }
+  .hyper-req-label {
+    font-size: 0.72rem; font-weight: 800; color: #fde68a; line-height: 1.3;
+  }
+  .unlock-bar {
+    height: 7px; border-radius: 99px; background: rgba(255,255,255,0.12);
+    overflow: hidden; margin: 5px 0 4px;
+  }
+  .unlock-bar-fill {
+    height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, var(--gold), var(--cyan));
+    transition: width 0.3s;
+  }
+  .hyper-req-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.68rem; color: var(--cyan); font-weight: 800;
+  }
+  .go-unlock-btn {
+    width: 100%; margin-top: 6px; padding: 6px 8px;
+    border-radius: 9px; border: none;
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    color: #111; font-size: 0.74rem; font-weight: 900; cursor: pointer;
+  }
+  .go-unlock-btn:hover { filter: brightness(1.08); }
   .div-pile {
     display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
     background: rgba(0,0,0,0.28); border: 1.5px dashed rgba(0,245,212,0.4);
@@ -1080,6 +1122,7 @@
           <div class="hero-cta-row">
             <button class="btn big" id="nextMissionCta" onclick="launchRecommendedMission()">🚀 Start Next Mission</button>
             <button class="btn secondary" onclick="openHangar()">🔧 Switch Car / Jet</button>
+            <button class="btn" style="padding:11px 14px; font-size:0.86rem; background:linear-gradient(180deg,#c084fc,#7c3aed); color:#fff; box-shadow:0 4px 0 #4c1d95;" onclick="openHypercarVault()">👑 20 Hypercars</button>
             <button class="btn cyan" style="padding:11px 14px; font-size:0.88rem;" onclick="dealHomeVehicleFact(true)">💡 New Fact!</button>
           </div>
         </div>
@@ -1097,14 +1140,15 @@
       <button class="btn secondary" onclick="goHome()">← Back to Map</button>
     </div>
     <p style="color:var(--muted); margin:-6px 0 12px; font-size:0.94rem;">
-      110 real-world Cars & Aircrafts (56 Cars + 54 Aircrafts)! Earn ⭐ in Tables, Division, Category Puzzles & 2D/3D Races to unlock them all.
+      130 real-world Cars & Aircrafts (76 Cars + 54 Aircrafts), including <strong>20 Legendary Hypercars</strong> with tough mastery unlock paths!
     </p>
     <div class="hangar-filters">
-      <button class="icon-btn accent" id="hfAll" onclick="setHangarFilter('all')">🌟 All (110)</button>
-      <button class="icon-btn" id="hfCar" onclick="setHangarFilter('car')">🏎️ Cars (56)</button>
+      <button class="icon-btn accent" id="hfAll" onclick="setHangarFilter('all')">🌟 All (130)</button>
+      <button class="icon-btn" id="hfHyper" onclick="setHangarFilter('hyper')">👑 Hypercars (20)</button>
+      <button class="icon-btn" id="hfCar" onclick="setHangarFilter('car')">🏎️ Cars (76)</button>
       <button class="icon-btn" id="hfAir" onclick="setHangarFilter('air')">✈️ Aircrafts (54)</button>
       <button class="icon-btn" id="hfUnl" onclick="setHangarFilter('unlocked')">🔓 Unlocked</button>
-      <input class="hangar-search" id="hangarSearch" type="text" placeholder="Search Boeing, Spitfire, BMW, Koenigsegg, McMurtry..." oninput="renderHangarGrid()" />
+      <input class="hangar-search" id="hangarSearch" type="text" placeholder="Search Bugatti, Ferrari, McLaren, Boeing, Spitfire, Koenigsegg..." oninput="renderHangarGrid()" />
     </div>
     <div class="brand-pills" id="brandPills"></div>
     <div class="hangar-grid" id="hangarGrid"></div>
@@ -1767,9 +1811,19 @@ function setMathMode(mode) {
 function getActiveVehicle() {
   return VEHICLES.find(v => v.id === settings.selectedVehicle) || VEHICLES[0];
 }
+function getHyperState() {
+  return {
+    progress, divProgress, puzzleProgress, multiDigitProgress,
+    totalStars: totalStars(),
+    seenFacts: window.FactEngine ? window.FactEngine.stats().seen : 0
+  };
+}
 function isVehicleUnlocked(veh) {
   if (veh.unlock === 'starter') return true;
   if (settings.freeUnlock) return true;
+  if (veh.isHyperElite && window.getHyperUnlockStatus) {
+    return window.getHyperUnlockStatus(veh, getHyperState()).unlocked;
+  }
   if (veh.unlock === 'boss') return (progress.boss?.stars || 0) >= 1;
   if (veh.unlock === 'div_boss') return (divProgress.boss?.stars || 0) >= 1;
   if (typeof veh.unlock === 'string' && veh.unlock.startsWith('stars:')) {
@@ -2078,14 +2132,35 @@ const FEATURED_BRANDS = ['All Brands', 'Boeing', 'Spitfire', 'BMW', 'Mercedes', 
 function setHangarFilter(f) {
   sfxTap();
   _hangarFilter = f;
-  ['hfAll', 'hfCar', 'hfAir', 'hfUnl'].forEach(id => {
+  ['hfAll', 'hfHyper', 'hfCar', 'hfAir', 'hfUnl'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.remove('accent');
   });
-  const map = { all: 'hfAll', car: 'hfCar', air: 'hfAir', unlocked: 'hfUnl' };
+  const map = { all: 'hfAll', hyper: 'hfHyper', car: 'hfCar', air: 'hfAir', unlocked: 'hfUnl' };
   const activeEl = document.getElementById(map[f]);
   if (activeEl) activeEl.classList.add('accent');
   renderHangarGrid();
+}
+
+function openHypercarVault() {
+  openHangar();
+  setHangarFilter('hyper');
+}
+
+function goHyperPath(vehId) {
+  const v = VEHICLES.find(x => x.id === vehId);
+  if (!v || !window.getHyperUnlockStatus) return;
+  const st = window.getHyperUnlockStatus(v, getHyperState());
+  sfxTap();
+  if (st.action.vault) { openFactVault(); return; }
+  if (st.action.mdLevel) {
+    mathMode = 'multidigit'; saveSettings();
+    window.openMultiDigitLab(st.action.mdLevel);
+    return;
+  }
+  mathMode = st.action.mode || 'mul';
+  saveSettings();
+  goHome();
 }
 
 function setHangarBrand(b) {
@@ -2128,6 +2203,7 @@ function renderHangarGrid() {
   grid.innerHTML = '';
 
   const filtered = VEHICLES.filter(v => {
+    if (_hangarFilter === 'hyper' && !v.isHyperElite) return false;
     if (_hangarFilter === 'car' && v.type !== 'car') return false;
     if (_hangarFilter === 'air' && v.type !== 'air') return false;
     if (_hangarFilter === 'unlocked' && !isVehicleUnlocked(v)) return false;
@@ -2139,30 +2215,43 @@ function renderHangarGrid() {
   });
 
   if (!filtered.length) {
-    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--muted); padding:24px;">No machines match "${q}". Clear the search to see all 108!</div>`;
+    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--muted); padding:24px;">No machines match "${q}". Clear the search to see all ${VEHICLES.length}!</div>`;
     return;
   }
 
+  const hState = getHyperState();
   filtered.forEach(v => {
     const unlocked = isVehicleUnlocked(v);
     const equipped = settings.selectedVehicle === v.id;
+    const hStatus = v.isHyperElite && window.getHyperUnlockStatus ? window.getHyperUnlockStatus(v, hState) : null;
     let reqText = 'Starter Machine';
-    if (v.unlock === 'boss') reqText = 'Beat Multiply Boss';
+    if (hStatus) reqText = hStatus.label;
+    else if (v.unlock === 'boss') reqText = 'Beat Multiply Boss';
     else if (v.unlock === 'div_boss') reqText = 'Beat Division Boss';
     else if (typeof v.unlock === 'string' && v.unlock.startsWith('stars:')) reqText = `Earn ${v.unlock.split(':')[1]} ⭐`;
     else if (typeof v.unlock === 'number') reqText = `Complete ×${v.unlock} or ÷${v.unlock}`;
 
+    const hyperPathHtml = (hStatus && !unlocked)
+      ? `<div class="hyper-req-box">
+          <div class="hyper-req-label">🏆 ${hStatus.label}</div>
+          <div class="unlock-bar"><div class="unlock-bar-fill" style="width:${hStatus.pct}%"></div></div>
+          <div class="hyper-req-meta"><span>Progress: ${hStatus.current} / ${hStatus.target}</span><span>${hStatus.pct}%</span></div>
+          <button class="go-unlock-btn" onclick="event.stopPropagation(); goHyperPath('${v.id}')">🎯 ${hStatus.cta}</button>
+        </div>`
+      : '';
+
     const card = document.createElement('div');
-    card.className = 'hangar-card' + (unlocked ? '' : ' locked') + (equipped ? ' equipped' : '');
+    card.className = 'hangar-card' + (v.isHyperElite ? ' hyper-elite' : '') + (unlocked ? '' : ' locked') + (equipped ? ' equipped' : '');
     card.innerHTML = `
       <div class="hangar-svg">${svgVehicle(v.id)}</div>
-      <div class="hangar-name">${unlocked ? v.name : `${v.brand} (Locked)`}</div>
+      <div class="hangar-name">${unlocked || v.isHyperElite ? v.name : `${v.brand} (Locked)`}</div>
       <div class="hangar-class">${v.type === 'air' ? '✈️' : '🏎️'} ${v.cls}</div>
-      <div class="hangar-speed">${unlocked ? '⚡ ' + v.speed : '🔒 ' + reqText}</div>
+      <div class="hangar-speed">${unlocked ? '⚡ ' + v.speed : (v.isHyperElite ? '⚡ ' + v.speed + ' • 🔒 ELITE' : '🔒 ' + reqText)}</div>
+      ${hyperPathHtml}
       ${unlocked ? `<div class="hangar-fact" id="hfact_${v.id}">${v.facts ? v.facts[0] : v.fact}</div>
         <button class="icon-btn" style="margin-top:6px; padding:4px 9px; font-size:0.72rem;" onclick="event.stopPropagation(); cycleHangarFact('${v.id}')">💡 New Fact (${window.FactEngine ? window.FactEngine.seenCountFor(v.id) : 0}/${v.facts ? v.facts.length : 1})</button>` : ''}
       <div style="margin-top:8px; font-size:0.78rem; font-weight:800; color:${equipped ? 'var(--gold)' : 'var(--muted)'};">
-        ${equipped ? '✅ EQUIPPED' : (unlocked ? 'Tap to Equip' : 'Locked')}
+        ${equipped ? '✅ EQUIPPED' : (unlocked ? 'Tap to Equip' : (v.isHyperElite ? 'Master Challenge to Unlock' : 'Locked'))}
       </div>
     `;
     if (unlocked) {

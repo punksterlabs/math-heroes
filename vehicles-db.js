@@ -524,7 +524,31 @@
     ['car_gtr_nismo', 'Nissan GT-R Nismo', 'Nissan', 'gt', '#f8fafc', '#94a3b8', '#ef4444', 'Godzilla AWD', '315 km/h', 315, 'km/h', 'stars:33', 'Nicknamed Godzilla for dominating racetracks worldwide!'],
     ['car_ford_gt', 'Ford GT Mk IV', 'Ford', 'lemans', '#2563eb', '#1e3a8a', '#f8fafc', 'Flying Buttress GT', '347 km/h', 347, 'km/h', 'stars:37', 'Air tunnels run right through the rear bodywork!'],
     ['car_viper_acr', 'Dodge Viper ACR', 'Dodge', 'gt', '#dc2626', '#111827', '#f8fafc', 'V10 Track Cobra', '285 km/h', 285, 'km/h', 'stars:42', 'Massive 8.4-liter V10 engine and huge race wing!'],
-    ['car_redbull_rb17', 'Red Bull RB17 Hypercar', 'Red Bull', 'fancar', '#1e3a8a', '#0f172a', '#facc15', 'Fan-Assisted V10', '350 km/h', 350, 'km/h', 'stars:50', '15,000 RPM V10 track hypercar with F1 ground-effect aero!']
+    ['car_redbull_rb17', 'Red Bull RB17 Hypercar', 'Red Bull', 'fancar', '#1e3a8a', '#0f172a', '#facc15', 'Fan-Assisted V10', '350 km/h', 350, 'km/h', 'stars:50', '15,000 RPM V10 track hypercar with F1 ground-effect aero!'],
+
+    // ========================================================================
+    // 20 LEGENDARY HYPERCARS — TOUGH MASTERY UNLOCKS WITH CLEAR PROGRESS PATHS
+    // ========================================================================
+    ['hc_speedtail', 'McLaren Speedtail', 'McLaren', 'hyper', '#cbd5e1', '#475569', '#f97316', '👑 3-Seat Hyper-GT', '403 km/h', 403, 'km/h', 'hc:mul3star:3', '5.1-meter teardrop hypercar with bendable flexible carbon ailerons and a central driver seat!'],
+    ['hc_daytona_sp3', 'Ferrari Daytona SP3', 'Ferrari', 'hyper', '#dc2626', '#7f1d1d', '#facc15', '👑 V12 Icona Hyper', '340 km/h', 340, 'km/h', 'hc:zones12:7', '829 hp naturally aspirated V12 with horizontal slatted rear blade design inspired by 1967 Le Mans!'],
+    ['hc_veyron_ss', 'Bugatti Veyron Super Sport', 'Bugatti', 'hyper', '#0f172a', '#1e293b', '#f97316', '👑 400+ km/h Icon', '431 km/h', 431, 'km/h', 'hc:mul3star:5', 'The orange-and-carbon legend that shocked the world by shattering 431 km/h with a quad-turbo W16!'],
+    ['hc_sian', 'Lamborghini Sián FKP 37', 'Lamborghini', 'hyper', '#84cc16', '#365314', '#ffd000', '👑 Supercapacitor V12', '350 km/h', 350, 'km/h', 'hc:puzzles2star:3', 'Uses a lightning-fast supercapacitor instead of a normal battery to dump instant electric boost!'],
+    ['hc_t50', 'Gordon Murray T.50', 'Gordon Murray', 'fancar', '#e2e8f0', '#64748b', '#ef4444', '👑 12,100 RPM Fan V12', '365 km/h', 365, 'km/h', 'hc:md_m2x1:3', 'A 400 mm rear jet-style fan plus the highest-revving V12 road engine ever built (12,100 RPM)!'],
+    ['hc_huayra_r', 'Pagani Huayra R', 'Pagani', 'lemans', '#f8fafc', '#1e293b', '#f59e0b', '👑 Track Symphony V12', '380 km/h', 380, 'km/h', 'hc:zone3:3', '850 hp naturally aspirated V12-R engineered to scream like a vintage 1990s Formula 1 car!'],
+    ['hc_evija', 'Lotus Evija', 'Lotus', 'hyper', '#eab308', '#854d0e', '#00f5d4', '👑 2,011 hp Quad-EV', '350 km/h', 350, 'km/h', 'hc:div2star:5', 'Two massive Venturi air tunnels carve straight through its rear fenders like a jet intake!'],
+    ['hc_fxxk_evo', 'Ferrari FXX-K Evo', 'Ferrari', 'lemans', '#ef4444', '#7f1d1d', '#ffffff', '👑 1,036 hp Lab V12', '350 km/h', 350, 'km/h', 'hc:boss_mul:2', 'Track-only Ferrari hypercar laboratory generating 830 kg of downforce with a twin-profile rear wing!'],
+    ['hc_divo', 'Bugatti Divo', 'Bugatti', 'hyper', '#334155', '#0f172a', '#00f5d4', '👑 1-of-40 Corner W16', '380 km/h', 380, 'km/h', 'hc:mul3star:10', '8 seconds faster around Nardò handling circuit than Chiron with 44 glowing 3D-printed tail fins!'],
+    ['hc_battista', 'Pininfarina Battista', 'Pininfarina', 'hyper', '#2563eb', '#1e3a8a', '#38bdf8', '👑 1,900 hp Italian EV', '358 km/h', 358, 'km/h', 'hc:md_m2x2:2', '1,900 hp electric Italian hypercar blasting 0–100 km/h in 1.86 seconds — faster than an F1 car!'],
+    ['hc_czinger_21c', 'Czinger 21C', 'Czinger', 'lemans', '#f97316', '#7c2d12', '#00f5d4', '👑 3D-Printed AI Hyper', '407 km/h', 407, 'km/h', 'hc:facts:50', 'Designed by artificial intelligence and 3D-printed in metal with tandem fighter-jet seating!'],
+    ['hc_essenza', 'Lamborghini Essenza SCV12', 'Lamborghini', 'lemans', '#22c55e', '#14532d', '#facc15', '👑 830 hp Track V12', '340 km/h', 340, 'km/h', 'hc:zone5:4', 'Squadra Corse track-only V12 monster with more downforce than a GT3 racecar!'],
+    ['hc_mclaren_w1', 'McLaren W1', 'McLaren', 'hyper', '#fb923c', '#9a3412', '#00f5d4', '👑 1,258 hp Aero King', '350 km/h', 350, 'km/h', 'hc:puzzles2star:5', 'Active Long Tail rear wing extends 300 mm backward in Race Mode to produce 1,000 kg of downforce!'],
+    ['hc_ferrari_f80', 'Ferrari F80', 'Ferrari', 'hyper', '#dc2626', '#450a0a', '#ffd000', '👑 1,200 hp Flagship', '350 km/h', 350, 'km/h', 'hc:md_m3x1:2', 'Uses Le Mans 499P twin-turbo V6 tech plus 3 electric motors for 1,200 hp and active suspension!'],
+    ['hc_mistral', 'Bugatti W16 Mistral', 'Bugatti', 'hyper', '#0f172a', '#334155', '#facc15', '👑 453 km/h Roadster', '453 km/h', 453, 'km/h', 'hc:div2star:10', 'World’s fastest open-top roadster — 1,600 hp W16 symphony with zero roof overhead!'],
+    ['hc_codalunga', 'Pagani Huayra Codalunga', 'Pagani', 'hyper', '#94a3b8', '#334155', '#fde047', '👑 1-of-5 Longtail', '350 km/h', 350, 'km/h', 'hc:zone6:4', 'Only 5 exist on Earth — sculpted 360 mm longer like 1960s Le Mans prototypes, weighing just 1,280 kg!'],
+    ['hc_veneno', 'Lamborghini Veneno', 'Lamborghini', 'lemans', '#cbd5e1', '#475569', '#ef4444', '👑 1-of-4 Fighter V12', '355 km/h', 355, 'km/h', 'hc:boss_div:2', 'Razor-sharp jet-fighter aero fins and giant shark fin — only 4 coupes ever built!'],
+    ['hc_centodieci', 'Bugatti Centodieci', 'Bugatti', 'hyper', '#f8fafc', '#94a3b8', '#2563eb', '👑 1-of-10 W16 Tribute', '380 km/h', 380, 'km/h', 'hc:md_m3x2:2', 'Only 10 built to celebrate Bugatti’s 110th birthday — 1,600 hp W16 with 5 signature round side intakes!'],
+    ['hc_zenvo_aurora', 'Zenvo Aurora Tur', 'Zenvo', 'hyper', '#0284c7', '#0f172a', '#00f5d4', '👑 1,850 hp Quad-V12', '450 km/h', 450, 'km/h', 'hc:facts_stars:100', 'Danish quad-turbo 6.6L V12 hybrid pushing 1,850 hp and revving to 9,800 RPM!'],
+    ['hc_devel16', 'Devel Sixteen Prototype', 'Devel', 'dragster', '#f8fafc', '#1e293b', '#a855f7', '👑 ULTIMATE V16 CROWN', '515 km/h', 515, 'km/h', 'hc:ultimate:15', 'Outrageous twin-exhaust quad-turbo V16 concept built to chase 500+ km/h — the ultimate Academy Crown!']
   ];
 
   // 54 REAL-WORLD AIRCRAFTS
@@ -776,6 +800,107 @@
       'Features a dramatic double-blade active rear wing and hood air-extraction louvers for huge cornering grip!',
       'Limited to just 30 ultra-exclusive track machines worldwide!'
     ],
+    hc_speedtail: [
+      'Has ZERO side mirrors — two tiny HD cameras pop out of the doors to slice wind drag!',
+      'Flexible carbon-fiber rear ailerons literally bend smoothly without hinges like a bird’s wing!',
+      'Front wheel covers stay completely still while the wheels spin underneath to keep airflow smooth!',
+      'Accelerates from 0 to 300 km/h in just 12.8 seconds!'
+    ],
+    hc_daytona_sp3: [
+      'Mid-mounted 6.5-liter V12 revs to 9,500 RPM with zero turbochargers!',
+      'Butterfly doors scoop air directly into the side radiators without needing bulky vents!',
+      'Only 599 Daytona SP3s were ever built — every single one sold out before launch!'
+    ],
+    hc_veyron_ss: [
+      'Requires a special second "Top Speed Key" inserted beside the driver seat to unlock 431 km/h!',
+      'At top speed its 100-liter fuel tank empties in about 12 minutes — faster than tires can melt!',
+      'Its giant rear airbrake pops up vertically during braking to help slow it down like a fighter jet!'
+    ],
+    hc_sian: [
+      '"Sián" means "flash of lightning" in the local Bolognese dialect of Italy!',
+      'Its supercapacitor recharges completely EVERY SINGLE TIME the driver touches the brakes!',
+      'Only 63 coupes were built to honor Lamborghini’s founding year, 1963!'
+    ],
+    hc_t50: [
+      'Weighs just 986 kg — lighter than almost any modern compact hatchback!',
+      'Its Cosworth V12 revs from idle to 12,100 RPM in just 0.3 seconds!',
+      'Designed by Gordon Murray, the same genius who created the legendary McLaren F1!'
+    ],
+    hc_huayra_r: [
+      'Every exhaust pipe is ceramic-coated Inconel alloy tuned like a musical instrument!',
+      'Its V12-R engine is bolted directly to the carbon-titanium tub as part of the car’s backbone!',
+      'Only 30 track-only Huayra R hypercars exist worldwide!'
+    ],
+    hc_evija: [
+      'Four electric motors (one per wheel) produce 2,011 horsepower — over 500 hp per corner!',
+      'Inspired by Le Mans racers, you can look right through the giant Venturi tunnels in the rear bodywork!',
+      'Weighs just 1,887 kg despite carrying a massive high-power hypercar battery pack!'
+    ],
+    hc_fxxk_evo: [
+      'Its KERS electric hybrid boost adds 190 hp on top of an 860 hp screaming V12!',
+      'A central vertical shark fin stabilizes the car through ultra-high-speed sweeping corners!',
+      'Owners drive it at private Ferrari Corse Clienti track days with real F1 engineers!'
+    ],
+    hc_divo: [
+      'Named after French racing champion Albert Divo who won the Targa Florio twice for Bugatti!',
+      'Generates 456 kg of downforce — 90 kg more than the standard Chiron!',
+      'Its dramatic rear grille uses 44 individual 3D-printed glowing red light fins!'
+    ],
+    hc_battista: [
+      'Named after Battista "Pinin" Farina, founder of Italy’s legendary coachbuilding house!',
+      'Breaks 0–300 km/h in under 12 seconds — faster than a fighter jet rolling down a runway!',
+      'Quad-motor torque vectoring sends exact power to each tire in milliseconds!'
+    ],
+    hc_czinger_21c: [
+      'Human engineers give goals to an AI, which grows bone-like lightweight 3D-printed metal structures!',
+      'Its 2.88-liter twin-turbo flat-plane V8 revs to 11,000 RPM alongside twin front electric motors!',
+      'Smashed the Laguna Seca and Circuit of the Americas production lap records!'
+    ],
+    hc_essenza: [
+      'Uses a roof-mounted ram-air scoop that forces extra oxygen into the V12 as speed rises!',
+      'Only 40 Essenza SCV12 track monsters were built in Sant’Agata Bolognese!',
+      'Its carbon monocoque is so strong it needs NO metal roll cage inside!'
+    ],
+    hc_mclaren_w1: [
+      'Named "W1" to celebrate McLaren’s World Championship F1 heritage!',
+      'Its new 4.0L V8 + E-module blasts 1,258 hp to ONLY the rear wheels!',
+      'In Race Mode it drops 37 mm closer to the track and deploys its giant Active Long Tail wing!'
+    ],
+    hc_ferrari_f80: [
+      'Uses an electric turbocharger (e-turbo) with ZERO turbo lag — instant rocket response!',
+      'Active 48-volt suspension keeps the car completely flat under full braking and cornering!',
+      'Generates a staggering 1,050 kg of downforce at 250 km/h!'
+    ],
+    hc_mistral: [
+      'Named after the fierce Mistral wind that sweeps across southern France!',
+      'Set the official 453.91 km/h world speed record for an open-top car in November 2024!',
+      'Marks the grand finale of Bugatti’s iconic 16-cylinder W16 engine era!'
+    ],
+    hc_codalunga: [
+      '"Codalunga" means "Long Tail" in Italian — inspired by 1960s Le Mans sleek streamliners!',
+      'Took over 2 years of hand-sculpting for just 5 collectors around the world!',
+      'Its quad titanium exhaust weighs only 4.4 kg!'
+    ],
+    hc_veneno: [
+      'Named after one of the fastest fighting bulls in Spanish history — "Veneno" means venom!',
+      'Every sharp crease and fin acts as a wing to channel air straight to the engine and rear diffuser!',
+      'Each of the 3 customer coupes featured a unique stripe color from the Italian flag (green, white, red)!'
+    ],
+    hc_centodieci: [
+      '"Centodieci" means "110" in Italian — celebrating Bugatti’s 110th anniversary!',
+      'Five circular air intakes behind the side windows pay homage to the 1990s EB110 supercar!',
+      'Sprints 0–100 km/h in 2.4 seconds and 0–300 km/h in 13.1 seconds!'
+    ],
+    hc_zenvo_aurora: [
+      'Powered by a custom Mahle 6.6-liter quad-turbo V12 designed specifically for Zenvo!',
+      'Its exposed carbon monocoque chassis is visible right through the sculpted body!',
+      'Built in Præstø, Denmark — limited to just 50 Tur and 50 Agil cars!'
+    ],
+    hc_devel16: [
+      'Its quad-turbo 12.3-liter V16 engine was dyno-tested at over 5,000 horsepower in race tune!',
+      'Twin jet-afterburner-style rear exhaust cannons look straight out of a fighter jet!',
+      'Earning this Ultimate Crown proves you have mastered multiplication, division, and both Bosses!'
+    ],
     car_mclaren_f1: [
       'Real 24-karat gold foil lines the engine bay because gold reflects heat better than silver!',
       'Held the title of fastest naturally aspirated production car for over 25 years!',
@@ -948,11 +1073,102 @@
       id: r[0], name: r[1], brand: r[2], arch: r[3],
       c1: r[4], c2: r[5], acc: r[6],
       cls: r[7], speed: r[8], maxNum: r[9], unit: r[10],
-      unlock: r[11], fact: r[12], type
+      unlock: r[11], fact: r[12], type,
+      isHyperElite: typeof r[11] === 'string' && r[11].startsWith('hc:')
     };
     v.facts = buildFactsForVehicle(v);
     return v;
   }
+
+  // Clear-Path Tough Unlock Evaluator for all 20 Legendary Hypercars
+  function getHyperUnlockStatus(v, st) {
+    if (!v.isHyperElite) return null;
+    const parts = v.unlock.split(':');
+    const rule = parts[1];
+    const target = parseInt(parts[2], 10);
+    const prog = st.progress || {};
+    const divP = st.divProgress || {};
+    const puzP = st.puzzleProgress || {};
+    const mdP = st.multiDigitProgress || {};
+    const totalStars = st.totalStars || 0;
+    const seenFacts = st.seenFacts || 0;
+    const tables = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+
+    let current = 0, label = '', action = { mode: 'mul', fn: 'goHome' }, cta = 'Go Race × →';
+    if (rule === 'mul3star') {
+      current = tables.filter(t => (prog[t]?.stars || 0) >= 3).length;
+      label = `Earn 3⭐ Perfect on ${target} × tables`;
+      action = { mode: 'mul' }; cta = 'Chase 3⭐ in × →';
+    } else if (rule === 'zones12') {
+      const z = [1, 2, 3, 4, 5, 9, 10];
+      current = z.filter(t => (prog[t]?.stars || 0) >= 1).length;
+      label = `Win Zone 1 & 2 (×1–5, ×9, ×10)`;
+      action = { mode: 'mul' }; cta = 'Race Zone 1–2 →';
+    } else if (rule === 'zone3') {
+      const z = [6, 7, 8];
+      current = z.filter(t => (prog[t]?.stars || 0) >= 2).length;
+      label = `Earn ≥2⭐ on ×6, ×7 & ×8`;
+      action = { mode: 'mul' }; cta = 'Race ×6, ×7, ×8 →';
+    } else if (rule === 'zone5') {
+      const z = [14, 15, 16, 20];
+      current = z.filter(t => (prog[t]?.stars || 0) >= 1).length;
+      label = `Master Zone 5 (×14, ×15, ×16, ×20)`;
+      action = { mode: 'mul' }; cta = 'Race Zone 5 →';
+    } else if (rule === 'zone6') {
+      const z = [13, 17, 18, 19];
+      current = z.filter(t => (prog[t]?.stars || 0) >= 1).length;
+      label = `Master Zone 6 (×13, ×17, ×18, ×19)`;
+      action = { mode: 'mul' }; cta = 'Race Zone 6 →';
+    } else if (rule === 'div2star') {
+      current = tables.filter(t => (divP[t]?.stars || 0) >= 2).length;
+      label = `Earn ≥2⭐ on ${target} Division (÷) tables`;
+      action = { mode: 'div' }; cta = 'Play Divide (÷) →';
+    } else if (rule === 'puzzles2star') {
+      current = Object.values(puzP).filter(x => (x?.stars || 0) >= 2).length;
+      label = `Win ${target} Category Puzzle Packs (≥2⭐)`;
+      action = { mode: 'puzzles' }; cta = 'Play Puzzles →';
+    } else if (rule === 'boss_mul') {
+      current = (prog.boss?.stars || 0) >= target ? 1 : 0;
+      label = `Beat Multiply Boss Grand Prix (≥${target}⭐)`;
+      action = { mode: 'mul' }; cta = 'Battle × Boss →';
+      return { unlocked: current >= 1, current, target: 1, label, pct: current * 100, action, cta };
+    } else if (rule === 'boss_div') {
+      current = (divP.boss?.stars || 0) >= target ? 1 : 0;
+      label = `Beat Division Sky-Carrier Boss (≥${target}⭐)`;
+      action = { mode: 'div' }; cta = 'Battle ÷ Boss →';
+      return { unlocked: current >= 1, current, target: 1, label, pct: current * 100, action, cta };
+    } else if (rule.startsWith('md_')) {
+      const lv = rule.slice(3);
+      const lvName = { m2x1: '2D×1D', m2x2: '2D×2D', m3x1: '3D×1D', m3x2: '3D×2D' }[lv] || lv;
+      current = (mdP[lv]?.stars || 0) >= target ? 1 : 0;
+      label = `Beat ${lvName} Speed Race (≥${target}⭐)`;
+      action = { mode: 'multidigit', mdLevel: lv }; cta = `Race ${lvName} →`;
+      return { unlocked: current >= 1, current, target: 1, label, pct: current * 100, action, cta };
+    } else if (rule === 'facts') {
+      current = Math.min(target, seenFacts);
+      label = `Discover ${target} Real Vehicle Facts`;
+      action = { vault: true }; cta = 'Open Fact Vault →';
+    } else if (rule === 'facts_stars') {
+      const fOk = Math.min(100, seenFacts);
+      const sOk = Math.min(75, totalStars);
+      current = fOk + sOk;
+      const tot = 175;
+      label = `100 Facts (${fOk}/100) + 75⭐ (${sOk}/75)`;
+      action = { vault: true }; cta = 'Earn Facts & ⭐ →';
+      return { unlocked: fOk >= 100 && sOk >= 75, current, target: tot, label, pct: Math.round((current / tot) * 100), action, cta };
+    } else if (rule === 'ultimate') {
+      const m3 = Math.min(15, tables.filter(t => (prog[t]?.stars || 0) >= 3).length);
+      const bosses = ((prog.boss?.stars || 0) >= 1 ? 1 : 0) + ((divP.boss?.stars || 0) >= 1 ? 1 : 0);
+      current = m3 + bosses;
+      const tot = 17;
+      label = `15× 3⭐ Tables (${m3}/15) + Both Bosses (${bosses}/2)`;
+      action = { mode: 'mul' }; cta = 'Chase Ultimate Crown →';
+      return { unlocked: m3 >= 15 && bosses >= 2, current, target: tot, label, pct: Math.round((current / tot) * 100), action, cta };
+    }
+    const clamped = Math.min(target, current);
+    return { unlocked: current >= target, current: clamped, target, label, pct: Math.round((clamped / target) * 100), action, cta };
+  }
+  window.getHyperUnlockStatus = getHyperUnlockStatus;
 
   const ALL_VEHICLES = [
     ...CARS_RAW.map(r => toVehicleObj(r, 'car')),
