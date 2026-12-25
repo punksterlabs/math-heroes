@@ -90,7 +90,7 @@
       </linearGradient>
       <!-- Carbon fiber dark trim -->
       <linearGradient id="${gCarbon}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#334155"/><stop offset="50%" stop-color="#0f172a"/><stop offset="100%" stop-color="#020617"/>
+        <stop offset="0%" stop-color="#475569"/><stop offset="48%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/>
       </linearGradient>
       <!-- Jet/Afterburner flame -->
       <linearGradient id="${gFlame}" x1="0" y1="0" x2="1" y2="0">
@@ -326,6 +326,227 @@
           ${tag}
         </svg>`;
 
+      // ---------- 8 BESPOKE SIGNATURE HYPERCAR 3D SILHOUETTES ----------
+      case 'bugatti': // Iconic sweeping Bugatti C-line, two-tone split haunch & low rounded horseshoe nose!
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <ellipse cx="130" cy="95" rx="108" ry="9" fill="url(#${gShadow})"/>
+          <!-- Active low rear spoiler -->
+          <path d="M24 52 L54 48 L52 53 L22 56 Z" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1"/>
+          <!-- Rear contrasting engine haunch (two-tone Bugatti split) -->
+          <path d="M24 80 L28 57 C46 50 74 44 106 42 L116 82 L24 82 Z" fill="url(#${gCarbon})" stroke="#334155" stroke-width="1.1"/>
+          <!-- Front sculpted main paint body -->
+          <path d="M104 42 C126 32 152 33 176 44 C198 51 220 55 240 62 C246 66 247 76 244 82 L106 82 Z" fill="url(#${gBody})" stroke="#1e293b" stroke-width="1.2"/>
+          <!-- Gloss clearcoat shoulder curve -->
+          <path d="M36 58 C70 48 112 45 162 46 C198 48 224 56 240 64" fill="none" stroke="#ffffff" stroke-width="2.4" opacity="0.45" stroke-linecap="round"/>
+          <!-- SIGNATURE BUGATTI C-LINE ARCH! -->
+          <path d="M138 35 C106 37 94 52 98 68 C101 77 112 80 132 80" fill="none" stroke="${acc}" stroke-width="4" stroke-linecap="round"/>
+          <path d="M138 35 C106 37 94 52 98 68 C101 77 112 80 132 80" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.7" stroke-linecap="round"/>
+          <!-- Teardrop Bugatti glass -->
+          <path d="M108 47 C124 36 150 36 172 46 L186 54 L104 54 Z" fill="url(#${gGlass})" stroke="#cbd5e1" stroke-width="1"/>
+          <path d="M122 39 L152 40 L142 51 L114 51 Z" fill="#ffffff" opacity="0.25"/>
+          <!-- Quad-LED headlights + full-width red rear lightbar -->
+          <rect x="24" y="61" width="16" height="3.2" rx="1.6" fill="#ff3b5c"/>
+          <ellipse cx="238" cy="69" rx="14" ry="8" fill="url(#${gGlow})" opacity="0.7"/>
+          <path d="M222 64 L240 67 L239 71 L220 68 Z" fill="#ffffff"/>
+          <path d="M46 82 A21 21 0 0 1 88 82 Z" fill="#020617"/>
+          <path d="M178 82 A21 21 0 0 1 220 82 Z" fill="#020617"/>
+          ${wheel3D(67, 80, 17, acc, uid, 'sport')}
+          ${wheel3D(199, 80, 17, acc, uid, 'sport')}
+          ${tag}
+        </svg>`;
+
+      case 'lambo': // Razor-sharp polygonal Lamborghini wedge, hex side intake, louvered engine deck & Y-shaped DRL!
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <ellipse cx="130" cy="95" rx="110" ry="9" fill="url(#${gShadow})"/>
+          <!-- Sharp angular carbon rear wing -->
+          <polygon points="18,45 52,43 49,48 16,49" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1"/>
+          <polygon points="32,48 39,58 45,58 40,48" fill="#334155"/>
+          <!-- Razor-sharp origami Lamborghini wedge silhouette (straight crisp polygons!) -->
+          <polygon points="22,79 26,57 62,48 106,32 152,33 196,49 246,65 245,81 22,81" fill="url(#${gBody})" stroke="#1e293b" stroke-width="1.2"/>
+          <!-- Angular top crease highlight -->
+          <polyline points="28,57 66,49 112,35 154,36 196,51 242,66" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.45"/>
+          <!-- Louvered rear V12 deck vents -->
+          <line x1="48" y1="53" x2="72" y2="48" stroke="#020617" stroke-width="2.5"/>
+          <line x1="56" y1="56" x2="80" y2="51" stroke="#020617" stroke-width="2.5"/>
+          <line x1="64" y1="59" x2="88" y2="54" stroke="#020617" stroke-width="2.5"/>
+          <!-- Hexagonal razor side air intake -->
+          <polygon points="94,58 144,54 156,64 146,76 92,76" fill="#020617" opacity="0.82" stroke="${acc}" stroke-width="1.3"/>
+          <polygon points="20,77 246,78 244,83 22,83" fill="url(#${gCarbon})"/>
+          <!-- Angular scissor-door cockpit glass -->
+          <polygon points="94,48 114,35 152,36 184,50 92,51" fill="url(#${gGlass})" stroke="#cbd5e1" stroke-width="1"/>
+          <polygon points="116,38 146,39 138,49 106,49" fill="#ffffff" opacity="0.25"/>
+          <!-- Signature Lamborghini Y-shaped LED headlight + sharp red taillight -->
+          <path d="M222 64 L234 68 L242 66 M234 68 L240 72" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="236" cy="68" rx="12" ry="7" fill="url(#${gGlow})" opacity="0.6"/>
+          <polygon points="23,60 36,62 34,66 22,64" fill="#ff3b5c"/>
+          <path d="M46 82 A21 21 0 0 1 88 82 Z" fill="#020617"/>
+          <path d="M178 82 A21 21 0 0 1 220 82 Z" fill="#020617"/>
+          ${wheel3D(67, 80, 17, acc, uid, 'sport')}
+          ${wheel3D(199, 80, 17, acc, uid, 'sport')}
+          ${tag}
+        </svg>`;
+
+      case 'koenigsegg': // Wraparound fighter-helmet windshield, twin rear shark fins & boomerang side intake!
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <ellipse cx="130" cy="95" rx="110" ry="9" fill="url(#${gShadow})"/>
+          <!-- Twin F-15 inspired Koenigsegg shark-fin stabilizers + low aero wing -->
+          <path d="M26 57 L36 37 L54 44 L66 54 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.2"/>
+          <path d="M36 56 L46 39 L62 46 L72 54 Z" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1.1"/>
+          <!-- Sleek sculpted Koenigsegg megacar body -->
+          <path d="M24 80 L28 59 C48 52 74 47 98 44 C116 29 148 29 174 42 C196 50 220 55 242 64 C247 68 247 76 244 82 L24 82 Z" fill="url(#${gBody})" stroke="#1e293b" stroke-width="1.2"/>
+          <path d="M36 59 C72 48 118 45 162 46 C198 48 222 56 240 65" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.48" stroke-linecap="round"/>
+          <!-- Boomerang side aero scoop + carbon lower sill -->
+          <path d="M90 62 C112 52 138 54 152 64 L142 75 L88 75 Z" fill="#020617" opacity="0.8"/>
+          <path d="M92 61 C114 53 136 55 150 64" fill="none" stroke="${acc}" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M22 77 L246 78 L244 83 L22 83 Z" fill="url(#${gCarbon})"/>
+          <line x1="88" y1="81" x2="178" y2="81" stroke="${acc}" stroke-width="2.2"/>
+          <!-- SIGNATURE WRAPAROUND HELMET VISOR WINDSHIELD -->
+          <path d="M96 47 C114 31 150 31 174 43 L194 53 L88 53 Z" fill="url(#${gGlass})" stroke="#e2e8f0" stroke-width="1.2"/>
+          <path d="M168 41 C174 44 182 48 190 53" fill="none" stroke="#020617" stroke-width="2.8"/>
+          <path d="M114 35 L154 37 L140 50 L104 50 Z" fill="#ffffff" opacity="0.28"/>
+          <!-- Sharp DRL blade + LED taillight -->
+          <rect x="24" y="62" width="13" height="4" rx="2" fill="#ff3b5c"/>
+          <ellipse cx="238" cy="69" rx="14" ry="8" fill="url(#${gGlow})" opacity="0.72"/>
+          <path d="M220 64 L240 68 L238 72 L218 68 Z" fill="#ffffff"/>
+          <path d="M46 82 A21 21 0 0 1 88 82 Z" fill="#020617"/>
+          <path d="M178 82 A21 21 0 0 1 220 82 Z" fill="#020617"/>
+          ${wheel3D(67, 80, 17, acc, uid, 'sport')}
+          ${wheel3D(199, 80, 17, acc, uid, 'sport')}
+          ${tag}
+        </svg>`;
+
+      case 'longtail': // McLaren Speedtail / W1 / Pagani Codalunga — ultra-long teardrop tail + smooth aero front wheel disc!
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <ellipse cx="130" cy="95" rx="118" ry="8.5" fill="url(#${gShadow})"/>
+          <!-- Ultra-stretched teardrop longtail body tapering razor-thin at rear -->
+          <path d="M10 74 C28 60 66 50 102 44 C122 30 156 30 184 42 C206 50 228 56 248 65 C252 70 250 78 246 82 L14 82 Z" fill="url(#${gBody})" stroke="#1e293b" stroke-width="1.2"/>
+          <path d="M18 71 C56 54 114 45 166 46 C202 48 228 56 246 66" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.5" stroke-linecap="round"/>
+          <!-- Flush flexible carbon rear aileron highlight -->
+          <path d="M14 73 L66 58" stroke="${acc}" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
+          <path d="M14 78 L248 78 L246 83 L16 83 Z" fill="url(#${gCarbon})"/>
+          <!-- Glass teardrop canopy -->
+          <path d="M98 46 C118 32 156 32 184 44 L204 54 L90 54 Z" fill="url(#${gGlass})" stroke="#e2e8f0" stroke-width="1.1"/>
+          <path d="M120 36 L160 37 L146 50 L110 50 Z" fill="#ffffff" opacity="0.28"/>
+          <ellipse cx="242" cy="70" rx="14" ry="8" fill="url(#${gGlow})" opacity="0.7"/>
+          <path d="M226 65 L244 69 L242 73 L224 69 Z" fill="#ffffff"/>
+          <path d="M52 82 A20 20 0 0 1 92 82 Z" fill="#020617"/>
+          <path d="M184 82 A20 20 0 0 1 224 82 Z" fill="#020617"/>
+          ${wheel3D(72, 80, 16.5, acc, uid, 'sport')}
+          <!-- Signature Static Carbon Aero Front Wheel Cover! -->
+          <circle cx="204" cy="80" r="16.5" fill="#0f172a" stroke="#475569" stroke-width="1.4"/>
+          <circle cx="204" cy="80" r="12" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1.8"/>
+          <circle cx="204" cy="80" r="4" fill="${acc}"/>
+          ${tag}
+        </svg>`;
+
+      case 'ferrari': // Ferrari F80 / Daytona SP3 / LaFerrari / FXX-K — iconic black nose visor, sculpted haunches, side shield!
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <ellipse cx="130" cy="95" rx="108" ry="9" fill="url(#${gShadow})"/>
+          <!-- Rear slatted aero louver tail + low active wing -->
+          <path d="M22 49 L52 46 L50 51 L20 53 Z" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1"/>
+          <!-- Sculpted Ferrari body with flowing rear fender hip -->
+          <path d="M24 80 L28 58 C48 51 74 47 98 45 C114 31 146 31 172 42 C194 49 218 55 242 63 C247 67 246 76 244 82 L24 82 Z" fill="url(#${gBody})" stroke="#450a0a" stroke-width="1.2"/>
+          <!-- Signature Ferrari black front nose visor (F80 / Daytona SP3 style) -->
+          <path d="M214 61 L244 65 L243 72 L212 69 Z" fill="#020617"/>
+          <ellipse cx="236" cy="67" rx="13" ry="7" fill="url(#${gGlow})" opacity="0.72"/>
+          <line x1="220" y1="66" x2="241" y2="69" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- Flowing glossy top shoulder line -->
+          <path d="M34 59 C68 48 112 45 162 46 C198 48 220 55 236 62" fill="none" stroke="#ffffff" stroke-width="2.4" opacity="0.45" stroke-linecap="round"/>
+          <!-- Deep side cooling blade + iconic yellow Scuderia fender shield -->
+          <path d="M90 60 C114 55 144 56 160 63 L150 75 L88 75 Z" fill="#020617" opacity="0.75"/>
+          <polygon points="172,56 178,56 177,63 175,65 173,63" fill="#ffd000" stroke="#0f172a" stroke-width="0.8"/>
+          <path d="M22 77 L246 78 L244 83 L22 83 Z" fill="url(#${gCarbon})"/>
+          <!-- Tear-drop tinted greenhouse -->
+          <path d="M96 47 C114 33 148 33 172 44 L190 53 L88 53 Z" fill="url(#${gGlass})" stroke="#cbd5e1" stroke-width="1"/>
+          <path d="M114 37 L148 38 L136 50 L104 50 Z" fill="#ffffff" opacity="0.25"/>
+          <!-- Signature twin round Ferrari taillights -->
+          <circle cx="28" cy="63" r="3.4" fill="#ff3b5c" stroke="#fef08a" stroke-width="0.9"/>
+          <circle cx="36" cy="63" r="3.4" fill="#ff3b5c" stroke="#fef08a" stroke-width="0.9"/>
+          <path d="M46 82 A21 21 0 0 1 88 82 Z" fill="#020617"/>
+          <path d="M178 82 A21 21 0 0 1 220 82 Z" fill="#020617"/>
+          ${wheel3D(67, 80, 17, acc, uid, 'sport')}
+          ${wheel3D(199, 80, 17, acc, uid, 'sport')}
+          ${tag}
+        </svg>`;
+
+      case 'pagani': // Pagani Huayra R / Zonda R / Utopia — double-bubble cabin, fender stalk mirror, active flaps & quad exhaust!
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <ellipse cx="130" cy="95" rx="108" ry="9" fill="url(#${gShadow})"/>
+          <!-- Raised active rear aero flap + signature quad titanium exhaust -->
+          <path d="M26 48 L52 44 L50 50 L24 53 Z" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1.2"/>
+          <circle cx="22" cy="67" r="3.2" fill="#cbd5e1" stroke="${acc}" stroke-width="1"/>
+          <circle cx="22" cy="73" r="3.2" fill="#cbd5e1" stroke="${acc}" stroke-width="1"/>
+          <!-- Sculpted Italian curves -->
+          <path d="M24 80 L28 59 C48 52 72 48 94 45 C110 29 144 28 170 42 C192 50 218 54 240 63 C246 68 245 77 243 82 L24 82 Z" fill="url(#${gBody})" stroke="#334155" stroke-width="1.2"/>
+          <path d="M36 59 C70 49 114 46 160 47 C194 49 220 55 236 63" fill="none" stroke="#ffffff" stroke-width="2.3" opacity="0.48"/>
+          <!-- Exposed carbon center strip + wide side intake -->
+          <path d="M84 60 L162 56 L156 75 L82 75 Z" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1.2"/>
+          <path d="M22 77 L244 78 L242 83 L22 83 Z" fill="url(#${gCarbon})"/>
+          <!-- Double-bubble glass canopy -->
+          <path d="M94 47 C110 31 144 30 170 44 L188 53 L88 53 Z" fill="url(#${gGlass})" stroke="${acc}" stroke-width="1.1"/>
+          <path d="M110 35 L146 37 L134 50 L102 50 Z" fill="#ffffff" opacity="0.28"/>
+          <!-- SIGNATURE PAGANI FENDER STALK LEAF MIRROR! -->
+          <path d="M196 54 L204 44" stroke="#cbd5e1" stroke-width="1.8"/>
+          <ellipse cx="206" cy="43" rx="6" ry="2.6" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1"/>
+          <ellipse cx="236" cy="69" rx="13" ry="7" fill="url(#${gGlow})" opacity="0.7"/>
+          <circle cx="234" cy="67" r="4" fill="#fef08a"/>
+          <path d="M46 82 A21 21 0 0 1 88 82 Z" fill="#020617"/>
+          <path d="M178 82 A21 21 0 0 1 220 82 Z" fill="#020617"/>
+          ${wheel3D(67, 80, 17, acc, uid, 'sport')}
+          ${wheel3D(199, 80, 17, acc, uid, 'sport')}
+          ${tag}
+        </svg>`;
+
+      case 't50': // Gordon Murray T.50 — clean wingless curved body, roof ram-air snorkel scoop & glowing 400mm rear fan!
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <ellipse cx="130" cy="95" rx="102" ry="9" fill="url(#${gShadow})"/>
+          <!-- Swirling airflow vortex out of the 400mm central rear fan -->
+          <path d="M8 66 Q24 62 38 66 M10 73 Q24 70 38 73" fill="none" stroke="${acc}" stroke-width="2.2" stroke-dasharray="5 3"/>
+          <!-- Roof-mounted V12 ram-air snorkel scoop -->
+          <path d="M98 42 L114 27 L136 28 L138 35 L102 45 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.1"/>
+          <ellipse cx="136" cy="31.5" rx="2.4" ry="3.2" fill="#020617" stroke="${acc}" stroke-width="0.9"/>
+          <!-- Pure sculpted wingless Gordon Murray T.50 body -->
+          <path d="M32 78 L34 57 C52 50 76 47 96 44 C112 31 144 30 168 42 C192 50 214 55 234 63 C240 68 240 76 238 82 L32 82 Z" fill="url(#${gBody})" stroke="#334155" stroke-width="1.2"/>
+          <path d="M42 58 C76 48 118 46 164 47 C196 49 218 56 232 64" fill="none" stroke="#ffffff" stroke-width="2.4" opacity="0.48"/>
+          <!-- Iconic 400mm rear turbine fan ring -->
+          <ellipse cx="34" cy="69" rx="6" ry="9.5" fill="#020617" stroke="${acc}" stroke-width="2.2"/>
+          <ellipse cx="34" cy="69" rx="2.5" ry="4.5" fill="${acc}"/>
+          <!-- Center-seat fighter canopy -->
+          <path d="M96 46 C112 33 144 33 168 44 L186 53 L90 53 Z" fill="url(#${gGlass})" stroke="#e2e8f0" stroke-width="1.1"/>
+          <path d="M114 37 L146 38 L136 50 L106 50 Z" fill="#ffffff" opacity="0.26"/>
+          <ellipse cx="232" cy="69" rx="13" ry="7" fill="url(#${gGlow})" opacity="0.72"/>
+          <path d="M216 64 L234 68 L232 72 L214 68 Z" fill="#ffffff"/>
+          <path d="M52 82 A20 20 0 0 1 92 82 Z" fill="#020617"/>
+          <path d="M174 82 A20 20 0 0 1 214 82 Z" fill="#020617"/>
+          ${wheel3D(72, 80, 16.5, acc, uid, 'sport')}
+          ${wheel3D(194, 80, 16.5, acc, uid, 'sport')}
+          ${tag}
+        </svg>`;
+
+      case 'evija': // Lotus Evija / Pininfarina Battista / Rimac Nevera / Zenvo Aurora — Venturi air-tunnel electric hypercar!
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <ellipse cx="130" cy="95" rx="108" ry="9" fill="url(#${gShadow})"/>
+          <!-- Sculpted ultra-low Venturi hypercar body -->
+          <path d="M22 80 L26 57 C46 50 72 47 94 44 C114 30 148 30 176 42 C198 50 222 55 244 64 C248 68 247 76 244 82 L22 82 Z" fill="url(#${gBody})" stroke="#1e293b" stroke-width="1.2"/>
+          <path d="M34 58 C72 48 118 45 164 46 C198 48 224 56 240 65" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.48"/>
+          <!-- SIGNATURE GLOWING VENTURI AIR-TUNNEL CUTOUT! -->
+          <path d="M40 60 C68 54 114 55 154 62 L144 74 C108 69 68 69 36 73 Z" fill="#020617" stroke="${acc}" stroke-width="1.8"/>
+          <path d="M46 66 C82 62 114 63 142 68" fill="none" stroke="${acc}" stroke-width="1.6" stroke-dasharray="8 4" opacity="0.85"/>
+          <path d="M20 77 L246 78 L244 83 L22 83 Z" fill="url(#${gCarbon})"/>
+          <!-- Sleek canopy -->
+          <path d="M96 47 C116 33 150 33 176 44 L196 53 L88 53 Z" fill="url(#${gGlass})" stroke="#cbd5e1" stroke-width="1.1"/>
+          <path d="M116 37 L152 38 L140 50 L106 50 Z" fill="#ffffff" opacity="0.28"/>
+          <!-- Glowing Venturi ring taillight + blade DRL -->
+          <ellipse cx="28" cy="64" rx="5" ry="6.5" fill="#020617" stroke="#ff3b5c" stroke-width="2.2"/>
+          <ellipse cx="238" cy="69" rx="14" ry="8" fill="url(#${gGlow})" opacity="0.72"/>
+          <path d="M222 64 L240 68 L238 72 L220 68 Z" fill="#ffffff"/>
+          <path d="M46 82 A21 21 0 0 1 88 82 Z" fill="#020617"/>
+          <path d="M178 82 A21 21 0 0 1 220 82 Z" fill="#020617"/>
+          ${wheel3D(67, 80, 17, acc, uid, 'sport')}
+          ${wheel3D(199, 80, 17, acc, uid, 'sport')}
+          ${tag}
+        </svg>`;
+
       // ---------- 3D REALISTIC AIRCRAFT ARCHETYPES (8) ----------
       case 'airliner': // Boeing 747-8, 787, 777X, Airbus A380, A350, An-225
         return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
@@ -459,7 +680,7 @@
     // Starters (immediately unlocked!)
     ['car_mcmurtry', 'McMurtry Spéirling', 'McMurtry', 'fancar', '#1e293b', '#020617', '#00f5d4', 'Electric Fan Car', '297 km/h', 297, 'km/h', 'starter', 'Named "Spéirling" (Irish for thunderstorm, pronounced "Spurling") — uses twin suction fans to rocket 0–60 mph in 1.4s!'],
     ['car_bmw_m4', 'BMW M4 GT3', 'BMW', 'gt', '#2563eb', '#1e3a8a', '#ef4444', 'GT3 Racecar', '305 km/h', 305, 'km/h', 'starter', 'BMW M motorsport twin-turbo inline-6 track weapon!'],
-    ['car_koenig_jesko', 'Koenigsegg Jesko Absolut', 'Koenigsegg', 'hyper', '#e2e8f0', '#64748b', '#f97316', 'Swedish Megacar', '531 km/h', 531, 'km/h', 'starter', 'Built to be the fastest Koenigsegg ever with a 1,600 hp twin-turbo V8!'],
+    ['car_koenig_jesko', 'Koenigsegg Jesko Absolut', 'Koenigsegg', 'koenigsegg', '#e2e8f0', '#64748b', '#f97316', 'Swedish Megacar', '531 km/h', 531, 'km/h', 'starter', 'Built to be the fastest Koenigsegg ever with a 1,600 hp twin-turbo V8!'],
 
     // Table unlocks (cars mapped to key tables + milestones)
     ['v_10', 'Bloodhound LSR', 'Bloodhound', 'dragster', '#f97316', '#2563eb', '#ffd000', 'Jet Rocket Car', '1,010 km/h', 1010, 'km/h', 10, 'Powered by a Eurofighter jet engine on wheels!'],
@@ -468,7 +689,7 @@
     ['v_8', 'Aston Martin Valkyrie', 'Aston Martin', 'hyper', '#10b981', '#064e3b', '#bef264', 'V12 Hypercar', '402 km/h', 402, 'km/h', 8, 'Co-designed by Formula 1 legend Adrian Newey with a screaming V12!'],
     ['v_11', 'SSC Tuatara', 'SSC', 'dragster', '#2563eb', '#06b6d4', '#ffd000', 'Speed Record Car', '475 km/h', 475, 'km/h', 11, 'Jet-fighter aerodynamics built for 475+ km/h!'],
     ['v_14', 'BMW M Hybrid V8', 'BMW', 'lemans', '#f8fafc', '#1d4ed8', '#ef4444', 'Le Mans Prototype', '345 km/h', 345, 'km/h', 14, 'BMW 24-hour endurance rocket with M racing stripes!'],
-    ['v_16', 'Bugatti Chiron Super Sport', 'Bugatti', 'hyper', '#1d4ed8', '#0f172a', '#f97316', 'W16 Quad-Turbo', '490 km/h', 490, 'km/h', 16, '16 cylinders and 4 turbos — first car past 300 mph!'],
+    ['v_16', 'Bugatti Chiron Super Sport', 'Bugatti', 'bugatti', '#1d4ed8', '#0f172a', '#f97316', 'W16 Quad-Turbo', '490 km/h', 490, 'km/h', 16, '16 cylinders and 4 turbos — first car past 300 mph!'],
     ['v_17', 'Hennessey Venom F5', 'Hennessey', 'hyper', '#ffd000', '#ca8a04', '#0f172a', 'V8 Megacar', '485 km/h', 485, 'km/h', 17, 'Named after the strongest F5 tornado — 1,817 horsepower!'],
     ['v_18', 'Mercedes-AMG ONE', 'Mercedes', 'lemans', '#94a3b8', '#334155', '#00f5d4', 'F1 Road Hypercar', '352 km/h', 352, 'km/h', 18, 'A real Formula 1 engine bolted inside a street-legal supercar!'],
 
@@ -487,12 +708,12 @@
     ['car_merc_slr', 'Mercedes SLR McLaren', 'Mercedes', 'gt', '#334155', '#0f172a', '#fb923c', 'Side-Pipe Arrow', '334 km/h', 334, 'km/h', 'stars:24', 'Exhaust pipes blast right out behind the front wheels!'],
 
     // Koenigsegg Fleet
-    ['car_koenig_regera', 'Koenigsegg Regera ("To Reign")', 'Koenigsegg', 'hyper', '#dc2626', '#7f1d1d', '#ffd000', '1-Gear Megacar', '404 km/h', 404, 'km/h', 'starter', '"Regera" is Swedish for "to reign"! 1,500 hp hybrid with NO traditional gearbox — accelerates straight to 400+ km/h in ONE gear!'],
-    ['car_koenig_agera', 'Koenigsegg Agera RS', 'Koenigsegg', 'hyper', '#f97316', '#0f172a', '#ffd000', 'Record Breaker', '447 km/h', 447, 'km/h', 'stars:9', 'Smashed the 0-400-0 km/h world speed record!'],
-    ['car_koenig_one1', 'Koenigsegg One:1', 'Koenigsegg', 'hyper', '#f8fafc', '#475569', '#f97316', '1:1 Megacar', '440 km/h', 440, 'km/h', 'stars:12', 'World’s first Megacar — 1,360 hp and 1,360 kg for an exact 1-to-1 power-to-weight ratio!'],
-    ['car_koenig_sadair', "Koenigsegg Sadair's Spear", 'Koenigsegg', 'lemans', '#eab308', '#1e293b', '#00f5d4', '1,625 hp Track Weapon', '420 km/h', 420, 'km/h', 'stars:18', "Named after Jesko von Koenigsegg's racehorse — ultra-light 1,625 hp track-focused Jesko beast!"],
+    ['car_koenig_regera', 'Koenigsegg Regera ("To Reign")', 'Koenigsegg', 'koenigsegg', '#dc2626', '#7f1d1d', '#ffd000', '1-Gear Megacar', '404 km/h', 404, 'km/h', 'starter', '"Regera" is Swedish for "to reign"! 1,500 hp hybrid with NO traditional gearbox — accelerates straight to 400+ km/h in ONE gear!'],
+    ['car_koenig_agera', 'Koenigsegg Agera RS', 'Koenigsegg', 'koenigsegg', '#f97316', '#0f172a', '#ffd000', 'Record Breaker', '447 km/h', 447, 'km/h', 'stars:9', 'Smashed the 0-400-0 km/h world speed record!'],
+    ['car_koenig_one1', 'Koenigsegg One:1', 'Koenigsegg', 'koenigsegg', '#f8fafc', '#475569', '#f97316', '1:1 Megacar', '440 km/h', 440, 'km/h', 'stars:12', 'World’s first Megacar — 1,360 hp and 1,360 kg for an exact 1-to-1 power-to-weight ratio!'],
+    ['car_koenig_sadair', "Koenigsegg Sadair's Spear", 'Koenigsegg', 'koenigsegg', '#eab308', '#1e293b', '#00f5d4', '1,625 hp Track Weapon', '420 km/h', 420, 'km/h', 'stars:18', "Named after Jesko von Koenigsegg's racehorse — ultra-light 1,625 hp track-focused Jesko beast!"],
     ['car_koenig_gemera', 'Koenigsegg Gemera', 'Koenigsegg', 'gt', '#cbd5e1', '#334155', '#00f5d4', '4-Seat Megacar', '400 km/h', 400, 'km/h', 'stars:15', 'A 4-seat family car with 2,300 horsepower!'],
-    ['car_koenig_cc850', 'Koenigsegg CC850', 'Koenigsegg', 'hyper', '#94a3b8', '#1e293b', '#facc15', 'Dual-Shift Hyper', '450 km/h', 450, 'km/h', 'stars:22', 'Switches between manual stick-shift AND automatic at the flick of a lever!'],
+    ['car_koenig_cc850', 'Koenigsegg CC850', 'Koenigsegg', 'koenigsegg', '#94a3b8', '#1e293b', '#facc15', 'Dual-Shift Hyper', '450 km/h', 450, 'km/h', 'stars:22', 'Switches between manual stick-shift AND automatic at the flick of a lever!'],
 
     // Aston Martin Fleet
     ['car_aston_db5', 'Aston Martin DB5', 'Aston Martin', 'classic', '#cbd5e1', '#64748b', '#38bdf8', 'Secret Agent Icon', '233 km/h', 233, 'km/h', 'stars:5', 'Most famous spy car in cinema history!'],
@@ -503,12 +724,12 @@
 
     // Ferrari, Lamborghini, Porsche, McLaren, Bugatti, Pagani & Icons
     ['car_ferrari_f40', 'Ferrari F40', 'Ferrari', 'classic', '#ef4444', '#991b1b', '#ffd000', 'Twin-Turbo Icon', '324 km/h', 324, 'km/h', 'stars:7', 'First road car to break 200 mph — pure analog legend!'],
-    ['car_ferrari_laferrari', 'Ferrari LaFerrari', 'Ferrari', 'hyper', '#dc2626', '#7f1d1d', '#fef08a', 'Hybrid V12', '352 km/h', 352, 'km/h', 'stars:13', '950 hp screaming V12 + electric F1 KERS boost!'],
+    ['car_ferrari_laferrari', 'Ferrari LaFerrari', 'Ferrari', 'ferrari', '#dc2626', '#7f1d1d', '#fef08a', 'Hybrid V12', '352 km/h', 352, 'km/h', 'stars:13', '950 hp screaming V12 + electric F1 KERS boost!'],
     ['car_ferrari_499p', 'Ferrari 499P Le Mans', 'Ferrari', 'lemans', '#dc2626', '#991b1b', '#ffd000', 'Le Mans Winner', '345 km/h', 345, 'km/h', 'stars:21', 'Won the legendary 24 Hours of Le Mans!'],
-    ['car_ferrari_sf90', 'Ferrari SF90 XX', 'Ferrari', 'hyper', '#ef4444', '#450a0a', '#fff', '1016 hp Hybrid', '320 km/h', 320, 'km/h', 'stars:28', 'Three electric motors plus a twin-turbo V8!'],
-    ['car_lambo_revuelto', 'Lamborghini Revuelto', 'Lamborghini', 'hyper', '#f97316', '#c2410c', '#0f172a', 'V12 Hybrid Bull', '350 km/h', 350, 'km/h', 'stars:17', '1,001 hp scissor-door V12 flagship!'],
-    ['car_lambo_svj', 'Lamborghini Aventador SVJ', 'Lamborghini', 'hyper', '#84cc16', '#4d7c0f', '#0f172a', 'Nürburgring King', '350 km/h', 350, 'km/h', 'stars:25', 'Active aero flaps bend wind around corners!'],
-    ['car_lambo_countach', 'Lamborghini Countach', 'Lamborghini', 'classic', '#f8fafc', '#cbd5e1', '#ef4444', '80s Wedge Poster', '295 km/h', 295, 'km/h', 'stars:32', 'Invented the spaceship-wedge supercar look!'],
+    ['car_ferrari_sf90', 'Ferrari SF90 XX', 'Ferrari', 'ferrari', '#ef4444', '#450a0a', '#fff', '1016 hp Hybrid', '320 km/h', 320, 'km/h', 'stars:28', 'Three electric motors plus a twin-turbo V8!'],
+    ['car_lambo_revuelto', 'Lamborghini Revuelto', 'Lamborghini', 'lambo', '#f97316', '#c2410c', '#0f172a', 'V12 Hybrid Bull', '350 km/h', 350, 'km/h', 'stars:17', '1,001 hp scissor-door V12 flagship!'],
+    ['car_lambo_svj', 'Lamborghini Aventador SVJ', 'Lamborghini', 'lambo', '#84cc16', '#4d7c0f', '#0f172a', 'Nürburgring King', '350 km/h', 350, 'km/h', 'stars:25', 'Active aero flaps bend wind around corners!'],
+    ['car_lambo_countach', 'Lamborghini Countach', 'Lamborghini', 'lambo', '#f8fafc', '#cbd5e1', '#ef4444', '80s Wedge Poster', '295 km/h', 295, 'km/h', 'stars:32', 'Invented the spaceship-wedge supercar look!'],
     ['car_porsche_gt3rs', 'Porsche 911 GT3 RS', 'Porsche', 'gt', '#f8fafc', '#e2e8f0', '#ef4444', 'Track Scalpel', '296 km/h', 296, 'km/h', 'stars:19', 'Giant DRS rear wing opens flat on straights just like F1!'],
     ['car_porsche_918', 'Porsche 918 Spyder', 'Porsche', 'hyper', '#cbd5e1', '#64748b', '#bef264', 'Hybrid Holy Trinity', '345 km/h', 345, 'km/h', 'stars:27', 'Top-exit exhaust shoots flames straight up behind the seats!'],
     ['car_porsche_919', 'Porsche 919 Hybrid Evo', 'Porsche', 'lemans', '#f8fafc', '#334155', '#ef4444', 'Track Record King', '369 km/h', 369, 'km/h', 'stars:35', 'Unleashed Le Mans monster faster than F1 at Spa!'],
@@ -517,37 +738,37 @@
     ['car_mclaren_p1', 'McLaren P1', 'McLaren', 'hyper', '#facc15', '#ca8a04', '#0f172a', 'Twin-Turbo Hybrid', '350 km/h', 350, 'km/h', 'stars:34', '903 hp hypercar with shrinking-wing Race Mode!'],
     ['car_mclaren_solus', 'McLaren Solus GT', 'McLaren', 'fancar', '#f97316', '#0f172a', '#38bdf8', 'Single-Seat V10', '322 km/h', 322, 'km/h', 'stars:40', 'Sliding fighter-jet canopy on a 10,000 RPM V10 track missile!'],
     ['car_bugatti_bolide', 'Bugatti Bolide', 'Bugatti', 'lemans', '#1d4ed8', '#020617', '#38bdf8', 'X-Wing Track W16', '380 km/h', 380, 'km/h', 'stars:36', '1,600 hp track-only W16 with X-shaped tail lights!'],
-    ['car_bugatti_tourbillon', 'Bugatti Tourbillon', 'Bugatti', 'hyper', '#0ea5e9', '#0f172a', '#ffd000', 'V16 Hybrid', '445 km/h', 445, 'km/h', 'stars:44', 'Swiss-watch speedometer gauges and 1,800 hp V16!'],
-    ['car_pagani_zondar', 'Pagani Zonda R', 'Pagani', 'hyper', '#1e293b', '#020617', '#ffd000', 'Carbon Symphony', '375 km/h', 375, 'km/h', 'stars:38', 'Exposed carbon fiber and one of the loudest V12 screams on Earth!'],
-    ['car_pagani_utopia', 'Pagani Utopia', 'Pagani', 'hyper', '#e2e8f0', '#94a3b8', '#f59e0b', 'Art on Wheels', '355 km/h', 355, 'km/h', 'stars:46', 'Quad-pipe titanium exhaust and handmade Italian art!'],
-    ['car_rimac_nevera', 'Rimac Nevera', 'Rimac', 'hyper', '#38bdf8', '#1d4ed8', '#00f5d4', 'Electric Quad-Motor', '412 km/h', 412, 'km/h', 'stars:31', '4 electric motors (one per wheel!) — 1,914 horsepower!'],
+    ['car_bugatti_tourbillon', 'Bugatti Tourbillon', 'Bugatti', 'bugatti', '#0ea5e9', '#0f172a', '#ffd000', 'V16 Hybrid', '445 km/h', 445, 'km/h', 'stars:44', 'Swiss-watch speedometer gauges and 1,800 hp V16!'],
+    ['car_pagani_zondar', 'Pagani Zonda R', 'Pagani', 'pagani', '#1e293b', '#020617', '#ffd000', 'Carbon Symphony', '375 km/h', 375, 'km/h', 'stars:38', 'Exposed carbon fiber and one of the loudest V12 screams on Earth!'],
+    ['car_pagani_utopia', 'Pagani Utopia', 'Pagani', 'pagani', '#e2e8f0', '#94a3b8', '#f59e0b', 'Art on Wheels', '355 km/h', 355, 'km/h', 'stars:46', 'Quad-pipe titanium exhaust and handmade Italian art!'],
+    ['car_rimac_nevera', 'Rimac Nevera', 'Rimac', 'evija', '#38bdf8', '#1d4ed8', '#00f5d4', 'Electric Quad-Motor', '412 km/h', 412, 'km/h', 'stars:31', '4 electric motors (one per wheel!) — 1,914 horsepower!'],
     ['car_gtr_nismo', 'Nissan GT-R Nismo', 'Nissan', 'gt', '#f8fafc', '#94a3b8', '#ef4444', 'Godzilla AWD', '315 km/h', 315, 'km/h', 'stars:33', 'Nicknamed Godzilla for dominating racetracks worldwide!'],
     ['car_ford_gt', 'Ford GT Mk IV', 'Ford', 'lemans', '#2563eb', '#1e3a8a', '#f8fafc', 'Flying Buttress GT', '347 km/h', 347, 'km/h', 'stars:37', 'Air tunnels run right through the rear bodywork!'],
     ['car_viper_acr', 'Dodge Viper ACR', 'Dodge', 'gt', '#dc2626', '#111827', '#f8fafc', 'V10 Track Cobra', '285 km/h', 285, 'km/h', 'stars:42', 'Massive 8.4-liter V10 engine and huge race wing!'],
     ['car_redbull_rb17', 'Red Bull RB17 Hypercar', 'Red Bull', 'fancar', '#1e3a8a', '#0f172a', '#facc15', 'Fan-Assisted V10', '350 km/h', 350, 'km/h', 'stars:50', '15,000 RPM V10 track hypercar with F1 ground-effect aero!'],
 
     // ========================================================================
-    // 20 LEGENDARY HYPERCARS — TOUGH MASTERY UNLOCKS WITH CLEAR PROGRESS PATHS
+    // 20 LEGENDARY HYPERCARS — TOUGH MASTERY UNLOCKS WITH BESPOKE 3D SILHOUETTES
     // ========================================================================
-    ['hc_speedtail', 'McLaren Speedtail', 'McLaren', 'hyper', '#cbd5e1', '#475569', '#f97316', '👑 3-Seat Hyper-GT', '403 km/h', 403, 'km/h', 'hc:mul3star:3', '5.1-meter teardrop hypercar with bendable flexible carbon ailerons and a central driver seat!'],
-    ['hc_daytona_sp3', 'Ferrari Daytona SP3', 'Ferrari', 'hyper', '#dc2626', '#7f1d1d', '#facc15', '👑 V12 Icona Hyper', '340 km/h', 340, 'km/h', 'hc:zones12:7', '829 hp naturally aspirated V12 with horizontal slatted rear blade design inspired by 1967 Le Mans!'],
-    ['hc_veyron_ss', 'Bugatti Veyron Super Sport', 'Bugatti', 'hyper', '#0f172a', '#1e293b', '#f97316', '👑 400+ km/h Icon', '431 km/h', 431, 'km/h', 'hc:mul3star:5', 'The orange-and-carbon legend that shocked the world by shattering 431 km/h with a quad-turbo W16!'],
-    ['hc_sian', 'Lamborghini Sián FKP 37', 'Lamborghini', 'hyper', '#84cc16', '#365314', '#ffd000', '👑 Supercapacitor V12', '350 km/h', 350, 'km/h', 'hc:puzzles2star:3', 'Uses a lightning-fast supercapacitor instead of a normal battery to dump instant electric boost!'],
-    ['hc_t50', 'Gordon Murray T.50', 'Gordon Murray', 'fancar', '#e2e8f0', '#64748b', '#ef4444', '👑 12,100 RPM Fan V12', '365 km/h', 365, 'km/h', 'hc:md_m2x1:3', 'A 400 mm rear jet-style fan plus the highest-revving V12 road engine ever built (12,100 RPM)!'],
-    ['hc_huayra_r', 'Pagani Huayra R', 'Pagani', 'lemans', '#f8fafc', '#1e293b', '#f59e0b', '👑 Track Symphony V12', '380 km/h', 380, 'km/h', 'hc:zone3:3', '850 hp naturally aspirated V12-R engineered to scream like a vintage 1990s Formula 1 car!'],
-    ['hc_evija', 'Lotus Evija', 'Lotus', 'hyper', '#eab308', '#854d0e', '#00f5d4', '👑 2,011 hp Quad-EV', '350 km/h', 350, 'km/h', 'hc:div2star:5', 'Two massive Venturi air tunnels carve straight through its rear fenders like a jet intake!'],
-    ['hc_fxxk_evo', 'Ferrari FXX-K Evo', 'Ferrari', 'lemans', '#ef4444', '#7f1d1d', '#ffffff', '👑 1,036 hp Lab V12', '350 km/h', 350, 'km/h', 'hc:boss_mul:2', 'Track-only Ferrari hypercar laboratory generating 830 kg of downforce with a twin-profile rear wing!'],
-    ['hc_divo', 'Bugatti Divo', 'Bugatti', 'hyper', '#334155', '#0f172a', '#00f5d4', '👑 1-of-40 Corner W16', '380 km/h', 380, 'km/h', 'hc:mul3star:10', '8 seconds faster around Nardò handling circuit than Chiron with 44 glowing 3D-printed tail fins!'],
-    ['hc_battista', 'Pininfarina Battista', 'Pininfarina', 'hyper', '#2563eb', '#1e3a8a', '#38bdf8', '👑 1,900 hp Italian EV', '358 km/h', 358, 'km/h', 'hc:md_m2x2:2', '1,900 hp electric Italian hypercar blasting 0–100 km/h in 1.86 seconds — faster than an F1 car!'],
+    ['hc_speedtail', 'McLaren Speedtail', 'McLaren', 'longtail', '#cbd5e1', '#475569', '#f97316', '👑 3-Seat Hyper-GT', '403 km/h', 403, 'km/h', 'hc:mul3star:3', '5.1-meter teardrop hypercar with bendable flexible carbon ailerons and a central driver seat!'],
+    ['hc_daytona_sp3', 'Ferrari Daytona SP3', 'Ferrari', 'ferrari', '#dc2626', '#7f1d1d', '#facc15', '👑 V12 Icona Hyper', '340 km/h', 340, 'km/h', 'hc:zones12:7', '829 hp naturally aspirated V12 with horizontal slatted rear blade design inspired by 1967 Le Mans!'],
+    ['hc_veyron_ss', 'Bugatti Veyron Super Sport', 'Bugatti', 'bugatti', '#f97316', '#9a3412', '#ffd000', '👑 400+ km/h Icon', '431 km/h', 431, 'km/h', 'hc:mul3star:5', 'The orange-and-carbon legend that shocked the world by shattering 431 km/h with a quad-turbo W16!'],
+    ['hc_sian', 'Lamborghini Sián FKP 37', 'Lamborghini', 'lambo', '#84cc16', '#365314', '#ffd000', '👑 Supercapacitor V12', '350 km/h', 350, 'km/h', 'hc:puzzles2star:3', 'Uses a lightning-fast supercapacitor instead of a normal battery to dump instant electric boost!'],
+    ['hc_t50', 'Gordon Murray T.50', 'Gordon Murray', 't50', '#e2e8f0', '#64748b', '#ef4444', '👑 12,100 RPM Fan V12', '365 km/h', 365, 'km/h', 'hc:md_m2x1:3', 'A 400 mm rear jet-style fan plus the highest-revving V12 road engine ever built (12,100 RPM)!'],
+    ['hc_huayra_r', 'Pagani Huayra R', 'Pagani', 'pagani', '#f8fafc', '#1e293b', '#f59e0b', '👑 Track Symphony V12', '380 km/h', 380, 'km/h', 'hc:zone3:3', '850 hp naturally aspirated V12-R engineered to scream like a vintage 1990s Formula 1 car!'],
+    ['hc_evija', 'Lotus Evija', 'Lotus', 'evija', '#eab308', '#854d0e', '#00f5d4', '👑 2,011 hp Quad-EV', '350 km/h', 350, 'km/h', 'hc:div2star:5', 'Two massive Venturi air tunnels carve straight through its rear fenders like a jet intake!'],
+    ['hc_fxxk_evo', 'Ferrari FXX-K Evo', 'Ferrari', 'ferrari', '#ef4444', '#7f1d1d', '#ffffff', '👑 1,036 hp Lab V12', '350 km/h', 350, 'km/h', 'hc:boss_mul:2', 'Track-only Ferrari hypercar laboratory generating 830 kg of downforce with a twin-profile rear wing!'],
+    ['hc_divo', 'Bugatti Divo', 'Bugatti', 'bugatti', '#334155', '#0f172a', '#00f5d4', '👑 1-of-40 Corner W16', '380 km/h', 380, 'km/h', 'hc:mul3star:10', '8 seconds faster around Nardò handling circuit than Chiron with 44 glowing 3D-printed tail fins!'],
+    ['hc_battista', 'Pininfarina Battista', 'Pininfarina', 'evija', '#2563eb', '#1e3a8a', '#38bdf8', '👑 1,900 hp Italian EV', '358 km/h', 358, 'km/h', 'hc:md_m2x2:2', '1,900 hp electric Italian hypercar blasting 0–100 km/h in 1.86 seconds — faster than an F1 car!'],
     ['hc_czinger_21c', 'Czinger 21C', 'Czinger', 'lemans', '#f97316', '#7c2d12', '#00f5d4', '👑 3D-Printed AI Hyper', '407 km/h', 407, 'km/h', 'hc:facts:50', 'Designed by artificial intelligence and 3D-printed in metal with tandem fighter-jet seating!'],
-    ['hc_essenza', 'Lamborghini Essenza SCV12', 'Lamborghini', 'lemans', '#22c55e', '#14532d', '#facc15', '👑 830 hp Track V12', '340 km/h', 340, 'km/h', 'hc:zone5:4', 'Squadra Corse track-only V12 monster with more downforce than a GT3 racecar!'],
-    ['hc_mclaren_w1', 'McLaren W1', 'McLaren', 'hyper', '#fb923c', '#9a3412', '#00f5d4', '👑 1,258 hp Aero King', '350 km/h', 350, 'km/h', 'hc:puzzles2star:5', 'Active Long Tail rear wing extends 300 mm backward in Race Mode to produce 1,000 kg of downforce!'],
-    ['hc_ferrari_f80', 'Ferrari F80', 'Ferrari', 'hyper', '#dc2626', '#450a0a', '#ffd000', '👑 1,200 hp Flagship', '350 km/h', 350, 'km/h', 'hc:md_m3x1:2', 'Uses Le Mans 499P twin-turbo V6 tech plus 3 electric motors for 1,200 hp and active suspension!'],
-    ['hc_mistral', 'Bugatti W16 Mistral', 'Bugatti', 'hyper', '#0f172a', '#334155', '#facc15', '👑 453 km/h Roadster', '453 km/h', 453, 'km/h', 'hc:div2star:10', 'World’s fastest open-top roadster — 1,600 hp W16 symphony with zero roof overhead!'],
-    ['hc_codalunga', 'Pagani Huayra Codalunga', 'Pagani', 'hyper', '#94a3b8', '#334155', '#fde047', '👑 1-of-5 Longtail', '350 km/h', 350, 'km/h', 'hc:zone6:4', 'Only 5 exist on Earth — sculpted 360 mm longer like 1960s Le Mans prototypes, weighing just 1,280 kg!'],
-    ['hc_veneno', 'Lamborghini Veneno', 'Lamborghini', 'lemans', '#cbd5e1', '#475569', '#ef4444', '👑 1-of-4 Fighter V12', '355 km/h', 355, 'km/h', 'hc:boss_div:2', 'Razor-sharp jet-fighter aero fins and giant shark fin — only 4 coupes ever built!'],
-    ['hc_centodieci', 'Bugatti Centodieci', 'Bugatti', 'hyper', '#f8fafc', '#94a3b8', '#2563eb', '👑 1-of-10 W16 Tribute', '380 km/h', 380, 'km/h', 'hc:md_m3x2:2', 'Only 10 built to celebrate Bugatti’s 110th birthday — 1,600 hp W16 with 5 signature round side intakes!'],
-    ['hc_zenvo_aurora', 'Zenvo Aurora Tur', 'Zenvo', 'hyper', '#0284c7', '#0f172a', '#00f5d4', '👑 1,850 hp Quad-V12', '450 km/h', 450, 'km/h', 'hc:facts_stars:100', 'Danish quad-turbo 6.6L V12 hybrid pushing 1,850 hp and revving to 9,800 RPM!'],
+    ['hc_essenza', 'Lamborghini Essenza SCV12', 'Lamborghini', 'lambo', '#22c55e', '#14532d', '#facc15', '👑 830 hp Track V12', '340 km/h', 340, 'km/h', 'hc:zone5:4', 'Squadra Corse track-only V12 monster with more downforce than a GT3 racecar!'],
+    ['hc_mclaren_w1', 'McLaren W1', 'McLaren', 'longtail', '#fb923c', '#9a3412', '#00f5d4', '👑 1,258 hp Aero King', '350 km/h', 350, 'km/h', 'hc:puzzles2star:5', 'Active Long Tail rear wing extends 300 mm backward in Race Mode to produce 1,000 kg of downforce!'],
+    ['hc_ferrari_f80', 'Ferrari F80', 'Ferrari', 'ferrari', '#dc2626', '#450a0a', '#ffd000', '👑 1,200 hp Flagship', '350 km/h', 350, 'km/h', 'hc:md_m3x1:2', 'Uses Le Mans 499P twin-turbo V6 tech plus 3 electric motors for 1,200 hp and active suspension!'],
+    ['hc_mistral', 'Bugatti W16 Mistral', 'Bugatti', 'bugatti', '#1e293b', '#020617', '#facc15', '👑 453 km/h Roadster', '453 km/h', 453, 'km/h', 'hc:div2star:10', 'World’s fastest open-top roadster — 1,600 hp W16 symphony with zero roof overhead!'],
+    ['hc_codalunga', 'Pagani Huayra Codalunga', 'Pagani', 'longtail', '#94a3b8', '#334155', '#fde047', '👑 1-of-5 Longtail', '350 km/h', 350, 'km/h', 'hc:zone6:4', 'Only 5 exist on Earth — sculpted 360 mm longer like 1960s Le Mans prototypes, weighing just 1,280 kg!'],
+    ['hc_veneno', 'Lamborghini Veneno', 'Lamborghini', 'lambo', '#cbd5e1', '#475569', '#ef4444', '👑 1-of-4 Fighter V12', '355 km/h', 355, 'km/h', 'hc:boss_div:2', 'Razor-sharp jet-fighter aero fins and giant shark fin — only 4 coupes ever built!'],
+    ['hc_centodieci', 'Bugatti Centodieci', 'Bugatti', 'bugatti', '#f8fafc', '#94a3b8', '#2563eb', '👑 1-of-10 W16 Tribute', '380 km/h', 380, 'km/h', 'hc:md_m3x2:2', 'Only 10 built to celebrate Bugatti’s 110th birthday — 1,600 hp W16 with 5 signature round side intakes!'],
+    ['hc_zenvo_aurora', 'Zenvo Aurora Tur', 'Zenvo', 'evija', '#0284c7', '#0f172a', '#00f5d4', '👑 1,850 hp Quad-V12', '450 km/h', 450, 'km/h', 'hc:facts_stars:100', 'Danish quad-turbo 6.6L V12 hybrid pushing 1,850 hp and revving to 9,800 RPM!'],
     ['hc_devel16', 'Devel Sixteen Prototype', 'Devel', 'dragster', '#f8fafc', '#1e293b', '#a855f7', '👑 ULTIMATE V16 CROWN', '515 km/h', 515, 'km/h', 'hc:ultimate:15', 'Outrageous twin-exhaust quad-turbo V16 concept built to chase 500+ km/h — the ultimate Academy Crown!']
   ];
 
