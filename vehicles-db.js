@@ -487,8 +487,10 @@
     ['car_merc_slr', 'Mercedes SLR McLaren', 'Mercedes', 'gt', '#334155', '#0f172a', '#fb923c', 'Side-Pipe Arrow', '334 km/h', 334, 'km/h', 'stars:24', 'Exhaust pipes blast right out behind the front wheels!'],
 
     // Koenigsegg Fleet
-    ['car_koenig_regera', 'Koenigsegg Regera', 'Koenigsegg', 'hyper', '#dc2626', '#7f1d1d', '#ffd000', '1-Gear Megacar', '404 km/h', 404, 'km/h', 'stars:4', 'No traditional gearbox — accelerates straight to 400 km/h in ONE gear!'],
+    ['car_koenig_regera', 'Koenigsegg Regera ("To Reign")', 'Koenigsegg', 'hyper', '#dc2626', '#7f1d1d', '#ffd000', '1-Gear Megacar', '404 km/h', 404, 'km/h', 'starter', '"Regera" is Swedish for "to reign"! 1,500 hp hybrid with NO traditional gearbox — accelerates straight to 400+ km/h in ONE gear!'],
     ['car_koenig_agera', 'Koenigsegg Agera RS', 'Koenigsegg', 'hyper', '#f97316', '#0f172a', '#ffd000', 'Record Breaker', '447 km/h', 447, 'km/h', 'stars:9', 'Smashed the 0-400-0 km/h world speed record!'],
+    ['car_koenig_one1', 'Koenigsegg One:1', 'Koenigsegg', 'hyper', '#f8fafc', '#475569', '#f97316', '1:1 Megacar', '440 km/h', 440, 'km/h', 'stars:12', 'World’s first Megacar — 1,360 hp and 1,360 kg for an exact 1-to-1 power-to-weight ratio!'],
+    ['car_koenig_sadair', "Koenigsegg Sadair's Spear", 'Koenigsegg', 'lemans', '#eab308', '#1e293b', '#00f5d4', '1,625 hp Track Weapon', '420 km/h', 420, 'km/h', 'stars:18', "Named after Jesko von Koenigsegg's racehorse — ultra-light 1,625 hp track-focused Jesko beast!"],
     ['car_koenig_gemera', 'Koenigsegg Gemera', 'Koenigsegg', 'gt', '#cbd5e1', '#334155', '#00f5d4', '4-Seat Megacar', '400 km/h', 400, 'km/h', 'stars:15', 'A 4-seat family car with 2,300 horsepower!'],
     ['car_koenig_cc850', 'Koenigsegg CC850', 'Koenigsegg', 'hyper', '#94a3b8', '#1e293b', '#facc15', 'Dual-Shift Hyper', '450 km/h', 450, 'km/h', 'stars:22', 'Switches between manual stick-shift AND automatic at the flick of a lever!'],
 
@@ -757,10 +759,22 @@
       'Its long aluminum hood holds the engine behind the front axle for balanced cornering!'
     ],
     car_koenig_regera: [
-      'Uses Direct Drive hydraulics instead of multi-speed gears — zero gearshift interruptions!',
-      'Three electric motors fill in instant torque while the twin-turbo V8 spools up!',
-      'Its entire rear clamshell, doors, and hood open at the press of one "Autoskin" button!',
-      'Reaches 400 km/h from a standstill in under 20 seconds!'
+      'Uses Koenigsegg Direct Drive (KDD) instead of a normal multi-speed gearbox — zero gearshift interruptions!',
+      'Three electric motors + a 5.0L twin-turbo V8 combine for over 1,500 horsepower!',
+      'Only 80 Regeras were ever handcrafted in Ängelholm, Sweden — each with one-button "Autoskin" robot doors!',
+      'Held the world 0–400–0 km/h acceleration-and-braking record in just 28.81 seconds!'
+    ],
+    car_koenig_one1: [
+      'One megawatt of power (1,360 hp) in a 1,360 kg car — making it the very first true "Megacar"!',
+      'Uses 3D-printed titanium exhaust tips and variable turbochargers!',
+      'Only 7 Koenigsegg One:1 cars were ever built in the entire world!',
+      'Its giant top-mounted active rear wing creates 610 kg of downforce at 260 km/h!'
+    ],
+    car_koenig_sadair: [
+      "Named after Christian von Koenigsegg's dad's favorite racehorse, Sadair's Spear!",
+      'Shaves 35 kg off the Jesko Attack while boosting its twin-turbo V8 to 1,625 hp on E85!',
+      'Features a dramatic double-blade active rear wing and hood air-extraction louvers for huge cornering grip!',
+      'Limited to just 30 ultra-exclusive track machines worldwide!'
     ],
     car_mclaren_f1: [
       'Real 24-karat gold foil lines the engine bay because gold reflects heat better than silver!',
