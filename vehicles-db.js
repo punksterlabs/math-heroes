@@ -5,199 +5,450 @@
 (function () {
   let _svgUid = 0;
 
+  function wheel3D(cx, cy, r, acc, uid, style) {
+    const gTire = `wt_${uid}_${cx}`;
+    const gRim = `wr_${uid}_${cx}`;
+    const isOff = style === 'offroad';
+    const isF1 = style === 'f1';
+    const rRim = r * (isOff ? 0.54 : 0.64);
+    const spokes = [0, 72, 144, 216, 288].map(deg => {
+      const a1 = (deg * Math.PI) / 180;
+      const a2 = ((deg + 24) * Math.PI) / 180;
+      const x1 = (cx + Math.cos(a1) * (rRim * 0.92)).toFixed(1);
+      const y1 = (cy + Math.sin(a1) * (rRim * 0.92)).toFixed(1);
+      const x2 = (cx + Math.cos(a2) * (rRim * 0.92)).toFixed(1);
+      const y2 = (cy + Math.sin(a2) * (rRim * 0.92)).toFixed(1);
+      return `<polygon points="${cx},${cy} ${x1},${y1} ${x2},${y2}" fill="url(#${gRim})" opacity="0.92"/>`;
+    }).join('');
+    const tread = isOff
+      ? `<circle cx="${cx}" cy="${cy}" r="${r + 1.2}" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-dasharray="4 3"/>`
+      : '';
+    const pirelli = isF1
+      ? `<circle cx="${cx}" cy="${cy}" r="${(r * 0.82).toFixed(1)}" fill="none" stroke="${acc}" stroke-width="1.6" stroke-dasharray="14 6"/>`
+      : '';
+    return `<g>
+      <defs>
+        <radialGradient id="${gTire}" cx="38%" cy="32%" r="65%">
+          <stop offset="0%" stop-color="#334155"/><stop offset="55%" stop-color="#0f172a"/><stop offset="100%" stop-color="#020617"/>
+        </radialGradient>
+        <linearGradient id="${gRim}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f8fafc"/><stop offset="50%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/>
+        </linearGradient>
+      </defs>
+      <!-- Wheel-well shadow -->
+      <ellipse cx="${cx}" cy="${cy + r * 0.88}" rx="${r * 1.12}" ry="3.6" fill="#000" opacity="0.7"/>
+      ${tread}
+      <!-- Tire sidewall -->
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${gTire})" stroke="#1e293b" stroke-width="1.1"/>
+      <circle cx="${cx}" cy="${cy}" r="${(r * 0.89).toFixed(1)}" fill="none" stroke="#475569" stroke-width="0.7" opacity="0.5"/>
+      ${pirelli}
+      <!-- Deep alloy barrel + drilled brake disc -->
+      <circle cx="${cx}" cy="${cy}" r="${rRim.toFixed(1)}" fill="#0b1120" stroke="url(#${gRim})" stroke-width="1.8"/>
+      <circle cx="${cx}" cy="${cy}" r="${(rRim * 0.78).toFixed(1)}" fill="#475569" stroke="#94a3b8" stroke-width="0.7" opacity="0.75"/>
+      <!-- Glowing brake caliper -->
+      <path d="M${(cx - rRim * 0.65).toFixed(1)} ${(cy - rRim * 0.32).toFixed(1)} A${(rRim * 0.72).toFixed(1)} ${(rRim * 0.72).toFixed(1)} 0 0 0 ${(cx - rRim * 0.65).toFixed(1)} ${(cy + rRim * 0.32).toFixed(1)}" fill="none" stroke="${acc}" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- 3D 5-spoke forged rim -->
+      ${spokes}
+      <!-- Center-lock hub -->
+      <circle cx="${cx}" cy="${cy}" r="${(rRim * 0.28).toFixed(1)}" fill="#0f172a" stroke="${acc}" stroke-width="1.4"/>
+      <circle cx="${cx}" cy="${cy}" r="${(rRim * 0.11).toFixed(1)}" fill="#fff"/>
+    </g>`;
+  }
+
   function renderArchetypeSvg(arch, c1, c2, acc, badge) {
     const uid = ++_svgUid;
     const gBody = `gb_${uid}`;
+    const gTop = `gt_${uid}`;
     const gGlass = `gg_${uid}`;
     const gFlame = `gf_${uid}`;
+    const gCarbon = `gc_${uid}`;
+    const gShadow = `gs_${uid}`;
+    const gGlow = `gl_${uid}`;
+
     const defs = `<defs>
-      <linearGradient id="${gBody}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient>
-      <linearGradient id="${gGlass}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
-      <linearGradient id="${gFlame}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="${acc}" stop-opacity="0"/><stop offset="55%" stop-color="#fb923c"/><stop offset="100%" stop-color="#fef08a"/></linearGradient>
+      <!-- True 3D vertical metallic clearcoat paint gradient -->
+      <linearGradient id="${gBody}" x1="0" y1="0" x2="0.12" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+        <stop offset="12%" stop-color="${c1}"/>
+        <stop offset="46%" stop-color="${c1}"/>
+        <stop offset="54%" stop-color="${c2}"/>
+        <stop offset="88%" stop-color="${c2}"/>
+        <stop offset="100%" stop-color="#020617"/>
+      </linearGradient>
+      <!-- Soft top studio specular sheen -->
+      <linearGradient id="${gTop}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.58"/>
+        <stop offset="55%" stop-color="#ffffff" stop-opacity="0.06"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.28"/>
+      </linearGradient>
+      <!-- 3D Tinted wraparound cockpit glass -->
+      <linearGradient id="${gGlass}" x1="0" y1="0" x2="0.85" y2="1">
+        <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95"/>
+        <stop offset="22%" stop-color="#38bdf8" stop-opacity="0.62"/>
+        <stop offset="48%" stop-color="#0f172a" stop-opacity="0.96"/>
+        <stop offset="100%" stop-color="#020617"/>
+      </linearGradient>
+      <!-- Carbon fiber dark trim -->
+      <linearGradient id="${gCarbon}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#334155"/><stop offset="50%" stop-color="#0f172a"/><stop offset="100%" stop-color="#020617"/>
+      </linearGradient>
+      <!-- Jet/Afterburner flame -->
+      <linearGradient id="${gFlame}" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="${acc}" stop-opacity="0"/>
+        <stop offset="45%" stop-color="#f97316" stop-opacity="0.9"/>
+        <stop offset="82%" stop-color="#fde047"/>
+        <stop offset="100%" stop-color="#ffffff"/>
+      </linearGradient>
+      <!-- Ground contact ambient shadow -->
+      <radialGradient id="${gShadow}" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.82"/>
+        <stop offset="65%" stop-color="#000000" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+      <!-- Headlight / thruster radial bloom -->
+      <radialGradient id="${gGlow}" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+        <stop offset="38%" stop-color="#fef08a" stop-opacity="0.75"/>
+        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+      </radialGradient>
     </defs>`;
 
-    const tag = badge ? `<text x="108" y="61" fill="#fff" opacity="0.92" font-size="9.5" font-weight="900" font-family="sans-serif" text-anchor="middle">${badge}</text>` : '';
+    const tag = badge ? `<text x="128" y="69" fill="#ffffff" opacity="0.82" font-size="8.5" font-weight="900" letter-spacing="1.2" font-family="sans-serif" text-anchor="middle">${badge}</text>` : '';
 
     switch (arch) {
-      // ---------- CAR ARCHETYPES (8) ----------
-      case 'fancar': // McMurtry Spéirling — compact ultra-low fan car with giant rear wing & downforce skirt
-        return `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">${defs}
-          <ellipse cx="110" cy="84" rx="76" ry="7" fill="#000" opacity="0.5"/>
-          <path d="M18 44 L44 44 L40 60 L20 60 Z" fill="${acc}" stroke="#fff" stroke-width="1.4"/>
-          <path d="M26 70 L36 52 L68 42 L94 26 L134 26 L168 46 L196 56 L198 72 L26 72 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="2"/>
-          <path d="M94 30 L132 30 L154 46 L78 46 Z" fill="#020617" stroke="${acc}" stroke-width="1.5"/>
-          <circle cx="34" cy="64" r="6" fill="#00f5d4" stroke="#fff" stroke-width="1.5"/>
-          <path d="M14 73 L46 73" stroke="#00f5d4" stroke-width="3" stroke-dasharray="5 3"/>
-          <circle cx="64" cy="72" r="14" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/><circle cx="64" cy="72" r="5" fill="${acc}"/>
-          <circle cx="158" cy="72" r="14" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/><circle cx="158" cy="72" r="5" fill="${acc}"/>
+      // ---------- 3D REALISTIC CAR ARCHETYPES (8) ----------
+      case 'fancar': // Authentic McMurtry Spéirling — ultra-low glossy carbon Batmobile teardrop canopy, sculpted front wheel pods, twin rear suction fan exhaust!
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <ellipse cx="132" cy="94" rx="94" ry="9" fill="url(#${gShadow})"/>
+          <!-- Suction fan ground-effect airflow -->
+          <path d="M12 84 Q34 80 56 85 M18 90 Q38 87 58 90" fill="none" stroke="${acc}" stroke-width="2.2" stroke-linecap="round" opacity="0.75" stroke-dasharray="6 4"/>
+          <!-- Carbon rear swan-neck wing & dorsal shark fin -->
+          <path d="M36 48 L56 44 L58 64 L40 66 Z" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1"/>
+          <path d="M30 42 L60 40 L57 46 L28 48 Z" fill="url(#${gCarbon})" stroke="#94a3b8" stroke-width="0.9"/>
+          <path d="M56 54 L94 34 L108 50 Z" fill="url(#${gCarbon})" opacity="0.95"/>
+          <!-- Sculpted compact McMurtry monocoque body with front wheel-pod humps -->
+          <path d="M38 78 L42 62 C52 54 70 50 92 48 C108 32 134 29 156 36 C172 42 184 52 198 54 C214 56 226 62 232 72 L234 82 L38 82 Z" fill="url(#${gBody})" stroke="#475569" stroke-width="1.2"/>
+          <!-- 3D Metallic shoulder gloss -->
+          <path d="M46 63 C72 52 104 49 144 48 C178 48 206 56 226 67" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.42" stroke-linecap="round"/>
+          <!-- Deep carbon ground-effect side skirt & vent -->
+          <path d="M88 73 L172 73 L168 82 L84 82 Z" fill="url(#${gCarbon})"/>
+          <path d="M98 63 L148 58 L142 71 L92 71 Z" fill="#020617" opacity="0.75"/>
+          <line x1="88" y1="80" x2="178" y2="80" stroke="${acc}" stroke-width="2.2"/>
+          <!-- Teardrop fighter-jet single-seat glass canopy -->
+          <path d="M94 49 C106 33 136 31 156 39 C168 44 176 51 180 54 L90 54 Z" fill="url(#${gGlass})" stroke="#94a3b8" stroke-width="1.2"/>
+          <path d="M108 38 L142 36 L128 50 L100 50 Z" fill="#ffffff" opacity="0.24"/>
+          <!-- Twin rear fan exhaust turbine glow -->
+          <ellipse cx="40" cy="74" rx="5.5" ry="7" fill="#020617" stroke="${acc}" stroke-width="2"/>
+          <ellipse cx="40" cy="74" rx="2.5" ry="3.5" fill="${acc}"/>
+          <!-- LED Headlight & beam bloom -->
+          <ellipse cx="228" cy="69" rx="14" ry="8" fill="url(#${gGlow})" opacity="0.65"/>
+          <path d="M214 65 L228 68 L226 72 L212 69 Z" fill="#ffffff"/>
+          <!-- Recessed dark wheel arches -->
+          <path d="M58 82 A20 20 0 0 1 98 82 Z" fill="#020617"/>
+          <path d="M174 82 A20 20 0 0 1 214 82 Z" fill="#020617"/>
+          ${wheel3D(78, 80, 16.5, acc, uid, 'sport')}
+          ${wheel3D(194, 80, 16.5, acc, uid, 'sport')}
           ${tag}
         </svg>`;
 
-      case 'hyper': // Koenigsegg / Bugatti / Pagani / Aston Valkyrie — dramatic low hypercar
-        return `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">${defs}
-          <ellipse cx="110" cy="84" rx="90" ry="7" fill="#000" opacity="0.48"/>
-          <path d="M14 40 L42 38 L36 54 L16 54 Z" fill="${acc}"/>
-          <path d="M16 68 L34 50 L74 36 L136 33 L188 50 L210 60 L208 72 L16 72 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="2"/>
-          <path d="M84 37 L134 36 L166 50 L68 50 Z" fill="url(#${gGlass})" stroke="#e0f2fe" stroke-width="1.4"/>
-          <path d="M44 56 L166 56" stroke="${acc}" stroke-width="3.5" stroke-linecap="round"/>
-          <ellipse cx="204" cy="62" rx="6" ry="3" fill="#fef08a"/>
-          <circle cx="58" cy="72" r="15" fill="#0f172a" stroke="${acc}" stroke-width="3"/><circle cx="58" cy="72" r="6" fill="#fff"/>
-          <circle cx="168" cy="72" r="15" fill="#0f172a" stroke="${acc}" stroke-width="3"/><circle cx="168" cy="72" r="6" fill="#fff"/>
+      case 'hyper': // Koenigsegg / Aston Valkyrie / Bugatti / Pagani / Ferrari / Lambo / McLaren — studio 3D hypercar
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <ellipse cx="130" cy="95" rx="108" ry="9" fill="url(#${gShadow})"/>
+          <!-- Swan-neck carbon rear wing -->
+          <path d="M22 44 L56 42 L52 48 L20 49 Z" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1"/>
+          <path d="M36 47 L44 62 M48 47 L52 60" stroke="#475569" stroke-width="2.4"/>
+          <!-- Sculpted hypercar body -->
+          <path d="M24 80 L30 60 C46 52 72 48 94 45 C112 31 146 30 172 40 C192 48 214 54 236 62 C244 66 246 76 244 82 L24 82 Z" fill="url(#${gBody})" stroke="#1e293b" stroke-width="1.2"/>
+          <!-- Gloss clearcoat top highlight -->
+          <path d="M36 60 C68 49 112 45 154 44 C188 45 218 54 238 64" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.45" stroke-linecap="round"/>
+          <!-- Sculpted side NACA intake scoop & carbon splitter -->
+          <path d="M92 61 C116 54 144 55 158 63 L148 75 L90 75 Z" fill="#020617" opacity="0.72"/>
+          <path d="M94 61 C116 55 142 56 156 63" fill="none" stroke="${acc}" stroke-width="2"/>
+          <path d="M20 77 L246 77 L244 83 L22 83 Z" fill="url(#${gCarbon})"/>
+          <line x1="88" y1="81" x2="180" y2="81" stroke="${acc}" stroke-width="2.2"/>
+          <!-- 3D Wraparound teardrop canopy -->
+          <path d="M96 47 C114 33 148 33 172 43 L194 53 L86 53 Z" fill="url(#${gGlass})" stroke="#cbd5e1" stroke-width="1.1"/>
+          <path d="M114 37 L152 38 L138 51 L104 51 Z" fill="#ffffff" opacity="0.26"/>
+          <!-- Glowing LED taillight & DRL headlight -->
+          <rect x="23" y="62" width="12" height="4" rx="2" fill="#ff3b5c"/>
+          <ellipse cx="236" cy="69" rx="14" ry="8" fill="url(#${gGlow})" opacity="0.7"/>
+          <path d="M220 64 L238 68 L236 72 L218 68 Z" fill="#ffffff"/>
+          <!-- Wheel arches + 3D forged wheels -->
+          <path d="M46 82 A21 21 0 0 1 88 82 Z" fill="#020617"/>
+          <path d="M178 82 A21 21 0 0 1 220 82 Z" fill="#020617"/>
+          ${wheel3D(67, 80, 17, acc, uid, 'sport')}
+          ${wheel3D(199, 80, 17, acc, uid, 'sport')}
           ${tag}
         </svg>`;
 
-      case 'gt': // BMW M / Mercedes-AMG / Aston Martin / Porsche — aggressive GT coupe
-        return `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">${defs}
-          <ellipse cx="110" cy="84" rx="86" ry="7" fill="#000" opacity="0.45"/>
-          <path d="M18 46 L38 46 L34 54 L18 54 Z" fill="${acc}"/>
-          <path d="M18 68 L28 50 L62 44 L92 27 L148 27 L178 46 L206 54 L208 72 L18 72 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.9"/>
-          <path d="M94 32 L144 32 L166 46 L76 46 Z" fill="url(#${gGlass})" stroke="#fff" stroke-width="1.3"/>
-          <rect x="44" y="54" width="132" height="4.5" rx="2" fill="${acc}"/>
-          <ellipse cx="203" cy="59" rx="5" ry="3.2" fill="#fef08a"/>
-          <circle cx="60" cy="72" r="15" fill="#0f172a" stroke="#64748b" stroke-width="3"/><circle cx="60" cy="72" r="6" fill="${acc}"/>
-          <circle cx="164" cy="72" r="15" fill="#0f172a" stroke="#64748b" stroke-width="3"/><circle cx="164" cy="72" r="6" fill="${acc}"/>
+      case 'gt': // BMW M4/M3/M8, Mercedes-AMG GT, Aston DBS/Vantage, Porsche 911 GT3 RS
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <ellipse cx="130" cy="95" rx="106" ry="9" fill="url(#${gShadow})"/>
+          <!-- GT3 Carbon wing -->
+          <path d="M22 44 L50 43 L48 48 L20 49 Z" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1"/>
+          <path d="M32 48 L36 60 M42 48 L45 60" stroke="#64748b" stroke-width="2.2"/>
+          <!-- Realistic sculpted GT coupe body -->
+          <path d="M24 80 L28 58 L64 52 C82 36 104 30 144 30 C166 30 182 42 194 51 L234 57 C242 60 245 72 243 82 L24 82 Z" fill="url(#${gBody})" stroke="#1e293b" stroke-width="1.2"/>
+          <!-- 3D Hood & Beltline metallic reflections -->
+          <path d="M32 58 L66 53 M192 52 L234 59" stroke="#ffffff" stroke-width="2.2" opacity="0.45" stroke-linecap="round"/>
+          <path d="M84 64 L178 60" stroke="#ffffff" stroke-width="1.5" opacity="0.3"/>
+          <!-- Accent racing stripe & fender louver -->
+          <path d="M40 66 L220 66" stroke="${acc}" stroke-width="3.2" stroke-linecap="round" opacity="0.9"/>
+          <path d="M162 56 L172 68 M168 56 L178 68" stroke="#020617" stroke-width="2"/>
+          <!-- Carbon splitter & diffuser -->
+          <path d="M22 77 L246 78 L244 83 L22 83 Z" fill="url(#${gCarbon})"/>
+          <!-- 3D Coupe greenhouse with B-pillar -->
+          <path d="M72 52 C88 36 112 33 144 33 C162 33 176 42 188 52 Z" fill="url(#${gGlass})" stroke="#cbd5e1" stroke-width="1.1"/>
+          <line x1="130" y1="33" x2="126" y2="52" stroke="#0f172a" stroke-width="3.2"/>
+          <path d="M98 37 L124 36 L116 50 L88 50 Z" fill="#ffffff" opacity="0.22"/>
+          <!-- Side mirror -->
+          <ellipse cx="174" cy="51" rx="5.5" ry="3.2" fill="url(#${gBody})" stroke="#0f172a" stroke-width="0.9"/>
+          <!-- LED Taillight + Angel-Eye Headlight -->
+          <rect x="24" y="61" width="12" height="5" rx="2" fill="#ff3b5c"/>
+          <ellipse cx="236" cy="67" rx="13" ry="8" fill="url(#${gGlow})" opacity="0.72"/>
+          <path d="M222 62 L239 65 L238 70 L220 67 Z" fill="#ffffff"/>
+          <!-- Wheel arches + 3D wheels -->
+          <path d="M46 82 A21 21 0 0 1 88 82 Z" fill="#020617"/>
+          <path d="M178 82 A21 21 0 0 1 220 82 Z" fill="#020617"/>
+          ${wheel3D(67, 80, 17, acc, uid, 'sport')}
+          ${wheel3D(199, 80, 17, acc, uid, 'sport')}
           ${tag}
         </svg>`;
 
-      case 'f1': // Formula 1 / Track Open-Wheel
-        return `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">${defs}
-          <ellipse cx="110" cy="84" rx="90" ry="7" fill="#000" opacity="0.45"/>
-          <path d="M14 34 L42 34 L38 56 L18 56 Z" fill="${acc}" stroke="#fff" stroke-width="1.3"/>
-          <path d="M24 56 L72 48 L108 38 L142 46 L206 60 L206 72 L24 72 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.8"/>
-          <path d="M188 58 L214 58 L212 72 L188 72 Z" fill="${acc}"/>
-          <circle cx="106" cy="46" r="8" fill="#fff"/><rect x="100" y="44" width="14" height="5" rx="2" fill="#0ea5e9"/>
-          <circle cx="52" cy="70" r="17" fill="#0f172a" stroke="#94a3b8" stroke-width="3.5"/><circle cx="52" cy="70" r="6" fill="${acc}"/>
-          <circle cx="170" cy="71" r="16" fill="#0f172a" stroke="#94a3b8" stroke-width="3.5"/><circle cx="170" cy="71" r="6" fill="${acc}"/>
+      case 'f1': // Modern Formula 1 — Mercedes W15 / Aston Martin AMR24 with Halo, sculpted sidepods, DRS wings & Pirelli slicks!
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <ellipse cx="132" cy="95" rx="112" ry="8" fill="url(#${gShadow})"/>
+          <!-- DRS Rear Wing -->
+          <path d="M18 36 L50 36 L46 62 L22 62 Z" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1.3"/>
+          <rect x="20" y="38" width="28" height="6" rx="2" fill="${acc}"/>
+          <!-- Engine cover, airbox & shark fin -->
+          <path d="M46 66 L76 48 L112 36 L132 48 L174 58 L244 68 L246 79 L42 80 Z" fill="url(#${gBody})" stroke="#1e293b" stroke-width="1.2"/>
+          <!-- Sculpted aerodynamic sidepod undercut -->
+          <path d="M74 62 C98 54 136 54 162 63 L156 78 L66 78 Z" fill="url(#${gTop})"/>
+          <path d="M68 74 L172 74" stroke="${acc}" stroke-width="3" stroke-linecap="round"/>
+          <!-- Driver Helmet + Carbon Halo safety bar -->
+          <circle cx="128" cy="52" r="8.5" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2"/>
+          <path d="M126 49 L136 49 L135 54 L125 54 Z" fill="${acc}"/>
+          <path d="M114 55 C124 43 142 44 152 55" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Multi-element Carbon Front Wing -->
+          <path d="M218 68 L252 68 L250 81 L216 81 Z" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1.2"/>
+          <line x1="220" y1="74" x2="250" y2="74" stroke="${acc}" stroke-width="2"/>
+          <!-- Exposed F1 Pirelli Slick Wheels -->
+          ${wheel3D(58, 78, 19, acc, uid, 'f1')}
+          ${wheel3D(200, 79, 18, acc, uid, 'f1')}
           ${tag}
         </svg>`;
 
-      case 'classic': // Aston DB5 / Mercedes 300 SL / Ferrari F40 / Lamborghini Countach
-        return `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">${defs}
-          <ellipse cx="110" cy="84" rx="84" ry="7" fill="#000" opacity="0.45"/>
-          <path d="M20 68 C22 50 48 46 68 44 L94 28 C118 26 144 28 164 46 L200 50 C208 54 208 68 202 72 L20 72 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="2"/>
-          <path d="M96 33 L142 33 L158 46 L78 46 Z" fill="url(#${gGlass})" stroke="#fff" stroke-width="1.3"/>
-          <line x1="36" y1="56" x2="192" y2="56" stroke="${acc}" stroke-width="3"/>
-          <circle cx="60" cy="72" r="14" fill="#0f172a" stroke="#cbd5e1" stroke-width="3.2"/><circle cx="60" cy="72" r="6" fill="${acc}"/>
-          <circle cx="164" cy="72" r="14" fill="#0f172a" stroke="#cbd5e1" stroke-width="3.2"/><circle cx="164" cy="72" r="6" fill="${acc}"/>
+      case 'classic': // Aston DB5, Mercedes 300 SL / SLS Gullwing, Ferrari F40, Countach, BMW M1
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <ellipse cx="130" cy="95" rx="104" ry="9" fill="url(#${gShadow})"/>
+          <path d="M26 78 C26 58 46 50 72 48 C90 34 114 30 144 31 C166 32 180 42 194 50 C216 52 234 58 240 70 L238 82 L26 82 Z" fill="url(#${gBody})" stroke="#334155" stroke-width="1.2"/>
+          <path d="M36 58 C66 50 112 48 164 49 C198 50 222 56 234 64" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.48"/>
+          <!-- Chrome side trim & classic bumpers -->
+          <line x1="34" y1="67" x2="226" y2="67" stroke="#f8fafc" stroke-width="2.4" opacity="0.85"/>
+          <rect x="20" y="72" width="14" height="6" rx="3" fill="#e2e8f0" stroke="#64748b"/>
+          <rect x="228" y="72" width="16" height="6" rx="3" fill="#e2e8f0" stroke="#64748b"/>
+          <!-- Fastback glass -->
+          <path d="M76 50 C92 36 116 34 144 34 C162 34 176 42 188 50 Z" fill="url(#${gGlass})" stroke="#e2e8f0" stroke-width="1.2"/>
+          <path d="M100 37 L132 37 L122 49 L92 49 Z" fill="#ffffff" opacity="0.28"/>
+          <!-- Classic round chrome headlight -->
+          <ellipse cx="234" cy="65" rx="12" ry="7" fill="url(#${gGlow})" opacity="0.65"/>
+          <circle cx="234" cy="64" r="5" fill="#fef08a" stroke="#e2e8f0" stroke-width="1.5"/>
+          <rect x="26" y="61" width="9" height="5" rx="2" fill="#ef4444"/>
+          <path d="M48 82 A20 20 0 0 1 88 82 Z" fill="#020617"/>
+          <path d="M176 82 A20 20 0 0 1 216 82 Z" fill="#020617"/>
+          ${wheel3D(68, 80, 16.5, acc, uid, 'sport')}
+          ${wheel3D(196, 80, 16.5, acc, uid, 'sport')}
           ${tag}
         </svg>`;
 
-      case 'lemans': // Endurance Prototype (Ferrari 499P, Porsche 919, BMW V12 LMR, Mercedes AMG ONE)
-        return `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">${defs}
-          <ellipse cx="110" cy="84" rx="92" ry="7" fill="#000" opacity="0.48"/>
-          <path d="M16 36 L44 36 L40 54 L18 54 Z" fill="${acc}"/>
-          <path d="M62 42 L94 26 L108 42 Z" fill="${acc}" opacity="0.85"/>
-          <path d="M18 68 L36 48 L88 32 L144 36 L208 56 L208 72 L18 72 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.9"/>
-          <path d="M92 36 L142 38 L168 52 L74 52 Z" fill="#0f172a" stroke="${acc}" stroke-width="1.5"/>
-          <circle cx="56" cy="72" r="15" fill="#0f172a" stroke="${acc}" stroke-width="3"/><circle cx="56" cy="72" r="6" fill="#fff"/>
-          <circle cx="168" cy="72" r="15" fill="#0f172a" stroke="${acc}" stroke-width="3"/><circle cx="168" cy="72" r="6" fill="#fff"/>
+      case 'lemans': // Endurance Hypercar Prototype (Mercedes-AMG ONE, BMW M Hybrid V8, Ferrari 499P, Porsche 919, Bugatti Bolide)
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <ellipse cx="130" cy="95" rx="110" ry="9" fill="url(#${gShadow})"/>
+          <!-- Full-length dorsal shark fin + LMP rear wing -->
+          <path d="M22 42 L56 40 L52 46 L20 47 Z" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1.1"/>
+          <path d="M36 45 L108 34 L118 54 L34 62 Z" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="0.9"/>
+          <!-- Sculpted LMP body with raised front wheel pods -->
+          <path d="M22 80 L28 58 L74 52 C92 34 128 31 158 38 C178 44 190 54 206 53 C222 52 236 60 244 72 L244 82 L22 82 Z" fill="url(#${gBody})" stroke="#1e293b" stroke-width="1.2"/>
+          <path d="M34 59 C74 50 116 46 164 49 C198 52 222 57 238 66" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.45"/>
+          <!-- Deep aero tunnel & sidepod -->
+          <path d="M88 60 L166 58 L160 76 L86 76 Z" fill="#020617" opacity="0.78"/>
+          <line x1="82" y1="79" x2="180" y2="79" stroke="${acc}" stroke-width="2.5"/>
+          <!-- Bubble endurance cockpit -->
+          <path d="M98 50 C112 35 142 34 162 42 L180 53 L92 53 Z" fill="url(#${gGlass})" stroke="${acc}" stroke-width="1.2"/>
+          <path d="M114 38 L146 39 L136 50 L106 50 Z" fill="#ffffff" opacity="0.25"/>
+          <ellipse cx="238" cy="69" rx="14" ry="8" fill="url(#${gGlow})" opacity="0.72"/>
+          <path d="M222 64 L240 68 L238 72 L220 68 Z" fill="#ffffff"/>
+          <path d="M44 82 A21 21 0 0 1 86 82 Z" fill="#020617"/>
+          <path d="M180 82 A21 21 0 0 1 222 82 Z" fill="#020617"/>
+          ${wheel3D(65, 80, 17, acc, uid, 'sport')}
+          ${wheel3D(201, 80, 17, acc, uid, 'sport')}
           ${tag}
         </svg>`;
 
-      case 'monster': // Mercedes G63 6x6 / Monster / Offroad Trophy
-        return `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">${defs}
-          <ellipse cx="110" cy="88" rx="92" ry="6" fill="#000" opacity="0.45"/>
-          <path d="M22 52 L22 34 L88 34 L106 18 L156 18 L174 36 L202 42 L202 60 L22 60 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="2"/>
-          <path d="M110 23 L152 23 L166 36 L102 36 Z" fill="url(#${gGlass})" stroke="#fff" stroke-width="1.4"/>
-          <circle cx="48" cy="70" r="17" fill="#0f172a" stroke="#64748b" stroke-width="4"/><circle cx="48" cy="70" r="6" fill="${acc}"/>
-          <circle cx="110" cy="70" r="17" fill="#0f172a" stroke="#64748b" stroke-width="4"/><circle cx="110" cy="70" r="6" fill="${acc}"/>
-          <circle cx="172" cy="70" r="17" fill="#0f172a" stroke="#64748b" stroke-width="4"/><circle cx="172" cy="70" r="6" fill="${acc}"/>
+      case 'monster': // Mercedes G63 AMG 6x6 — lifted 3D boxy G-Wagen with chrome bullbar & 3 giant treaded wheels
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <ellipse cx="130" cy="99" rx="110" ry="8" fill="url(#${gShadow})"/>
+          <!-- Heavy suspension chassis -->
+          <rect x="44" y="66" width="174" height="10" rx="3" fill="#0f172a"/>
+          <!-- Boxy G63 6x6 pickup cabin -->
+          <path d="M26 68 L26 46 L104 46 L118 22 L184 22 L198 44 L234 48 L236 68 Z" fill="url(#${gBody})" stroke="#1e293b" stroke-width="1.4"/>
+          <line x1="28" y1="54" x2="232" y2="54" stroke="#ffffff" stroke-width="1.8" opacity="0.38"/>
+          <rect x="34" y="58" width="192" height="4" rx="2" fill="${acc}"/>
+          <!-- Rollbar in rear truck bed -->
+          <path d="M44 46 L68 26 L112 26" fill="none" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Cabin windows -->
+          <path d="M122 27 L150 27 L150 44 L112 44 Z" fill="url(#${gGlass})" stroke="#cbd5e1" stroke-width="1"/>
+          <path d="M156 27 L182 27 L193 44 L156 44 Z" fill="url(#${gGlass})" stroke="#cbd5e1" stroke-width="1"/>
+          <!-- Chrome bullbar + headlight -->
+          <path d="M234 48 L244 50 L244 68 L234 68" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+          <circle cx="232" cy="56" r="4.5" fill="#fef08a"/>
+          ${wheel3D(58, 79, 19, acc, uid, 'offroad')}
+          ${wheel3D(130, 79, 19, acc, uid, 'offroad')}
+          ${wheel3D(202, 79, 19, acc, uid, 'offroad')}
           ${tag}
         </svg>`;
 
-      case 'dragster': // Bloodhound LSR / Jet Dragster / Rocket Sled
-        return `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">${defs}
-          <ellipse cx="112" cy="84" rx="92" ry="7" fill="#000" opacity="0.45"/>
-          <path d="M2 58 L28 46 L28 70 Z" fill="url(#${gFlame})"/>
-          <path d="M26 32 L48 32 L42 54 L24 54 Z" fill="${acc}"/>
-          <path d="M26 52 L92 42 L214 60 L214 72 L26 72 Z" fill="url(#${gBody})" stroke="#fff" stroke-width="1.8"/>
-          <ellipse cx="86" cy="46" rx="18" ry="7" fill="#0f172a" stroke="${acc}" stroke-width="2"/>
-          <circle cx="48" cy="70" r="18" fill="#0f172a" stroke="${acc}" stroke-width="3.5"/><circle cx="48" cy="70" r="6" fill="#fff"/>
-          <circle cx="192" cy="74" r="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+      case 'dragster': // Bloodhound LSR / SSC Tuatara — supersonic land-speed jet car
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <ellipse cx="134" cy="94" rx="112" ry="8" fill="url(#${gShadow})"/>
+          <!-- Mach shock-diamond flame -->
+          <path d="M2 67 L40 54 L40 80 Z" fill="url(#${gFlame})"/>
+          <ellipse cx="26" cy="67" rx="8" ry="3.5" fill="#ffffff" opacity="0.85"/>
+          <!-- Tall supersonic tail fin -->
+          <path d="M42 56 L32 20 L58 22 L76 56 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.3"/>
+          <!-- Needle fuselage -->
+          <path d="M38 60 L108 46 L252 67 L250 80 L38 80 Z" fill="url(#${gBody})" stroke="#1e293b" stroke-width="1.2"/>
+          <path d="M44 62 L112 50 L242 69" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.45"/>
+          <ellipse cx="114" cy="53" rx="22" ry="7" fill="url(#${gGlass})" stroke="${acc}" stroke-width="1.4"/>
+          ${wheel3D(64, 79, 18, acc, uid, 'sport')}
+          ${wheel3D(222, 82, 12, acc, uid, 'sport')}
           ${tag}
         </svg>`;
 
-      // ---------- AIRCRAFT ARCHETYPES (8) ----------
-      case 'airliner': // Boeing 747, 787, 777X, Airbus A380, A350, C-17
-        return `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">${defs}
-          <path d="M36 46 L20 14 L46 14 L72 44 Z" fill="${c2}" stroke="${acc}" stroke-width="1.6"/>
-          <path d="M26 48 L168 42 C196 42 214 52 216 58 C214 66 196 68 168 68 L30 66 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.8"/>
-          <path d="M174 47 L194 50 L192 56 L172 54 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
-          <line x1="58" y1="54" x2="164" y2="54" stroke="#0f172a" stroke-width="3" stroke-dasharray="4 3"/>
-          <path d="M88 60 L144 60 L96 86 L62 78 Z" fill="${c2}" stroke="#fff" stroke-width="1.4"/>
-          <ellipse cx="108" cy="72" rx="14" ry="5" fill="#334155" stroke="${acc}" stroke-width="1.5"/>
-          <ellipse cx="136" cy="69" rx="12" ry="4.5" fill="#334155" stroke="${acc}" stroke-width="1.5"/>
+      // ---------- 3D REALISTIC AIRCRAFT ARCHETYPES (8) ----------
+      case 'airliner': // Boeing 747-8, 787, 777X, Airbus A380, A350, An-225
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <ellipse cx="132" cy="102" rx="90" ry="6" fill="url(#${gShadow})" opacity="0.45"/>
+          <!-- Swept vertical tail fin -->
+          <path d="M42 52 L22 14 L52 14 L82 48 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.3"/>
+          <!-- Cylindrical 3D fuselage with upper-deck hump + metallic top reflection -->
+          <path d="M30 54 L188 45 C224 45 246 56 250 64 C246 74 222 76 188 76 L34 72 Z" fill="url(#${gBody})" stroke="#334155" stroke-width="1.1"/>
+          <path d="M40 55 L190 48 C218 48 236 54 244 60" fill="none" stroke="#ffffff" stroke-width="2.6" opacity="0.55"/>
+          <!-- Cockpit wraparound visor + passenger cabin windows -->
+          <path d="M204 50 L226 54 L224 61 L202 58 Z" fill="url(#${gGlass})" stroke="#e2e8f0" stroke-width="1"/>
+          <line x1="68" y1="60" x2="192" y2="57" stroke="#0f172a" stroke-width="3.2" stroke-dasharray="4.5 3"/>
+          <line x1="68" y1="67" x2="198" y2="65" stroke="${acc}" stroke-width="2.5"/>
+          <!-- 3D Swept main wing + twin under-wing turbofan nacelles -->
+          <path d="M98 66 L166 64 L106 96 L68 86 Z" fill="url(#${gBody})" stroke="#475569" stroke-width="1.2"/>
+          <path d="M98 66 L164 64 L148 72 L88 74 Z" fill="#000" opacity="0.22"/>
+          <ellipse cx="122" cy="80" rx="16" ry="6.5" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1.3"/>
+          <ellipse cx="136" cy="80" rx="3" ry="5.5" fill="#94a3b8"/>
+          <ellipse cx="154" cy="76" rx="14" ry="5.5" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1.2"/>
+          <ellipse cx="166" cy="76" rx="2.5" ry="4.5" fill="#94a3b8"/>
           ${tag}
         </svg>`;
 
-      case 'warbird': // Supermarine Spitfire, P-51 Mustang, Corsair, Hurricane, Stunt Plane
-        return `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">${defs}
-          <ellipse cx="212" cy="54" rx="3.5" ry="22" fill="#e2e8f0" opacity="0.72"/>
-          <path d="M202 48 L216 54 L202 60 Z" fill="${acc}"/>
-          <path d="M34 48 L24 22 L44 22 L58 46 Z" fill="${c2}" stroke="${acc}" stroke-width="1.5"/>
-          <path d="M28 50 L102 42 L204 46 L204 62 L102 66 L28 60 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.8"/>
-          <path d="M96 42 C106 30 130 30 142 42 Z" fill="url(#${gGlass})" stroke="#fff" stroke-width="1.4"/>
-          <path d="M104 58 L156 58 L126 84 L88 80 Z" fill="${c2}" stroke="${acc}" stroke-width="1.5"/>
-          <circle cx="72" cy="54" r="8" fill="#ef4444" stroke="#fff" stroke-width="2"/><circle cx="72" cy="54" r="3.5" fill="#1d4ed8"/>
+      case 'warbird': // Supermarine Spitfire Mk IX/XIV, P-51 Mustang, Corsair, Hurricane
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <ellipse cx="130" cy="100" rx="84" ry="6" fill="url(#${gShadow})" opacity="0.45"/>
+          <!-- Translucent spinning propeller blur disc -->
+          <ellipse cx="246" cy="60" rx="4.5" ry="28" fill="#e2e8f0" opacity="0.35"/>
+          <ellipse cx="246" cy="60" rx="2" ry="22" fill="#ffffff" opacity="0.55"/>
+          <!-- Spinner nose cone -->
+          <path d="M234 52 L252 60 L234 68 Z" fill="${acc}" stroke="#fff" stroke-width="0.9"/>
+          <!-- Tail fin -->
+          <path d="M36 54 L26 24 L48 24 L66 52 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.2"/>
+          <!-- Sculpted Merlin-nose fuselage -->
+          <path d="M30 56 L112 46 L236 51 L236 69 L114 74 L30 66 Z" fill="url(#${gBody})" stroke="#1e293b" stroke-width="1.2"/>
+          <path d="M40 57 L116 49 L230 53" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.42"/>
+          <!-- Exhaust stacks along nose -->
+          <line x1="176" y1="60" x2="214" y2="60" stroke="#0f172a" stroke-width="3.5" stroke-dasharray="5 2.5"/>
+          <!-- Bubble Malcolm/Tear canopy -->
+          <path d="M108 47 C120 31 150 31 164 47 Z" fill="url(#${gGlass})" stroke="#e2e8f0" stroke-width="1.2"/>
+          <path d="M122 36 L146 36 L140 46 L118 46 Z" fill="#ffffff" opacity="0.25"/>
+          <!-- Famous Elliptical Spitfire Wing -->
+          <path d="M122 65 C154 62 184 66 188 70 C174 88 134 94 104 88 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.3"/>
+          <!-- RAF Roundel -->
+          <circle cx="80" cy="60" r="9" fill="#facc15"/><circle cx="80" cy="60" r="7" fill="#1d4ed8"/><circle cx="80" cy="60" r="4.5" fill="#f8fafc"/><circle cx="80" cy="60" r="2.5" fill="#ef4444"/>
         </svg>`;
 
-      case 'fighter': // F-22, F-35, F-15, F-16, F-14, Typhoon, Rafale, Tejas
-        return `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">${defs}
-          <path d="M4 52 L36 44 L36 60 Z" fill="url(#${gFlame})"/>
-          <path d="M48 44 L30 14 L64 16 L84 44 Z" fill="${c2}" stroke="${acc}" stroke-width="1.5"/>
-          <path d="M34 52 L72 38 L158 40 L214 53 L158 64 L64 64 Z" fill="url(#${gBody})" stroke="#e0f2fe" stroke-width="1.8"/>
-          <path d="M98 46 L76 84 L118 82 L148 58 Z" fill="${c2}" stroke="${acc}" stroke-width="1.5"/>
-          <ellipse cx="148" cy="43" rx="23" ry="7" fill="${acc}" stroke="#fff" stroke-width="1.5"/>
-          <line x1="72" y1="53" x2="168" y2="53" stroke="${acc}" stroke-width="2.6"/>
+      case 'fighter': // F-22 Raptor, F-35, F-15EX, F-16, F-14, Su-57
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <!-- Multi-layer Mach shock-diamond afterburner -->
+          <path d="M2 58 L44 48 L44 68 Z" fill="url(#${gFlame})"/>
+          <ellipse cx="32" cy="58" rx="9" ry="3.5" fill="#ffffff" opacity="0.88"/>
+          <!-- Twin canted vertical stealth tails -->
+          <path d="M56 50 L34 14 L72 16 L96 48 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.3"/>
+          <!-- Volumetric chined fighter fuselage -->
+          <path d="M40 58 L84 42 L184 44 L252 59 L184 72 L76 72 Z" fill="url(#${gBody})" stroke="#94a3b8" stroke-width="1.2"/>
+          <path d="M52 55 L100 45 L236 58" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.45"/>
+          <!-- Swept 3D main wing -->
+          <path d="M112 54 L86 94 L136 92 L172 66 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.3"/>
+          <path d="M112 54 L170 66 L154 73 L102 68 Z" fill="#000" opacity="0.22"/>
+          <!-- Gold-tinted radar-absorbing glass canopy -->
+          <ellipse cx="174" cy="48" rx="28" ry="8.5" fill="url(#${gGlass})" stroke="${acc}" stroke-width="1.4"/>
+          <ellipse cx="170" cy="45" rx="16" ry="3" fill="#fde047" opacity="0.55"/>
+          <line x1="84" y1="59" x2="196" y2="59" stroke="${acc}" stroke-width="2.4" opacity="0.85"/>
         </svg>`;
 
-      case 'stealth': // B-2 Spirit, B-21 Raider, F-117 Nighthawk, Darkstar
-        return `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">${defs}
-          <path d="M6 52 L34 46 L34 58 Z" fill="url(#${gFlame})"/>
-          <polygon points="28,52 88,16 144,36 216,52 144,68 88,88" fill="url(#${gBody})" stroke="${acc}" stroke-width="2"/>
-          <polygon points="108,42 154,45 174,52 154,59 108,62" fill="#020617" stroke="${acc}" stroke-width="1.5"/>
-          <polyline points="54,52 120,52 198,52" fill="none" stroke="${acc}" stroke-width="1.8" opacity="0.8"/>
+      case 'stealth': // B-2 Spirit, B-21 Raider, F-117 Nighthawk
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <path d="M6 58 L42 51 L42 65 Z" fill="url(#${gFlame})"/>
+          <polygon points="34,58 104,16 168,38 254,58 168,78 104,100" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.6"/>
+          <polygon points="104,16 168,38 140,58 76,58" fill="#ffffff" opacity="0.1"/>
+          <polygon points="104,100 168,78 140,58 76,58" fill="#000000" opacity="0.28"/>
+          <polygon points="128,46 180,50 202,58 180,66 128,70" fill="url(#${gGlass})" stroke="${acc}" stroke-width="1.4"/>
+          <polyline points="60,58 140,58 236,58" fill="none" stroke="${acc}" stroke-width="1.6" opacity="0.7"/>
         </svg>`;
 
-      case 'delta': // Concorde, XB-70, X-59, Mirage, Supersonic Cruiser
-        return `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">${defs}
-          <path d="M2 56 L32 49 L32 63 Z" fill="url(#${gFlame})"/>
-          <path d="M36 50 L24 18 L48 18 L68 48 Z" fill="${c2}" stroke="${acc}" stroke-width="1.5"/>
-          <path d="M30 54 L162 45 L218 60 L158 64 L30 64 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.8"/>
-          <path d="M58 58 L152 56 L92 86 L46 76 Z" fill="${c2}" stroke="${acc}" stroke-width="1.5"/>
-          <line x1="68" y1="55" x2="174" y2="53" stroke="${acc}" stroke-width="2.8"/>
+      case 'delta': // Concorde, XB-70, X-59, Typhoon, Rafale, Tejas
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <path d="M2 62 L40 53 L40 71 Z" fill="url(#${gFlame})"/>
+          <path d="M44 55 L28 18 L56 18 L80 53 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.3"/>
+          <path d="M36 60 L190 49 L254 66 L186 71 L36 71 Z" fill="url(#${gBody})" stroke="#64748b" stroke-width="1.2"/>
+          <path d="M46 59 L190 51 L244 65" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.5"/>
+          <path d="M68 65 L178 62 L106 98 L54 86 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.3"/>
+          <line x1="80" y1="62" x2="206" y2="59" stroke="${acc}" stroke-width="2.8"/>
         </svg>`;
 
-      case 'twin': // SR-71 Blackbird, P-38 Lightning, Twin-Boom Hypersonic
-        return `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">${defs}
-          <path d="M2 40 L34 35 L34 45 Z" fill="url(#${gFlame})"/><path d="M2 66 L34 61 L34 71 Z" fill="url(#${gFlame})"/>
-          <path d="M34 53 L84 40 L176 45 L216 53 L176 61 L84 66 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.8"/>
-          <ellipse cx="78" cy="40" rx="34" ry="7" fill="${c2}" stroke="${acc}" stroke-width="1.6"/>
-          <ellipse cx="78" cy="66" rx="34" ry="7" fill="${c2}" stroke="${acc}" stroke-width="1.6"/>
-          <ellipse cx="160" cy="50" rx="17" ry="5" fill="${acc}" stroke="#fff" stroke-width="1.3"/>
+      case 'twin': // SR-71 Blackbird, P-38 Lightning, SpaceShipTwo
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <path d="M2 44 L40 38 L40 50 Z" fill="url(#${gFlame})"/>
+          <path d="M2 74 L40 68 L40 80 Z" fill="url(#${gFlame})"/>
+          <path d="M40 59 L98 44 L208 49 L254 59 L208 69 L98 74 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.4"/>
+          <ellipse cx="92" cy="44" rx="40" ry="8.5" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1.5"/>
+          <ellipse cx="92" cy="74" rx="40" ry="8.5" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1.5"/>
+          <path d="M128 44 L142 44 L136 40 Z M128 74 L142 74 L136 70 Z" fill="${acc}"/>
+          <ellipse cx="188" cy="55" rx="20" ry="5.5" fill="url(#${gGlass})" stroke="${acc}" stroke-width="1.3"/>
         </svg>`;
 
-      case 'chopper': // AH-64 Apache, CH-47 Chinook, Black Hawk, V-22 Osprey
-        return `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">${defs}
-          <rect x="42" y="14" width="154" height="5" rx="2.5" fill="#e2e8f0"/>
-          <rect x="115" y="18" width="8" height="16" fill="#94a3b8"/>
-          <path d="M20 44 L94 46 L94 56 L24 56 Z" fill="${c2}"/>
-          <circle cx="20" cy="48" r="13" fill="none" stroke="${acc}" stroke-width="3"/>
-          <line x1="20" y1="35" x2="20" y2="61" stroke="#fff" stroke-width="2.4"/>
-          <path d="M78 34 C106 26 168 30 188 52 C194 60 186 72 162 72 L90 72 C74 72 72 44 78 34 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="2"/>
-          <path d="M132 36 C158 36 176 46 182 58 L132 58 Z" fill="url(#${gGlass})" stroke="#fff" stroke-width="1.4"/>
-          <line x1="94" y1="72" x2="94" y2="84" stroke="#cbd5e1" stroke-width="3"/><line x1="158" y1="72" x2="158" y2="84" stroke="#cbd5e1" stroke-width="3"/>
-          <line x1="78" y1="85" x2="180" y2="85" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+      case 'chopper': // Boeing AH-64 Apache, CH-47 Chinook, V-22 Osprey, Black Hawk
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <ellipse cx="136" cy="100" rx="80" ry="6" fill="url(#${gShadow})" opacity="0.45"/>
+          <!-- Spinning main rotor blur -->
+          <ellipse cx="140" cy="18" rx="92" ry="4" fill="#e2e8f0" opacity="0.42"/>
+          <rect x="52" y="16" width="176" height="4.5" rx="2" fill="#f8fafc"/>
+          <rect x="135" y="18" width="9" height="18" fill="#64748b"/>
+          <path d="M24 50 L110 52 L110 64 L28 64 Z" fill="url(#${gBody})" stroke="#1e293b"/>
+          <circle cx="24" cy="54" r="15" fill="none" stroke="${acc}" stroke-width="3"/>
+          <line x1="24" y1="39" x2="24" y2="69" stroke="#fff" stroke-width="2.4"/>
+          <path d="M92 38 C124 28 196 32 222 58 C230 68 220 82 190 82 L106 82 C88 82 84 48 92 38 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="1.6"/>
+          <path d="M156 40 C186 40 208 52 214 66 L156 66 Z" fill="url(#${gGlass})" stroke="#e2e8f0" stroke-width="1.3"/>
+          <line x1="112" y1="82" x2="112" y2="96" stroke="#cbd5e1" stroke-width="3.2"/><line x1="186" y1="82" x2="186" y2="96" stroke="#cbd5e1" stroke-width="3.2"/>
+          <line x1="92" y1="97" x2="212" y2="97" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round"/>
         </svg>`;
 
-      case 'space': // Space Shuttle, X-15, Starship, Hypersonic Spaceplane
+      case 'space': // NASA Space Shuttle, X-15, Aegis Sky-Carrier
       default:
-        return `<svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">${defs}
-          <path d="M0 54 L36 40 L36 68 Z" fill="url(#${gFlame})"/>
-          <path d="M40 48 L26 12 L56 14 L78 48 Z" fill="${c2}" stroke="${acc}" stroke-width="1.6"/>
-          <path d="M34 44 L164 40 C196 40 214 50 216 58 C214 66 194 70 162 70 L34 70 Z" fill="url(#${gBody})" stroke="${acc}" stroke-width="2"/>
-          <path d="M62 64 L150 64 L94 88 L46 78 Z" fill="${c2}" stroke="${acc}" stroke-width="1.5"/>
-          <path d="M164 46 L186 50 L184 58 L162 56 Z" fill="#0f172a" stroke="#00f5d4" stroke-width="1.5"/>
+        return `<svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">${defs}
+          <path d="M0 60 L44 44 L44 76 Z" fill="url(#${gFlame})"/>
+          <ellipse cx="32" cy="60" rx="10" ry="4" fill="#ffffff" opacity="0.9"/>
+          <path d="M46 53 L30 12 L66 15 L92 52 Z" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1.5"/>
+          <path d="M40 48 L192 44 C230 44 250 56 254 64 C250 74 228 78 190 78 L40 78 Z" fill="url(#${gBody})" stroke="#1e293b" stroke-width="1.5"/>
+          <path d="M48 49 L194 46 C224 46 242 54 248 60" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.5"/>
+          <path d="M72 72 L176 72 L110 100 L54 88 Z" fill="url(#${gCarbon})" stroke="${acc}" stroke-width="1.5"/>
+          <path d="M192 50 L218 55 L216 64 L190 62 Z" fill="url(#${gGlass})" stroke="#00f5d4" stroke-width="1.4"/>
           ${tag}
         </svg>`;
     }
@@ -206,7 +457,7 @@
   // 54 REAL-WORLD CARS
   const CARS_RAW = [
     // Starters (immediately unlocked!)
-    ['car_mcmurtry', 'McMurtry Spéirling', 'McMurtry', 'fancar', '#0f172a', '#334155', '#00f5d4', 'Electric Fan Car', '306 km/h', 306, 'km/h', 'starter', 'Uses twin suction fans to stick to the track — 0 to 100 km/h in 1.4s!'],
+    ['car_mcmurtry', 'McMurtry Spéirling', 'McMurtry', 'fancar', '#1e293b', '#020617', '#00f5d4', 'Electric Fan Car', '297 km/h', 297, 'km/h', 'starter', 'Named "Spéirling" (Irish for thunderstorm, pronounced "Spurling") — uses twin suction fans to rocket 0–60 mph in 1.4s!'],
     ['car_bmw_m4', 'BMW M4 GT3', 'BMW', 'gt', '#2563eb', '#1e3a8a', '#ef4444', 'GT3 Racecar', '305 km/h', 305, 'km/h', 'starter', 'BMW M motorsport twin-turbo inline-6 track weapon!'],
     ['car_koenig_jesko', 'Koenigsegg Jesko Absolut', 'Koenigsegg', 'hyper', '#e2e8f0', '#64748b', '#f97316', 'Swedish Megacar', '531 km/h', 531, 'km/h', 'starter', 'Built to be the fastest Koenigsegg ever with a 1,600 hp twin-turbo V8!'],
 
@@ -350,10 +601,10 @@
   // ============================================================================
   const EXTRA_FACTS = {
     car_mcmurtry: [
-      'Its twin electric fans create 2,000 kg of downforce even while standing still — theoretically enough to drive upside down on a ceiling!',
+      'In 2025, the McMurtry Spéirling became the first car in history to actually drive UPSIDE DOWN using its 2,000 kg twin-fan suction!',
       'Smashed the famous Goodwood Hillclimb record in just 39.08 seconds — beating Formula 1 cars!',
-      'Only 3.45 meters long and barely 1 meter tall, making it look like a miniature Batmobile!',
-      'Weighs under 1,000 kg yet packs 1,000 horsepower — a 1:1 power-to-weight ratio!'
+      'Compact single-seat carbon monocoque: only 3.45 m long and 1.02 m tall, like a miniature electric Batmobile!',
+      'Packs 1,000 horsepower into a ~1,000 kg featherweight body — hitting 0–60 mph in 1.4 seconds!'
     ],
     car_bmw_m4: [
       'Its 3.0-liter P58 twin-turbo inline-6 engine races non-stop for 24 hours at Spa and Nürburgring!',

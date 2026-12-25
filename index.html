@@ -209,13 +209,49 @@
   }
   .hero-vehicle-wrap {
     position: relative; z-index: 1;
-    width: 210px; max-width: 100%;
-    animation: hoverIdle 2s ease-in-out infinite;
+    width: 245px; max-width: 100%;
+    perspective: 900px;
     cursor: pointer;
+    padding: 6px 4px 16px;
   }
-  @keyframes hoverIdle {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-4px); }
+  .hero-vehicle-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.16s ease-out;
+    animation: hoverIdle3D 2.6s ease-in-out infinite;
+    filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.72));
+  }
+  .hero-vehicle-3d svg { display: block; width: 100%; height: auto; }
+  .hero-vehicle-reflect {
+    transform: scaleY(-0.52) translateY(10px) skewX(-6deg);
+    opacity: 0.24;
+    filter: blur(1.6px);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent 72%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent 72%);
+    pointer-events: none;
+    margin-top: -18px;
+  }
+  .hero-spotlight {
+    position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+    width: 220px; height: 140px; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 0%, rgba(56,189,248,0.28), rgba(0,245,212,0.08) 45%, transparent 72%);
+  }
+  @keyframes hoverIdle3D {
+    0%, 100% { transform: translateY(0px) rotateX(4deg) rotateY(-5deg); }
+    50% { transform: translateY(-5px) rotateX(1deg) rotateY(5deg); }
+  }
+  .hangar-card {
+    perspective: 750px;
+    transform-style: preserve-3d;
+  }
+  .hangar-card:hover:not(.locked) .hangar-svg {
+    transform: translateY(-4px) scale(1.06) rotateX(6deg) rotateY(-6deg);
+  }
+  .hangar-svg {
+    transition: transform 0.22s ease;
+    filter: drop-shadow(0 9px 12px rgba(0,0,0,0.62));
+  }
+  .track-vehicle-mini {
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.55));
   }
   .hero-vehicle-meta { position: relative; z-index: 1; flex: 1; min-width: 210px; }
   .vehicle-tag {
@@ -1659,7 +1695,12 @@ function speak(text, opts = {}) {
   return new Promise(resolve => {
     try {
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
+      const spoken = String(text)
+        .replace(/Spéirling/gi, 'Spurling')
+        .replace(/Spierling/gi, 'Spurling')
+        .replace(/Koenigsegg/gi, 'Kernigseg')
+        .replace(/McMurtry/gi, 'Mac-Murtry');
+      const u = new SpeechSynthesisUtterance(spoken);
       u.rate = opts.rate ?? 0.98;
       u.pitch = opts.pitch ?? 1.06;
       if (_voice) u.voice = _voice;
@@ -1891,7 +1932,12 @@ function renderHome() {
 
   const veh = getActiveVehicle();
   const unlockedCount = VEHICLES.filter(isVehicleUnlocked).length;
-  document.getElementById('homeVehicleSvg').innerHTML = svgVehicle(veh.id);
+  const vehMarkup = svgVehicle(veh.id);
+  document.getElementById('homeVehicleSvg').innerHTML = `
+    <div class="hero-spotlight"></div>
+    <div class="hero-vehicle-3d" id="heroVeh3d">${vehMarkup}</div>
+    <div class="hero-vehicle-reflect">${svgVehicle(veh.id)}</div>
+  `;
   document.getElementById('homeVehicleClass').textContent = (veh.type === 'air' ? '✈️ AIRCRAFT • ' : '🏎️ RACECAR • ') + veh.cls;
   document.getElementById('homeVehicleName').textContent = veh.name;
   document.getElementById('homeVehicleSpeed').textContent = veh.speed;
@@ -3539,24 +3585,55 @@ function drawRaceFrame() {
   const rivalY = isAir ? 54 + Math.sin(performance.now() / 260) * 5 : 88;
   const playerY = isAir ? 122 + Math.cos(performance.now() / 210) * 5 : 138;
 
-  // Rival vehicle
+  // Rival vehicle (with glossy 3D tarmac reflection on road!)
   const rImg = getVehicleImage(st.rivalVeh.id);
   ctx.fillStyle = 'rgba(255,59,92,0.85)';
   ctx.font = '800 11px sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText('RIVAL', rivalX + 62, rivalY - 2);
-  if (rImg.complete && rImg.naturalWidth > 0) ctx.drawImage(rImg, rivalX, rivalY, 124, 56);
+  ctx.fillText('RIVAL', rivalX + 66, rivalY - 2);
+  if (rImg.complete && rImg.naturalWidth > 0) {
+    if (!isAir) {
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, 0, W, H - 18); ctx.clip();
+      ctx.globalAlpha = 0.22;
+      ctx.translate(0, rivalY + 56 + (rivalY + 56) * 0.45);
+      ctx.scale(1, -0.45);
+      ctx.drawImage(rImg, rivalX, rivalY, 134, 60);
+      ctx.restore();
+    }
+    ctx.drawImage(rImg, rivalX, rivalY, 134, 60);
+  }
 
-  // Player Exhaust Flame
+  // Player Exhaust Flame & 3D Neon Underglow
+  if (!isAir) {
+    ctx.save();
+    const ug = ctx.createRadialGradient(playerX + 76, playerY + 58, 4, playerX + 76, playerY + 58, 68);
+    ug.addColorStop(0, st.boostTimer > 0.15 ? 'rgba(0,245,212,0.55)' : 'rgba(56,189,248,0.28)');
+    ug.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = ug;
+    ctx.fillRect(playerX - 10, playerY + 46, 175, 28);
+    ctx.restore();
+  }
   ctx.fillStyle = st.boostTimer > 0.2 ? '#00f5d4' : '#fb923c';
   ctx.beginPath();
-  ctx.moveTo(playerX + 10, playerY + 28);
-  ctx.lineTo(playerX - 18 - st.boostTimer * 58 - Math.random() * 12, playerY + 34);
-  ctx.lineTo(playerX + 10, playerY + 42);
+  ctx.moveTo(playerX + 12, playerY + 30);
+  ctx.lineTo(playerX - 18 - st.boostTimer * 58 - Math.random() * 12, playerY + 36);
+  ctx.lineTo(playerX + 12, playerY + 44);
   ctx.fill();
 
-  // Player vehicle
+  // Player vehicle (with glossy wet-tarmac reflection!)
   const pImg = getVehicleImage(st.playerVeh.id);
-  if (pImg.complete && pImg.naturalWidth > 0) ctx.drawImage(pImg, playerX, playerY, 138, 63);
+  if (pImg.complete && pImg.naturalWidth > 0) {
+    if (!isAir) {
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, 0, W, H - 18); ctx.clip();
+      ctx.globalAlpha = 0.28;
+      ctx.translate(0, playerY + 60 + (playerY + 60) * 0.42);
+      ctx.scale(1, -0.42);
+      ctx.drawImage(pImg, playerX, playerY, 150, 66);
+      ctx.restore();
+    }
+    ctx.drawImage(pImg, playerX, playerY, 150, 66);
+  }
 
   // Sonic Boom Shockwave Ring!
   if (st.sonicRing > 0.02) {
@@ -3907,6 +3984,24 @@ document.getElementById('runwayCanvas').addEventListener('pointerdown', () => {
   if (_runwayState && _runwayState.mode === 'pilot') triggerRunwayBoost();
 });
 document.addEventListener('click', () => { getAC(); }, { once: true });
+
+// Interactive 3D tilt on Home Hero Showroom!
+const _heroStageWrap = document.getElementById('homeVehicleSvg');
+if (_heroStageWrap) {
+  _heroStageWrap.addEventListener('pointermove', e => {
+    const el = document.getElementById('heroVeh3d');
+    if (!el) return;
+    const r = _heroStageWrap.getBoundingClientRect();
+    const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    el.style.animation = 'none';
+    el.style.transform = `rotateY(${(nx * 18).toFixed(1)}deg) rotateX(${(-ny * 12).toFixed(1)}deg) scale(1.05)`;
+  });
+  _heroStageWrap.addEventListener('pointerleave', () => {
+    const el = document.getElementById('heroVeh3d');
+    if (el) { el.style.transform = ''; el.style.animation = ''; }
+  });
+}
 
 // Boot!
 renderHome();
