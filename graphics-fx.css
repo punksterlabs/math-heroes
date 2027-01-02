@@ -1,0 +1,675 @@
+/* ============================================================================
+   MATH HEROES — ARCADE VISUAL POLISH LAYER (graphics-fx.css)
+   Pure additive polish harmonizing with index.html custom properties.
+   ============================================================================ */
+
+:root {
+  --pink: #f43f8e;
+  --pink-dark: #9d174d;
+  --fx-glow-cyan: 0 0 24px rgba(0, 245, 212, 0.34);
+  --fx-glow-gold: 0 0 26px rgba(255, 208, 0, 0.38);
+}
+
+/* ============================================================================
+   1. 3D SHOWROOM SPOTLIGHT & TURNTABLE PEDESTAL (HOME + HANGAR)
+   ============================================================================ */
+.hero-stage {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 36px rgba(0, 0, 0, 0.42);
+}
+
+.hero-vehicle-wrap {
+  isolation: isolate;
+}
+
+/* Volumetric downward showroom light cone */
+.hero-vehicle-wrap::before {
+  content: "";
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 215px;
+  height: 155px;
+  pointer-events: none;
+  z-index: 0;
+  background: conic-gradient(
+    from 164deg at 50% 0%,
+    transparent 0deg,
+    rgba(56, 189, 248, 0.18) 12deg,
+    rgba(0, 245, 212, 0.24) 17deg,
+    rgba(255, 208, 0, 0.12) 22deg,
+    transparent 34deg
+  );
+  filter: blur(6px);
+  opacity: 0.9;
+}
+
+/* Glowing reflective turntable pedestal ellipse under hero vehicle */
+.hero-vehicle-wrap::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  width: 218px;
+  height: 30px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(0, 245, 212, 0.34) 0%,
+    rgba(56, 189, 248, 0.2) 48%,
+    rgba(15, 23, 42, 0.85) 74%,
+    transparent 100%
+  );
+  border: 1.5px solid rgba(0, 245, 212, 0.45);
+  box-shadow:
+    0 0 18px rgba(0, 245, 212, 0.32),
+    inset 0 2px 8px rgba(255, 255, 255, 0.22);
+  animation: fxPedestalGlow 3.2s ease-in-out infinite;
+}
+
+.hero-vehicle-3d {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-vehicle-wrap:hover .hero-vehicle-3d {
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 12px rgba(0, 245, 212, 0.25));
+}
+
+@keyframes fxPedestalGlow {
+  0%, 100% {
+    opacity: 0.85;
+    box-shadow: 0 0 16px rgba(0, 245, 212, 0.28), inset 0 2px 6px rgba(255, 255, 255, 0.18);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 26px rgba(0, 245, 212, 0.48), inset 0 2px 10px rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* Hangar card spotlight & mini turntable floor */
+.hangar-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.22s;
+}
+
+.hangar-card .hangar-svg {
+  position: relative;
+  z-index: 1;
+}
+
+.hangar-card .hangar-svg::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 76px;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.22), transparent 72%);
+  opacity: 0.75;
+  transition: opacity 0.2s;
+}
+
+.hangar-card .hangar-svg::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 124px;
+  height: 14px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 245, 212, 0.26), rgba(15, 23, 42, 0.6) 72%, transparent 100%);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.hangar-card:hover:not(.locked) {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 20px rgba(0, 245, 212, 0.22);
+}
+
+.hangar-card:hover:not(.locked) .hangar-svg::before {
+  opacity: 1;
+}
+
+.hangar-card:hover:not(.locked) .hangar-svg::after {
+  border-color: rgba(0, 245, 212, 0.65);
+  box-shadow: 0 0 14px rgba(0, 245, 212, 0.35);
+}
+
+.hangar-card.equipped .hangar-svg::after {
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 208, 0, 0.34), rgba(15, 23, 42, 0.6) 74%, transparent 100%);
+  border-color: rgba(255, 208, 0, 0.6);
+  box-shadow: 0 0 16px rgba(255, 208, 0, 0.32);
+}
+
+/* ============================================================================
+   2. GLOSSY LIGHT-SWEEP MICRO-SHIMMER (PRIMARY CTAs, HYPERCARS, BADGES)
+   ============================================================================ */
+.btn.big,
+.boost-big-btn,
+.quick-cta-primary,
+.quick-cta-random,
+.hangar-card.hyper-elite,
+.track-badge.next,
+.fact-new-pill,
+.stage-pill.next {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn.big::after,
+.boost-big-btn::after,
+.quick-cta-primary::after,
+.quick-cta-random::after,
+.hangar-card.hyper-elite::after,
+.track-badge.next::after,
+.fact-new-pill::after,
+.stage-pill.next::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -65%;
+  width: 44%;
+  height: 140%;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 32%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.08) 68%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  animation: fxGlossSweep 4.2s ease-in-out infinite;
+}
+
+.hangar-card.hyper-elite::after {
+  animation-duration: 5.4s;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 208, 0, 0.06) 35%,
+    rgba(255, 240, 180, 0.24) 50%,
+    rgba(0, 245, 212, 0.08) 65%,
+    transparent 100%
+  );
+}
+
+.track-badge.next::after,
+.fact-new-pill::after,
+.stage-pill.next::after {
+  animation-duration: 3.1s;
+}
+
+@keyframes fxGlossSweep {
+  0%, 62% {
+    left: -65%;
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    left: 135%;
+    opacity: 0;
+  }
+}
+
+/* ============================================================================
+   3. TACTILE ARCADE 3D ANSWER BUTTONS
+   ============================================================================ */
+.choice-btn {
+  background: linear-gradient(180deg, #244080 0%, #172b58 55%, #112044 100%);
+  border: 2px solid rgba(56, 189, 248, 0.42);
+  box-shadow:
+    0 6px 0 #071026,
+    0 10px 22px rgba(0, 0, 0, 0.36),
+    inset 0 2px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.1s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.choice-btn:hover:not(.disabled):not(.correct):not(.wrong) {
+  transform: translateY(-2px);
+  border-color: var(--cyan);
+  box-shadow:
+    0 8px 0 #071026,
+    0 12px 26px rgba(0, 245, 212, 0.26),
+    inset 0 2px 0 rgba(255, 255, 255, 0.26);
+}
+
+.choice-btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.choice-btn:active:not(.disabled) {
+  transform: translateY(4px) scale(0.985);
+  box-shadow:
+    0 2px 0 #071026,
+    0 4px 10px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.choice-btn.correct {
+  box-shadow:
+    0 6px 0 var(--green-dark),
+    0 0 28px rgba(34, 197, 94, 0.62),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  animation: fxAnswerPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.choice-btn.wrong {
+  box-shadow:
+    0 5px 0 var(--red-dark),
+    0 0 18px rgba(255, 59, 92, 0.45);
+  animation: fxGentleWiggle 0.38s ease-in-out;
+}
+
+.pit-opt {
+  box-shadow: 0 4px 0 #081126, inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.1s, border-color 0.15s;
+}
+
+.pit-opt:hover:not(.good):not(.bad) {
+  transform: translateY(-2px);
+  border-color: var(--cyan);
+}
+
+.pit-opt:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #081126;
+}
+
+.pit-opt.good {
+  animation: fxAnswerPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pit-opt.bad {
+  animation: fxGentleWiggle 0.35s ease-in-out;
+}
+
+@keyframes fxAnswerPop {
+  0%   { transform: scale(1); }
+  38%  { transform: scale(1.1) translateY(-3px); }
+  70%  { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fxGentleWiggle {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20%      { transform: translateX(-6px) rotate(-1.2deg); }
+  45%      { transform: translateX(6px) rotate(1.2deg); }
+  70%      { transform: translateX(-4px) rotate(-0.6deg); }
+  88%      { transform: translateX(3px) rotate(0.4deg); }
+}
+
+/* ============================================================================
+   4. QUICK-ACTION HERO DOCK (HOME LAUNCH BAR)
+   ============================================================================ */
+.quick-dock {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 18px;
+  background: rgba(6, 12, 28, 0.66);
+  border: 1.5px solid rgba(56, 189, 248, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+.quick-dock button,
+.quick-dock .btn {
+  margin: 0;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 0.98rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  letter-spacing: 0.25px;
+  transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s, filter 0.15s;
+}
+
+.quick-cta-primary {
+  border: none;
+  background: linear-gradient(180deg, #ffe24a 0%, #ffb703 65%, #f59e0b 100%);
+  color: #141414;
+  box-shadow:
+    0 5px 0 var(--gold-dark),
+    0 10px 26px rgba(255, 183, 3, 0.36),
+    inset 0 2px 0 rgba(255, 255, 255, 0.48);
+}
+
+.quick-cta-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--gold-dark), 0 14px 30px rgba(255, 208, 0, 0.46), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+.quick-cta-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--gold-dark);
+}
+
+.quick-cta-random {
+  border: 1.5px solid rgba(244, 63, 142, 0.55);
+  background: linear-gradient(135deg, #c084fc 0%, var(--pink) 52%, #fb923c 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 5px 0 var(--pink-dark),
+    0 10px 26px rgba(244, 63, 142, 0.36),
+    inset 0 2px 0 rgba(255, 255, 255, 0.34);
+}
+
+.quick-cta-random:hover {
+  filter: brightness(1.07);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--pink-dark), 0 14px 30px rgba(244, 63, 142, 0.48), inset 0 2px 0 rgba(255, 255, 255, 0.42);
+}
+
+.quick-cta-random:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--pink-dark);
+}
+
+/* ============================================================================
+   5. MYSTERY FACT DROP CARD & READ-ALOUD SPEAKER BUTTON
+   ============================================================================ */
+.mystery-fact-drop {
+  position: relative;
+  overflow: hidden;
+  margin: 12px 0;
+  padding: 13px 16px;
+  border-radius: 16px;
+  text-align: left;
+  color: #f8fafc;
+  background: linear-gradient(135deg, rgba(255, 208, 0, 0.14) 0%, rgba(168, 85, 247, 0.2) 52%, rgba(0, 245, 212, 0.15) 100%);
+  border: 1.5px solid rgba(255, 208, 0, 0.58);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.36),
+    0 0 22px rgba(255, 208, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  animation: fxMysteryDropIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mystery-fact-drop::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--pink), var(--cyan), var(--gold));
+  background-size: 200% 100%;
+  animation: fxRainbowSlide 3.4s linear infinite;
+}
+
+@keyframes fxMysteryDropIn {
+  0%   { opacity: 0; transform: translateY(10px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fxRainbowSlide {
+  from { background-position: 0% 50%; }
+  to   { background-position: 200% 50%; }
+}
+
+.speak-fact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(0, 245, 212, 0.52);
+  background: linear-gradient(135deg, rgba(0, 245, 212, 0.2), rgba(56, 189, 248, 0.2));
+  color: var(--cyan);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  transition: transform 0.1s, background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.speak-fact-btn:hover {
+  background: linear-gradient(135deg, rgba(0, 245, 212, 0.32), rgba(56, 189, 248, 0.32));
+  border-color: #ffffff;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 0 14px rgba(0, 245, 212, 0.38);
+}
+
+.speak-fact-btn:active {
+  transform: scale(0.94);
+}
+
+.speak-fact-btn.speaking {
+  background: linear-gradient(135deg, var(--cyan), var(--sky));
+  color: #041d26;
+  border-color: #ffffff;
+  animation: fxHintPulse 1.2s ease-in-out infinite;
+}
+
+/* ============================================================================
+   6. BIOME PILL, RIVAL INTRO BANNER, STAGE FLOW BAR & HINT PULSE
+   ============================================================================ */
+.biome-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #e0f2fe;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(168, 85, 247, 0.24));
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  white-space: nowrap;
+}
+
+.rival-intro-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+  padding: 9px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(45, 16, 56, 0.78));
+  border: 1.5px solid rgba(255, 59, 92, 0.42);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.rival-intro-banner strong {
+  color: var(--gold);
+}
+
+.stage-flow-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 7px 10px;
+  border-radius: 14px;
+  background: rgba(7, 15, 36, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.stage-flow-bar > span,
+.stage-flow-bar .stage-step,
+.stage-flow-bar .flow-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid transparent;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+
+.stage-flow-bar .active,
+.stage-flow-bar .current {
+  background: linear-gradient(135deg, var(--gold), var(--orange));
+  color: #111827;
+  border-color: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 208, 0, 0.42);
+}
+
+.stage-flow-bar .done,
+.stage-flow-bar .completed {
+  background: rgba(34, 197, 94, 0.2);
+  color: #86efac;
+  border-color: rgba(34, 197, 94, 0.45);
+}
+
+.stage-flow-bar .flow-arrow,
+.stage-flow-bar .stage-arrow {
+  background: transparent;
+  padding: 0 2px;
+  color: rgba(148, 163, 184, 0.55);
+}
+
+/* Gentle 7-second helper pulse on race hints */
+.hint-pulse {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(0, 245, 212, 0.16);
+  border: 1.5px solid var(--cyan);
+  color: #e0f2fe;
+  font-weight: 800;
+  animation: fxHintPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes fxHintPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 245, 212, 0.45), 0 0 12px rgba(0, 245, 212, 0.25);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 8px rgba(0, 245, 212, 0), 0 0 22px rgba(255, 208, 0, 0.45);
+  }
+}
+
+/* Upgraded canvas frame ambient glow */
+.canvas-frame {
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(0, 245, 212, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* ============================================================================
+   7. RESPONSIVE & ACCESSIBILITY (PREFERS-REDUCED-MOTION)
+   ============================================================================ */
+@media (max-width: 600px) {
+  .quick-dock {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .quick-dock button,
+  .quick-dock .btn {
+    min-height: 48px;
+    font-size: 0.94rem;
+  }
+
+  .rival-intro-banner {
+    font-size: 0.82rem;
+    padding: 8px 11px;
+  }
+
+  .biome-pill {
+    font-size: 0.74rem;
+    padding: 3px 9px;
+  }
+
+  .stage-flow-bar {
+    font-size: 0.72rem;
+    gap: 4px;
+    padding: 6px 8px;
+  }
+
+  .stage-flow-bar > span,
+  .stage-flow-bar .stage-step,
+  .stage-flow-bar .flow-step {
+    padding: 3px 7px;
+  }
+
+  .hero-vehicle-wrap::after {
+    width: 192px;
+    height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-vehicle-wrap::after,
+  .btn.big::after,
+  .boost-big-btn::after,
+  .quick-cta-primary::after,
+  .quick-cta-random::after,
+  .hangar-card.hyper-elite::after,
+  .track-badge.next::after,
+  .fact-new-pill::after,
+  .stage-pill.next::after,
+  .mystery-fact-drop,
+  .mystery-fact-drop::before,
+  .hint-pulse,
+  .speak-fact-btn.speaking,
+  .choice-btn.correct,
+  .choice-btn.wrong,
+  .pit-opt.good,
+  .pit-opt.bad {
+    animation: none !important;
+  }
+
+  .choice-btn,
+  .hangar-card,
+  .quick-dock button,
+  .speak-fact-btn {
+    transition: none !important;
+  }
+}
