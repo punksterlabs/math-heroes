@@ -276,11 +276,12 @@
   function renderPuzzlesHome() {
     const wrap = document.getElementById('zonesWrap');
     const puzProg = window.getPuzzleProgress();
+    const totalVeh = (window.VEHICLES_DB || []).length || 130;
     wrap.innerHTML = `
       <div class="zone-block">
         <div class="zone-header">
           <div class="zone-title">🧩 Category Math Puzzles — Cars & Aircrafts</div>
-          <div class="zone-pill">Earn ⭐ in every category to unlock 108 real machines!</div>
+          <div class="zone-pill">Earn ⭐ in every category to unlock ${totalVeh} real machines!</div>
         </div>
         <div class="stage-list" id="puzCatList"></div>
       </div>`;
@@ -351,6 +352,42 @@
     });
   }
 
+  let _puzLastFact = null;
+  let _mdLastFact = null;
+
+  function fetchModuleFact(vehId) {
+    if (!window.FactEngine) return null;
+    if (typeof window.FactEngine.getSurpriseFact === 'function') {
+      return window.FactEngine.getSurpriseFact({ vehId, excludeRecent: true });
+    }
+    return vehId ? window.FactEngine.nextFact(vehId, true) : window.FactEngine.nextRandomFact();
+  }
+
+  function renderModuleFactHtml(f, kind) {
+    if (!f) return '';
+    const badge = f.badge || (f.vehicle?.type === 'air' ? '✈️ Sky Trivia' : '🏎️ Pit Secret');
+    return `<div class="mystery-fact-drop" style="margin-top:8px;">
+      <div class="mystery-drop-head">
+        <span class="mystery-drop-kicker">🎁 FACT UNLOCKED!</span>
+        <div>
+          <span class="fact-badge-pill">${badge}</span>
+          <span class="fact-new-pill" style="margin-right:0;">${f.isBrandNew ? '✨ NEW!' : 'FACT ' + f.index + '/' + f.total}</span>
+        </div>
+      </div>
+      <div class="mystery-drop-text"><strong style="color:var(--gold);">${f.vehicle.name}:</strong> ${f.text}</div>
+      <div class="fact-actions-row">
+        <button type="button" class="speak-fact-btn" onclick="window.speakModuleFact('${kind}')">🔊 Listen</button>
+      </div>
+    </div>`;
+  }
+
+  window.speakModuleFact = function (kind) {
+    const f = kind === 'md' ? _mdLastFact : _puzLastFact;
+    if (!f || !window.speak) return;
+    if (window.sfxTap) window.sfxTap();
+    window.speak(`${f.vehicle ? f.vehicle.name + ': ' : ''}${f.text}`, { mood: 'fact' });
+  };
+
   function pickPuzzleAnswer(btn, val, p) {
     if (_puzLocked) return;
     _puzLocked = true;
@@ -358,14 +395,10 @@
       btn.classList.add('correct');
       _puzScore++;
       window.sfxCorrect();
-      const factObj = (p.vehicleId && window.FactEngine) ? window.FactEngine.nextFact(p.vehicleId, true) : null;
+      const factObj = p.vehicleId ? fetchModuleFact(p.vehicleId) : null;
+      _puzLastFact = factObj;
       if (window.renderTopbar) window.renderTopbar();
-      const factHtml = factObj
-        ? `<div class="fact-discovery-box" style="margin-top:8px;">
-            <span class="fact-new-pill">${factObj.isBrandNew ? '✨ NEW FACT!' : '💡 FACT ' + factObj.index + '/' + factObj.total}</span>
-            <strong>${factObj.vehicle.name}:</strong> ${factObj.text}
-          </div>`
-        : '';
+      const factHtml = renderModuleFactHtml(factObj, 'puz');
       document.getElementById('puzFeedback').innerHTML =
         `<div style="color:var(--green);">⚡ CRACKED IT! ${p.explain}</div>${factHtml}
          <div class="row" style="margin-top:8px;"><button class="btn cyan" style="padding:8px 18px;" onclick="window.nextCategoryPuzzle()">Next Puzzle →</button></div>`;
@@ -393,17 +426,29 @@
     window.saveExtraProgress();
     window.renderTopbar();
 
-    if (earned >= 1) { window.sfxFanfare(); window.burstConfetti(100); }
+    const catIdx = PUZZLE_CATEGORIES.findIndex(c => c.id === _puzCat.id);
+    const nextCat = PUZZLE_CATEGORIES[(catIdx + 1) % PUZZLE_CATEGORIES.length];
+    const victoryFact = fetchModuleFact(_puzCat.heroVehicle);
+    _puzLastFact = victoryFact;
+    window.renderTopbar();
+
+    if (earned >= 1) {
+      window.sfxFanfare();
+      if (window.sfxCrateOpen) window.sfxCrateOpen();
+      window.burstConfetti(100);
+    }
     document.getElementById('puzBody').innerHTML = `
       <div style="text-align:center; padding:12px;">
         <div style="width:190px; margin:0 auto;">${window.svgVehicleById(_puzCat.heroVehicle)}</div>
         <h3 style="font-size:1.6rem; color:var(--gold); margin:8px 0 4px;">${earned >= 1 ? '🏆 Puzzle Pack Complete!' : '🔧 Great Practice!'}</h3>
         <div style="font-size:2.4rem; letter-spacing:6px; margin:6px 0;">${'⭐'.repeat(earned)}${'☆'.repeat(3 - earned)}</div>
-        <div style="font-size:1.1rem; font-weight:800; margin-bottom:14px;">Score: ${_puzScore} / ${_puzList.length} • Stars added to Hangar unlocks!</div>
+        <div style="font-size:1.1rem; font-weight:800; margin-bottom:10px;">Score: ${_puzScore} / ${_puzList.length} • Stars added to Hangar unlocks!</div>
+        ${victoryFact ? `<div style="max-width:520px; margin:0 auto 14px;">${renderModuleFactHtml(victoryFact, 'puz')}</div>` : ''}
         <div class="row">
+          <button class="btn big green" onclick="window.startCategoryPuzzle('${nextCat.id}')">➡️ Next Pack: ${nextCat.title}</button>
           <button class="btn big" onclick="window.startCategoryPuzzle('${_puzCat.id}')">🔄 New Puzzle Set</button>
           <button class="btn cyan" onclick="window.openHangar()">🏁 Check Hangar Unlocks</button>
-          <button class="btn secondary" onclick="window.goHome()">← Back to Categories</button>
+          <button class="btn secondary" onclick="window.goHome()">🏠 Map</button>
         </div>
       </div>`;
   }
@@ -579,12 +624,8 @@
     } else {
       const partsStr = p.cells.map(c => c.val).join(' + ');
       const f = p.unlockedFact;
-      const factHtml = f
-        ? `<div class="fact-discovery-box" style="margin:10px 0;">
-            <span class="fact-new-pill">${f.isBrandNew ? '✨ NEW FACT DISCOVERED!' : '💡 FACT ' + f.index + '/' + f.total}</span>
-            <strong>${f.vehicle.name}:</strong> ${f.text}
-          </div>`
-        : '';
+      _mdLastFact = f;
+      const factHtml = f ? `<div style="margin:10px 0;">${renderModuleFactHtml(f, 'md')}</div>` : '';
       stepPanel = `
         <div class="trick-panel" style="border-color:var(--green); background:rgba(34,197,94,0.12);">
           <div style="font-size:1.65rem; font-weight:900; color:var(--green);">🚀 LAUNCHED! ${p.a} × ${p.b} = ${p.ans}!</div>
@@ -632,10 +673,12 @@
       btn.classList.add('correct');
       _mdProblem.sumSolved = true;
       if (_mdProblem.vehicle && window.FactEngine) {
-        _mdProblem.unlockedFact = window.FactEngine.nextFact(_mdProblem.vehicle.id, true);
+        _mdProblem.unlockedFact = fetchModuleFact(_mdProblem.vehicle.id);
+        _mdLastFact = _mdProblem.unlockedFact;
         if (window.renderTopbar) window.renderTopbar();
       }
       window.sfxFanfare();
+      if (window.sfxCrateOpen) window.sfxCrateOpen();
       window.burstConfetti(70);
       window.speak(`Awesome! ${_mdProblem.a} times ${_mdProblem.b} equals ${_mdProblem.ans}!`);
       setTimeout(renderMultiDigitLab, 450);
