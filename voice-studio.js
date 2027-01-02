@@ -18,8 +18,8 @@
       label: '🚀 Race Announcer',
       shortName: 'Race Announcer',
       tagline: 'Energetic & upbeat pit-lane hype!',
-      rate: 1.03,
-      pitch: 1.10,
+      rate: 1.01,
+      pitch: 1.04,
       sample: 'Welcome to the starting grid, Ace Pilot! The McMurtry Spéirling and Koenigsegg Jesko are revving at 500 km/h — let’s crush 8 × 7!'
     },
     captain: {
@@ -38,8 +38,8 @@
       label: '🤖 Turbo Bot',
       shortName: 'Turbo Bot',
       tagline: 'Playful, crisp robo-engineer',
-      rate: 1.02,
-      pitch: 1.18,
+      rate: 1.00,
+      pitch: 1.08,
       sample: 'Beep-boop! Turbo sensors locked! Bugatti Chiron Tourbillon hits 1,800 hp at 9,000 RPM. Ready for 144 ÷ 12?'
     }
   };
@@ -47,11 +47,11 @@
   const PERSONA_ORDER = ['announcer', 'captain', 'pitbot'];
 
   const MOODS = {
-    normal:    { rateMult: 1.00, pitchDelta:  0.00, pauseMs: 90 },
-    hype:      { rateMult: 1.06, pitchDelta:  0.08, pauseMs: 55 },
-    gentle:    { rateMult: 0.90, pitchDelta: -0.04, pauseMs: 130 },
-    fact:      { rateMult: 0.95, pitchDelta:  0.02, pauseMs: 110 },
-    countdown: { rateMult: 1.08, pitchDelta:  0.06, pauseMs: 40 }
+    normal:    { rateMult: 1.00, pitchDelta:  0.00, pauseMs: 110 },
+    hype:      { rateMult: 1.03, pitchDelta:  0.04, pauseMs: 70 },
+    gentle:    { rateMult: 0.92, pitchDelta: -0.02, pauseMs: 140 },
+    fact:      { rateMult: 0.96, pitchDelta:  0.00, pauseMs: 120 },
+    countdown: { rateMult: 1.06, pitchDelta:  0.02, pauseMs: 40 }
   };
 
   function clamp(val, min, max) {
@@ -352,7 +352,7 @@
   // 4. CHROME 15-SECOND CUTOFF FIX — NATURAL SENTENCE CHUNKING
   // --------------------------------------------------------------------------
   function splitIntoChunks(text, maxLen) {
-    const limit = maxLen || 140;
+    const limit = maxLen || 240;
     const clean = String(text || '').trim();
     if (!clean) return [];
     if (clean.length <= limit) return [clean];
@@ -427,18 +427,31 @@
   }
 
   // --------------------------------------------------------------------------
-  // 5. SEQUENTIAL SPEECH QUEUE WITH SAFE TIMEOUT FALLBACK
+  // 5. SEQUENTIAL SPEECH QUEUE WITH CHROMIUM ANTI-CLIPPING ENGINE
   // --------------------------------------------------------------------------
   let _speakToken = 0;
   let _queue = [];
   let _isSpeaking = false;
   let _activeTimer = null;
+  let _startDelayTimer = null;
+  let _keepAliveTimer = null;
   let _activeResolver = null;
+  let _cancelSettleUntil = 0;
+  // Hold strong references to active utterances so Chromium V8 GC never clips mid-sentence!
+  const _liveUtterances = new Set();
 
   function clearActiveTimer() {
     if (_activeTimer !== null) {
       clearTimeout(_activeTimer);
       _activeTimer = null;
+    }
+    if (_startDelayTimer !== null) {
+      clearTimeout(_startDelayTimer);
+      _startDelayTimer = null;
+    }
+    if (_keepAliveTimer !== null) {
+      clearInterval(_keepAliveTimer);
+      _keepAliveTimer = null;
     }
   }
 
@@ -464,10 +477,18 @@
       _activeResolver = null;
       try { fn(); } catch (_) {}
     }
+    _liveUtterances.clear();
 
     const synth = getSynth();
     if (synth && typeof synth.cancel === 'function') {
-      try { synth.cancel(); } catch (_) {}
+      try {
+        // Only invoke cancel() if speech is actually active/queued — avoids Chromium audio pipeline glitches
+        if (synth.speaking || synth.pending) {
+          synth.cancel();
+          // Give Windows/Chromium TTS 85ms to tear down before starting the next utterance cleanly
+          _cancelSettleUntil = Date.now() + 85;
+        }
+      } catch (_) {}
     }
   }
 
@@ -488,43 +509,79 @@
       }
 
       let settled = false;
+      let u = null;
       function done() {
         if (settled) return;
         settled = true;
         clearActiveTimer();
+        if (u) _liveUtterances.delete(u);
         if (_activeResolver === done) _activeResolver = null;
         resolve();
       }
       _activeResolver = done;
 
-      try {
-        const u = new Utter(chunkText);
-        u.rate = params.rate;
-        u.pitch = params.pitch;
-        u.volume = params.volume;
-        if (params.voice) {
-          u.voice = params.voice;
-          if (params.voice.lang) u.lang = params.voice.lang;
-        } else {
-          u.lang = 'en-US';
-        }
+      function launch() {
+        if (settled || token !== _speakToken) return done();
+        try {
+          u = new Utter(chunkText);
+          _liveUtterances.add(u);
+          u.rate = params.rate;
+          u.pitch = params.pitch;
+          u.volume = params.volume;
+          if (params.voice) {
+            u.voice = params.voice;
+            if (params.voice.lang) u.lang = params.voice.lang;
+          } else {
+            u.lang = 'en-US';
+          }
 
-        u.onend = done;
-        u.onerror = done;
+          const baseFallbackMs = typeof params.timeoutMs === 'number'
+            ? params.timeoutMs
+            : clamp(Math.round((chunkText.length * 145) / Math.max(0.5, params.rate) + 6500), 7500, 22000);
 
-        // Safe timeout fallback so Promises ALWAYS resolve even in headless browsers with no voices
-        const fallbackMs = typeof params.timeoutMs === 'number'
-          ? params.timeoutMs
-          : clamp(Math.round((chunkText.length * 95) / Math.max(0.5, params.rate) + 3200), 3500, 14500);
+          u.onstart = function () {
+            if (settled || token !== _speakToken) return;
+            // Reset fallback timer once audio actually begins so cloud-voice buffering never clips mid-sentence
+            if (_activeTimer !== null) clearTimeout(_activeTimer);
+            _activeTimer = setTimeout(done, baseFallbackMs);
+          };
+          u.onend = done;
+          u.onerror = done;
 
-        _activeTimer = setTimeout(function () {
-          // If speech stalled in headless/Chrome, resolve cleanly without blocking the game
+          // Initial safety fallback (covers headless environments where onstart/onend never fire)
+          _activeTimer = setTimeout(done, baseFallbackMs);
+
+          // Gentle Chrome keep-alive for long utterances (>10s) without interrupting speech
+          _keepAliveTimer = setInterval(function () {
+            if (settled || token !== _speakToken) {
+              clearInterval(_keepAliveTimer);
+              _keepAliveTimer = null;
+              return;
+            }
+            try {
+              if (synth.speaking && !synth.paused && typeof synth.resume === 'function') {
+                synth.resume();
+              }
+            } catch (_) {}
+          }, 9500);
+
+          if (synth.paused && typeof synth.resume === 'function') {
+            try { synth.resume(); } catch (_) {}
+          }
+          synth.speak(u);
+        } catch (_) {
           done();
-        }, fallbackMs);
+        }
+      }
 
-        synth.speak(u);
-      } catch (_) {
-        done();
+      const waitMs = _cancelSettleUntil - Date.now();
+      if (waitMs > 5) {
+        _startDelayTimer = setTimeout(function () {
+          _startDelayTimer = null;
+          launch();
+        }, waitMs);
+      } else {
+        launch();
       }
     });
   }
@@ -595,15 +652,25 @@
       ? options.pitch
       : persona.pitch + mood.pitchDelta;
 
+    const voice = selectedVoiceObj ? selectedVoiceObj.voice : null;
+    // Cloud/Neural voices distort or clip if pitch strays far from 1.0 — keep pitch silky smooth!
+    const isCloudOrNeural = !!(selectedVoiceObj && (!selectedVoiceObj.localService || selectedVoiceObj.isNatural));
+    const clampedPitch = isCloudOrNeural
+      ? clamp(Math.round(basePitch * 100) / 100, 0.96, 1.04)
+      : clamp(Math.round(basePitch * 100) / 100, 0.85, 1.15);
+    const clampedRate = isCloudOrNeural
+      ? clamp(Math.round(baseRate * 100) / 100, 0.85, 1.12)
+      : clamp(Math.round(baseRate * 100) / 100, 0.75, 1.25);
+
     const params = {
-      rate: clamp(Math.round(baseRate * 100) / 100, 0.5, 2.0),
-      pitch: clamp(Math.round(basePitch * 100) / 100, 0.5, 2.0),
+      rate: clampedRate,
+      pitch: clampedPitch,
       volume: typeof options.volume === 'number' ? clamp(options.volume, 0, 1) : 1.0,
-      voice: selectedVoiceObj ? selectedVoiceObj.voice : null,
+      voice: voice,
       timeoutMs: options.timeoutMs
     };
 
-    const chunks = splitIntoChunks(formatted, options.maxChunkLen || 140);
+    const chunks = splitIntoChunks(formatted, options.maxChunkLen || 240);
     if (!chunks.length) return Promise.resolve();
 
     const token = _speakToken;

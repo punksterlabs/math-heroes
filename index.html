@@ -2763,15 +2763,15 @@ function launchSurpriseMission() {
   if (mathMode === 'puzzles' && window.PUZZLE_CATEGORIES && window.PUZZLE_CATEGORIES.length) {
     const cat = window.PUZZLE_CATEGORIES[rand(0, window.PUZZLE_CATEGORIES.length - 1)];
     showFlowToast(`🎲 Surprise! ${newVeh.name} → ${cat.title}!`);
-    speak(`Surprise mission! Jump into your ${newVeh.name} for ${cat.title}!`, { mood: 'hype' });
     window.startCategoryPuzzle(cat.id);
+    speak(`Surprise mission! Jump into your ${newVeh.name} for ${cat.title}!`, { mood: 'hype' });
     return;
   }
   if (mathMode === 'multidigit' && window.MULTI_LEVELS && window.MULTI_LEVELS.length) {
     const lv = window.MULTI_LEVELS[rand(0, window.MULTI_LEVELS.length - 1)];
     showFlowToast(`🎲 Surprise! ${newVeh.name} → ${lv.title}!`);
-    speak(`Surprise mission! Launch your ${newVeh.name} into ${lv.title}!`, { mood: 'hype' });
     window.openMultiDigitLab(lv.id);
+    speak(`Surprise mission! Launch your ${newVeh.name} into ${lv.title}!`, { mood: 'hype' });
     return;
   }
   // Pick a fresh random unlocked table suited to their level (or surprise puzzle if bored)
@@ -2781,12 +2781,12 @@ function launchSurpriseMission() {
   const canRaceNow = getStageDone(t, 2) || getStageDone(t, 3) || ((activeProg()[t]?.stars || 0) >= 1);
   if (canRaceNow && Math.random() < 0.65) {
     showFlowToast(`🎲 Surprise Race! ${newVeh.name} → ${sym}${t} Supersonic Race!`);
-    speak(`Surprise race! Fire up the ${newVeh.name} for ${mathMode === 'div' ? 'divided by' : 'times'} ${t}!`, { mood: 'hype' });
     startStage4(t);
+    speak(`Surprise race! Fire up the ${newVeh.name} for ${mathMode === 'div' ? 'divided by' : 'times'} ${t}!`, { mood: 'hype' });
   } else {
     showFlowToast(`🎲 Surprise Mission! ${newVeh.name} → Mission ${sym}${t}!`);
-    speak(`Surprise mission! Take the ${newVeh.name} to ${mathMode === 'div' ? 'divided by' : 'times'} ${t}!`, { mood: 'hype' });
     openMissionHub(t);
+    speak(`Surprise mission! Take the ${newVeh.name} to ${mathMode === 'div' ? 'divided by' : 'times'} ${t}!`, { mood: 'hype' });
   }
 }
 
@@ -3774,7 +3774,8 @@ function launchRunwayRun(mode) {
   const t = currentTable;
   const isDiv = mathMode === 'div';
   const max = getTableMaxFactor(t);
-  const beatMs = 60000 / (mode === 'autopilot' ? 68 : _runwayBpm);
+  const autoBpm = t >= 11 ? 50 : 58;
+  const beatMs = 60000 / (mode === 'autopilot' ? autoBpm : _runwayBpm);
   const canvasW = 760;
   const hitX = 195;
   const pxPerSec = 260 * (beatMs < 700 ? 1.25 : 1);
@@ -4788,10 +4789,10 @@ function showReward(isNew, topSpeedOverride = '') {
   showSection('reward');
   if (isNew) {
     sfxFanfare();
-    sfxCrateOpen();
-    sfxRev(veh);
     burstConfetti(180);
-    speak(`Incredible racing ${heroName || 'champion'}! You unlocked the ${veh.name}!`, { mood: 'hype' });
+    setTimeout(() => {
+      speak(`Incredible racing ${heroName || 'champion'}! You unlocked the ${veh.name}!`, { mood: 'hype' });
+    }, 320);
   } else {
     sfxCorrect();
     burstConfetti(50);
