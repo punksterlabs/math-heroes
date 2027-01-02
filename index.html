@@ -1043,6 +1043,260 @@
     100% { transform: translateY(108vh) rotate(720deg); opacity: 0.65; }
   }
 
+  /* === KID-DELIGHT QUICK PLAY DOCK, FLOW BAR, BIOMES & MYSTERY FACTS === */
+  .quick-dock {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 0.92fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .quick-dock .btn {
+    margin: 0;
+    flex-direction: column;
+    gap: 2px;
+    padding: 13px 14px;
+    text-align: center;
+    line-height: 1.15;
+    width: 100%;
+  }
+  .quick-btn-main {
+    font-size: 1.04rem;
+    font-weight: 900;
+    display: block;
+  }
+  .quick-btn-sub {
+    font-size: 0.74rem;
+    font-weight: 700;
+    opacity: 0.86;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .quick-cta-primary {
+    background: linear-gradient(180deg, #ffe55c 0%, #ffb703 100%);
+    color: #141414;
+    box-shadow: 0 4px 0 var(--gold-dark), 0 8px 24px rgba(255, 183, 3, 0.34);
+  }
+  .quick-cta-random {
+    background: linear-gradient(180deg, #d946ef 0%, #7c3aed 100%);
+    color: #fff;
+    box-shadow: 0 4px 0 #4c1d95, 0 8px 24px rgba(168, 85, 247, 0.34);
+  }
+  .quick-cta-random:active { box-shadow: 0 1px 0 #4c1d95; }
+  .quick-cta-ride {
+    background: linear-gradient(180deg, #38f9df 0%, #0284c7 100%);
+    color: #031d29;
+    box-shadow: 0 4px 0 #075985, 0 8px 22px rgba(6, 182, 212, 0.3);
+  }
+  .quick-cta-ride:active { box-shadow: 0 1px 0 #075985; }
+
+  .fact-badge-pill {
+    display: inline-block;
+    background: rgba(168, 85, 247, 0.28);
+    border: 1px solid rgba(192, 132, 252, 0.55);
+    color: #f3e8ff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-right: 6px;
+    letter-spacing: 0.4px;
+    vertical-align: middle;
+  }
+  .fact-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .speak-fact-btn {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(0, 245, 212, 0.22));
+    border: 1.5px solid rgba(0, 245, 212, 0.55);
+    color: #e0f2fe;
+    border-radius: 10px;
+    padding: 5px 11px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.1s, background 0.15s, box-shadow 0.15s;
+  }
+  .speak-fact-btn:hover {
+    background: rgba(0, 245, 212, 0.32);
+    box-shadow: 0 0 12px rgba(0, 245, 212, 0.3);
+  }
+  .speak-fact-btn:active { transform: scale(0.95); }
+  .speak-fact-btn.mini {
+    padding: 4px 8px;
+    font-size: 0.72rem;
+  }
+
+  .stage-flow-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    background: rgba(8, 15, 34, 0.78);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 14px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+  .flow-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.15s, border-color 0.15s;
+  }
+  .flow-step:hover { border-color: rgba(56, 189, 248, 0.5); color: #fff; }
+  .flow-step.done {
+    color: #bbf7d0;
+    background: rgba(34, 197, 94, 0.18);
+    border-color: rgba(34, 197, 94, 0.45);
+  }
+  .flow-step.active {
+    color: #111;
+    background: linear-gradient(135deg, var(--gold), #fbbf24);
+    border-color: #fff;
+    box-shadow: 0 0 14px rgba(255, 208, 0, 0.35);
+    transform: scale(1.04);
+  }
+  .flow-arrow {
+    color: rgba(148, 163, 184, 0.55);
+    font-weight: 900;
+    font-size: 0.8rem;
+  }
+
+  .biome-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #e0f2fe;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(168, 85, 247, 0.25));
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    white-space: nowrap;
+  }
+  .rival-intro-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, rgba(15, 23, 52, 0.92), rgba(45, 16, 62, 0.86));
+    border: 1.5px solid rgba(255, 59, 92, 0.4);
+    border-radius: 16px;
+    padding: 9px 14px;
+    margin-bottom: 10px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #f8fafc;
+  }
+  .rival-intro-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .rival-tag {
+    background: rgba(255, 59, 92, 0.24);
+    border: 1px solid rgba(255, 59, 92, 0.55);
+    color: #fda4af;
+    font-size: 0.7rem;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 99px;
+    letter-spacing: 0.6px;
+  }
+
+  .hint-pulse {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    border-radius: 99px;
+    background: rgba(0, 245, 212, 0.16);
+    border: 1.5px solid rgba(0, 245, 212, 0.68);
+    color: #ccfbf1 !important;
+    font-weight: 800;
+    animation: hintGlowPulse 1.4s ease-in-out infinite;
+  }
+  @keyframes hintGlowPulse {
+    0%, 100% { box-shadow: 0 0 6px rgba(0, 245, 212, 0.25); transform: scale(1); }
+    50% { box-shadow: 0 0 20px rgba(255, 208, 0, 0.55); transform: scale(1.03); }
+  }
+
+  .mystery-fact-drop {
+    background: linear-gradient(135deg, rgba(30, 27, 75, 0.94), rgba(14, 48, 86, 0.94));
+    border: 2px solid rgba(255, 208, 0, 0.65);
+    border-radius: 18px;
+    padding: 13px 16px;
+    text-align: left;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), 0 0 20px rgba(255, 208, 0, 0.18);
+    animation: mysteryPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes mysteryPop {
+    0% { opacity: 0; transform: translateY(10px) scale(0.92); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .mystery-drop-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .mystery-drop-kicker {
+    font-size: 0.74rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .mystery-drop-text {
+    font-size: 0.93rem;
+    line-height: 1.44;
+    color: #f1f5f9;
+  }
+
+  .flow-toast {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2500;
+    background: linear-gradient(135deg, #1e1b4b, #0e7490);
+    border: 2px solid var(--gold);
+    border-radius: 99px;
+    padding: 9px 18px;
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.92rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    animation: mysteryPop 0.3s ease-out;
+    pointer-events: none;
+    max-width: 92vw;
+    text-align: center;
+  }
+
   /* === PRINT === */
   @media print {
     @page { margin: 0.5in; }
@@ -1069,8 +1323,13 @@
     .array-cell { width: 22px; height: 22px; font-size: 0.72rem; }
     .array-rows-wrap.compact .array-cell { width: 13px; height: 17px; font-size: 0.5rem; }
     .mode-btn { padding: 8px 12px; font-size: 0.86rem; }
+    .quick-dock { grid-template-columns: 1fr 1fr; }
+    .quick-dock .quick-cta-primary { grid-column: 1 / -1; }
+    .stage-flow-bar { gap: 4px; padding: 6px 8px; }
+    .flow-step { padding: 4px 8px; font-size: 0.72rem; }
   }
 </style>
+<link rel="stylesheet" href="graphics-fx.css">
 </head>
 <body>
 <div class="app">
@@ -1085,8 +1344,8 @@
       </div>
     </div>
     <div class="hud-actions">
-      <button class="icon-btn accent" onclick="openHangar()" id="hangarBtn">🏁 Hangar <span id="hangarCount">6/108</span></button>
-      <button class="icon-btn" onclick="openFactVault()" id="factVaultBtn" title="Car & Aircraft Fact Vault">🧠 <span id="factCount">0/450</span></button>
+      <button class="icon-btn accent" onclick="openHangar()" id="hangarBtn">🏁 Hangar <span id="hangarCount">6/130</span></button>
+      <button class="icon-btn" onclick="openFactVault()" id="factVaultBtn" title="Car & Aircraft Fact Vault">🧠 <span id="factCount">0/600</span></button>
       <button class="icon-btn" onclick="toggleSfx()" id="sfxToggleBtn" title="Toggle Sound FX">🔊</button>
       <button class="icon-btn" onclick="toggleVoice()" id="voiceToggleBtn" title="Toggle Voice">🗣️</button>
       <button class="icon-btn" onclick="openSettings()" title="Parent & Settings">⚙️</button>
@@ -1099,7 +1358,7 @@
       <div class="hero-top">
         <div>
           <h1 class="brand-title">⚡ TURBO & SKY MATH ACADEMY</h1>
-          <p class="brand-sub" id="heroSubText">Master tables ×1 to ×20 & division ÷1 to ÷20 to unlock 24 supersonic machines!</p>
+          <p class="brand-sub" id="heroSubText">Master tables ×1 to ×20 & division ÷1 to ÷20 to unlock real supersonic machines!</p>
         </div>
         <div class="mode-switch" role="tablist" aria-label="Math Mode" style="flex-wrap:wrap;">
           <button class="mode-btn active-mul" id="modeBtnMul" onclick="setMathMode('mul')">✖️ TABLES 1–20</button>
@@ -1116,16 +1375,29 @@
           <div class="vehicle-name-big" id="homeVehicleName">Nitro GT</div>
           <div class="vehicle-stats-mini">
             <span>Top Speed: <strong id="homeVehicleSpeed">306 km/h</strong></span>
-            <span>Garage: <strong id="homeGarageStat">6 / 108</strong></span>
+            <span>Garage: <strong id="homeGarageStat">6 / 130</strong></span>
           </div>
-          <div id="homeVehicleFact" class="fact-discovery-box" style="margin:8px 0; cursor:pointer;" onclick="dealHomeVehicleFact(true)" title="Tap for a new fact!"></div>
+          <div id="homeVehicleFact" class="fact-discovery-box" style="margin:8px 0;"></div>
           <div class="hero-cta-row">
-            <button class="btn big" id="nextMissionCta" onclick="launchRecommendedMission()">🚀 Start Next Mission</button>
             <button class="btn secondary" onclick="openHangar()">🔧 Switch Car / Jet</button>
             <button class="btn" style="padding:11px 14px; font-size:0.86rem; background:linear-gradient(180deg,#c084fc,#7c3aed); color:#fff; box-shadow:0 4px 0 #4c1d95;" onclick="openHypercarVault()">👑 20 Hypercars</button>
-            <button class="btn cyan" style="padding:11px 14px; font-size:0.88rem;" onclick="dealHomeVehicleFact(true)">💡 New Fact!</button>
           </div>
         </div>
+      </div>
+
+      <div class="quick-dock" id="quickPlayDock">
+        <button class="btn big quick-cta-primary" id="nextMissionCta" onclick="launchRecommendedMission()">
+          <span class="quick-btn-main" id="nextMissionMain">🚀 Next Adventure</span>
+          <span class="quick-btn-sub" id="nextMissionSub">Mission ×2 • Double it!</span>
+        </button>
+        <button class="btn big quick-cta-random" id="surpriseMissionBtn" onclick="launchSurpriseMission()">
+          <span class="quick-btn-main">🎲 Surprise Mission!</span>
+          <span class="quick-btn-sub">Random Ride + Challenge</span>
+        </button>
+        <button class="btn big cyan quick-cta-ride" id="randomRideBtn" onclick="swapRandomRide()">
+          <span class="quick-btn-main">🔀 Random Ride</span>
+          <span class="quick-btn-sub" id="randomRideSub">1-Tap Car / Jet Swap</span>
+        </button>
       </div>
     </div>
 
@@ -1201,6 +1473,7 @@
       <h2 class="section-title" id="s1Title">1. Hangar Build</h2>
       <button class="btn secondary" onclick="openMissionHub(currentTable)">← Mission Hub</button>
     </div>
+    <div class="stage-flow-bar" id="s1FlowBar"></div>
     <div class="tabs-bar">
       <button class="tab-btn active" id="s1TabA" onclick="switchS1Tab('groups')">Part A: Vehicle Groups</button>
       <button class="tab-btn" id="s1TabB" onclick="switchS1Tab('array')">Part B: Squadron Builder</button>
@@ -1219,6 +1492,7 @@
       <h2 class="section-title" id="s2Title">2. Secret Mechanic's Trick</h2>
       <button class="btn secondary" onclick="openMissionHub(currentTable)">← Mission Hub</button>
     </div>
+    <div class="stage-flow-bar" id="s2FlowBar"></div>
     <div class="card" id="s2Body"></div>
     <div class="row">
       <button class="btn secondary" onclick="openMissionHub(currentTable)">← Mission Hub</button>
@@ -1232,7 +1506,12 @@
       <h2 class="section-title" id="s3Title">3. Turbo Boost Runway</h2>
       <button class="btn secondary" onclick="openMissionHub(currentTable)">← Mission Hub</button>
     </div>
+    <div class="stage-flow-bar" id="s3FlowBar"></div>
     <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+        <span class="biome-pill" id="s3BiomePill">🌃 Neon Tokyo Expressway</span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">Tap Nitro Boost or press Space on the beat!</span>
+      </div>
       <div class="canvas-frame">
         <canvas id="runwayCanvas" width="760" height="220"></canvas>
         <div class="canvas-overlay-hud">
@@ -1277,6 +1556,8 @@
         <button class="btn secondary" style="padding:8px 14px; font-size:0.88rem;" onclick="exitRace()">← Exit</button>
       </div>
     </div>
+    <div class="stage-flow-bar" id="s4FlowBar"></div>
+    <div class="rival-intro-banner" id="raceRivalBanner"></div>
 
     <div class="canvas-frame">
       <canvas id="raceCanvas" width="760" height="220"></canvas>
@@ -1299,6 +1580,7 @@
       <div class="choices-grid" id="choicesGrid"></div>
       <div class="race-feedback" id="raceFeedback"></div>
     </div>
+    <div id="raceMysteryDrop"></div>
   </section>
 
   <!-- ====== RACE RESULTS / PODIUM ====== -->
@@ -1314,9 +1596,10 @@
       </div>
       <div id="resUnlockTease" style="margin:12px 0;"></div>
       <div class="row">
-        <button class="btn big" id="resAgainBtn" onclick="raceAgain()">🏁 Race Again</button>
+        <button class="btn big green" id="resNextBtn" onclick="launchNextMissionAfterRace()">➡️ Next Mission</button>
+        <button class="btn big" id="resAgainBtn" onclick="raceAgain()">🔁 Race Again</button>
         <button class="btn cyan" id="resCardBtn" onclick="showReward(false)">🏆 View Pilot Card</button>
-        <button class="btn secondary" onclick="goHome()">World Map</button>
+        <button class="btn secondary" onclick="goHome()">🏠 Map</button>
       </div>
     </div>
   </section>
@@ -1341,13 +1624,16 @@
       </div>
     </div>
 
+    <div id="rewardMysteryFact" style="max-width:520px; margin:12px auto;"></div>
+
     <div class="row">
       <button class="btn big green" id="equipUnlockedBtn" onclick="equipRewardVehicle()">🚀 Drive / Fly This Machine!</button>
     </div>
     <div class="row">
-      <button class="btn" id="rewardNextBtn" onclick="afterRewardNext()">Next Mission →</button>
+      <button class="btn big" id="rewardNextBtn" onclick="afterRewardNext()">➡️ Next Mission</button>
+      <button class="btn secondary" onclick="raceAgain()">🔁 Race Again</button>
       <button class="btn secondary" onclick="window.print()">🖨️ Print License</button>
-      <button class="btn secondary" onclick="goHome()">World Map</button>
+      <button class="btn secondary" onclick="goHome()">🏠 Map</button>
     </div>
   </section>
 
@@ -1355,7 +1641,7 @@
 
 <!-- ====== SETTINGS MODAL ====== -->
 <div class="modal-backdrop hidden" id="settingsModal" onclick="if(event.target===this) closeSettings()">
-  <div class="modal-box">
+  <div class="modal-box" style="max-height:90vh; overflow-y:auto;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h3 style="margin:0; color:var(--gold); font-size:1.25rem;">⚙️ Cockpit & Parent Settings</h3>
       <button class="icon-btn" onclick="closeSettings()">✕</button>
@@ -1380,10 +1666,12 @@
     <div class="setting-row">
       <div>
         <div style="font-weight:800;">🗣️ Voice Coach Narration</div>
-        <div style="font-size:0.8rem; color:var(--muted);">Reads skip-counting & hints aloud</div>
+        <div style="font-size:0.8rem; color:var(--muted);">Reads skip-counting, facts & hints aloud</div>
       </div>
       <button class="toggle-switch" id="setVoice" onclick="toggleSetting('voice')"></button>
     </div>
+
+    <div id="voiceStudioSettings"></div>
 
     <div class="setting-row" style="border-bottom:none;">
       <div>
@@ -1402,19 +1690,20 @@
 
   <div id="confetti" class="confetti"></div>
 
-<!-- ====== FACT VAULT MODAL (450+ NON-REPEATING FACTS) ====== -->
+<!-- ====== FACT VAULT MODAL (NON-REPEATING RANDOM FACTS) ====== -->
 <div class="modal-backdrop hidden" id="factVaultModal" onclick="if(event.target===this) closeFactVault()">
-  <div class="modal-box" style="max-width:540px;">
+  <div class="modal-box" style="max-width:540px; max-height:90vh; overflow-y:auto;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h3 style="margin:0; color:var(--cyan); font-size:1.25rem;">🧠 Car & Aircraft Fact Vault</h3>
       <button class="icon-btn" onclick="closeFactVault()">✕</button>
     </div>
     <div style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;" id="vaultProgressText">
-      Discover brand-new real-world engineering facts every time you race, solve puzzles, or tap below!
+      Discover brand-new real-world engineering facts every time you race, solve puzzles, or spin Roulette below!
     </div>
     <div id="vaultSpotlight" class="card" style="padding:14px; margin-bottom:10px; text-align:center;"></div>
     <div class="row" style="margin:6px 0 10px;">
-      <button class="btn big cyan" onclick="dealVaultFact(true)">🎲 Deal a Brand-New Fact!</button>
+      <button class="btn big quick-cta-random" id="vaultRouletteBtn" onclick="spinFactRoulette()">🎲 Random Fact Roulette</button>
+      <button class="icon-btn" id="vaultAutoReadBtn" onclick="toggleVaultAutoRead()" title="Read new Roulette facts aloud automatically">🗣️ Auto-Read: OFF</button>
       <button class="btn secondary" onclick="closeFactVault()">Done</button>
     </div>
     <div style="font-size:0.78rem; font-weight:800; color:var(--gold); letter-spacing:1px;">RECENTLY DISCOVERED FACTS:</div>
@@ -1423,10 +1712,13 @@
 </div>
 
 <script src="vehicles-db.js"></script>
+<script src="facts-boost.js"></script>
+<script src="voice-studio.js"></script>
+<script src="graphics-fx.js"></script>
 <script src="puzzles-multidigit.js"></script>
 <script>
 // ============================================================================
-// 1. 108 REAL-WORLD CARS & AIRCRAFTS REGISTRY (LOADED FROM vehicles-db.js)
+// 1. REAL-WORLD CARS & AIRCRAFTS REGISTRY (LOADED FROM vehicles-db.js)
 // ============================================================================
 const VEHICLES = window.VEHICLES_DB;
 function svgVehicle(id) { return window.svgVehicleById(id); }
@@ -1624,15 +1916,42 @@ function tone(freq, dur = 0.14, type = 'sine', vol = 0.2, when = 0) {
   osc.connect(g).connect(ctx.destination);
   osc.start(t); osc.stop(t + dur + 0.02);
 }
-function sfxTap() { tone(880, 0.045, 'sine', 0.1); }
-function sfxReveal() { tone(523, 0.08, 'triangle', 0.18); tone(784, 0.12, 'triangle', 0.2, 0.07); }
-function sfxCorrect() {
+function sfxTap() {
+  if (!settings.sfx) return;
+  if (window.VoiceStudio?.sfx?.tap) { window.VoiceStudio.sfx.tap(); return; }
+  tone(880, 0.045, 'sine', 0.1);
+}
+function sfxReveal() {
+  if (!settings.sfx) return;
+  if (window.VoiceStudio?.sfx?.reveal) { window.VoiceStudio.sfx.reveal(); return; }
+  if (window.VoiceStudio?.sfx?.crateOpen) { window.VoiceStudio.sfx.crateOpen(); return; }
+  tone(523, 0.08, 'triangle', 0.18); tone(784, 0.12, 'triangle', 0.2, 0.07);
+}
+function sfxCrateOpen() {
+  if (!settings.sfx) return;
+  if (window.VoiceStudio?.sfx?.crateOpen) { window.VoiceStudio.sfx.crateOpen(); return; }
+  [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, 0.14, 'triangle', 0.18, i * 0.055));
+}
+function sfxWhoosh() {
+  if (!settings.sfx) return;
+  if (window.VoiceStudio?.sfx?.whoosh) { window.VoiceStudio.sfx.whoosh(); return; }
+  tone(260, 0.08, 'sine', 0.12); tone(540, 0.12, 'sine', 0.14, 0.05);
+}
+function sfxCountdown(step = 0) {
+  if (!settings.sfx) return;
+  if (window.VoiceStudio?.sfx?.countdown) { window.VoiceStudio.sfx.countdown(step); return; }
+  tone(step >= 3 ? 1175 : 880, 0.06, 'sine', 0.14);
+}
+function sfxCorrect(streak = 1) {
+  if (!settings.sfx) return;
+  if (window.VoiceStudio?.sfx?.correct) { window.VoiceStudio.sfx.correct(streak); return; }
   tone(523, 0.09, 'triangle', 0.2);
   tone(659, 0.09, 'triangle', 0.22, 0.08);
   tone(880, 0.2, 'triangle', 0.24, 0.16);
 }
 function sfxWrong() {
   if (!settings.sfx) return;
+  if (window.VoiceStudio?.sfx?.wrong) { window.VoiceStudio.sfx.wrong(); return; }
   const ctx = getAC(); if (!ctx) return;
   const t = ctx.currentTime;
   const osc = ctx.createOscillator(), g = ctx.createGain();
@@ -1644,8 +1963,17 @@ function sfxWrong() {
   osc.connect(g).connect(ctx.destination);
   osc.start(t); osc.stop(t + 0.3);
 }
-function sfxRev(isAir = false) {
+function sfxRev(vehOrIsAir = false) {
   if (!settings.sfx) return;
+  const active = getActiveVehicle();
+  const vehObj = (vehOrIsAir && typeof vehOrIsAir === 'object') ? vehOrIsAir : null;
+  if (window.VoiceStudio?.sfx?.rev) {
+    if (vehObj) window.VoiceStudio.sfx.rev(vehObj);
+    else if (typeof vehOrIsAir === 'boolean' && active && (active.type === 'air') === vehOrIsAir) window.VoiceStudio.sfx.rev(active);
+    else window.VoiceStudio.sfx.rev(vehOrIsAir);
+    return;
+  }
+  const isAir = vehObj ? (vehObj.type === 'air') : !!vehOrIsAir;
   const ctx = getAC(); if (!ctx) return;
   const t = ctx.currentTime;
   if (isAir) {
@@ -1693,6 +2021,7 @@ function sfxRev(isAir = false) {
 }
 function sfxSonicBoom() {
   if (!settings.sfx) return;
+  if (window.VoiceStudio?.sfx?.sonicBoom) { window.VoiceStudio.sfx.sonicBoom(); return; }
   const ctx = getAC(); if (!ctx) return;
   const t = ctx.currentTime;
   const osc = ctx.createOscillator(), g = ctx.createGain();
@@ -1706,18 +2035,22 @@ function sfxSonicBoom() {
   tone(1046, 0.16, 'triangle', 0.15, 0.05);
 }
 function sfxFanfare() {
+  if (!settings.sfx) return;
+  if (window.VoiceStudio?.sfx?.fanfare) { window.VoiceStudio.sfx.fanfare(); return; }
   const notes = [523, 659, 784, 1047, 784, 1047, 1319];
   notes.forEach((n, i) => tone(n, 0.24, 'triangle', 0.24, i * 0.13));
 }
 const PENTATONIC = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3, 784.0, 880.0, 1046.5, 1174.7, 1318.5];
 function sfxBoostGate(i) {
+  if (!settings.sfx) return;
+  if (window.VoiceStudio?.sfx?.boost) { window.VoiceStudio.sfx.boost(i); return; }
   const f = PENTATONIC[Math.min(i, PENTATONIC.length - 1)];
   tone(f, 0.26, 'triangle', 0.24);
   tone(f * 1.5, 0.14, 'sine', 0.1, 0.04);
   tone(90, 0.07, 'sine', 0.25);
 }
 
-// Voice Coach (SpeechSynthesis)
+// Voice Coach (VoiceStudio with Web SpeechSynthesis fallback)
 let _voice = null;
 function refreshVoice() {
   if (!window.speechSynthesis) return;
@@ -1735,7 +2068,11 @@ if (window.speechSynthesis) {
   refreshVoice();
 }
 function speak(text, opts = {}) {
-  if (!settings.voice || !window.speechSynthesis) return Promise.resolve();
+  if (!settings.voice) return Promise.resolve();
+  if (window.VoiceStudio && typeof window.VoiceStudio.speak === 'function') {
+    return window.VoiceStudio.speak(text, opts);
+  }
+  if (!window.speechSynthesis) return Promise.resolve();
   return new Promise(resolve => {
     try {
       window.speechSynthesis.cancel();
@@ -1754,7 +2091,18 @@ function speak(text, opts = {}) {
   });
 }
 function speakStop() {
+  if (window.VoiceStudio && typeof window.VoiceStudio.stop === 'function') {
+    window.VoiceStudio.stop();
+    return;
+  }
   if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch {} }
+}
+function getCoachPraise(type, fallbackArr) {
+  if (window.VoiceStudio && typeof window.VoiceStudio.getPraise === 'function') {
+    return window.VoiceStudio.getPraise(type);
+  }
+  const arr = fallbackArr || RACE_PRAISE;
+  return arr[rand(0, arr.length - 1)];
 }
 
 // ============================================================================
@@ -1769,6 +2117,7 @@ let settings = Object.assign(
   { sfx: true, voice: true, freeUnlock: false, raceHint: true, selectedVehicle: 'car_mcmurtry', mathMode: 'mul' },
   loadJSON('mathHeroesTurboSettings', {})
 );
+window.settings = settings;
 if (settings.selectedVehicle === 'starter_car') settings.selectedVehicle = 'car_mcmurtry';
 if (settings.selectedVehicle === 'starter_jet') settings.selectedVehicle = 'air_f22';
 
@@ -1915,21 +2264,220 @@ function renderTopbar() {
   document.getElementById('voiceToggleBtn').classList.toggle('muted', !settings.voice);
 }
 
+// ============================================================================
+// 4B. RANDOM FACTS, SPEAKABLE DROPS, BIOMES & MISSION FLOW HELPERS
+// ============================================================================
+let _currentHomeFact = null;
+let _currentVaultFact = null;
+let _currentResultFact = null;
+let _currentRewardFact = null;
+let _currentRaceDropFact = null;
+let _vaultAutoRead = false;
+const _hangarShownFact = {};
+
+const FALLBACK_CAR_BIOMES = [
+  { id: 'tokyo', name: 'Neon Tokyo Expressway', icon: '🌃' },
+  { id: 'monaco', name: 'Golden Riviera Coast', icon: '🌅' },
+  { id: 'alpine', name: 'Alpine Mountain Pass', icon: '🏔️' },
+  { id: 'saltflats', name: 'Bonneville Salt Flats', icon: '🏜️' }
+];
+const FALLBACK_AIR_BIOMES = [
+  { id: 'sunset', name: 'Golden Cloud Canyon', icon: '🌤️' },
+  { id: 'stratosphere', name: 'Edge of Space Mach Sky', icon: '🌌' },
+  { id: 'carrier', name: 'Ocean Dawn Patrol', icon: '🌊' }
+];
+
+function pickActiveBiome(isAir) {
+  if (window.GraphicsFX && typeof window.GraphicsFX.pickBiome === 'function') {
+    const b = window.GraphicsFX.pickBiome(!!isAir);
+    if (b && b.name) return b;
+  }
+  const pool = isAir ? FALLBACK_AIR_BIOMES : FALLBACK_CAR_BIOMES;
+  return pool[rand(0, pool.length - 1)];
+}
+
+function fetchSurpriseFact(opts = {}) {
+  if (!window.FactEngine) return null;
+  if (typeof window.FactEngine.getSurpriseFact === 'function') {
+    return window.FactEngine.getSurpriseFact(Object.assign({ excludeRecent: true }, opts));
+  }
+  if (opts.vehId) {
+    // True-random pick among vehicle's facts when standalone
+    const v = VEHICLES.find(x => x.id === opts.vehId);
+    if (v && v.facts && v.facts.length > 1) {
+      const f = window.FactEngine.nextFact(opts.vehId, true);
+      return f;
+    }
+    return window.FactEngine.nextFact(opts.vehId, true);
+  }
+  if (opts.type === 'car' || opts.type === 'air' || opts.type === 'hyper') {
+    const ids = VEHICLES.filter(v =>
+      opts.type === 'hyper' ? v.isHyperElite : v.type === opts.type
+    ).map(v => v.id);
+    return window.FactEngine.nextRandomFact(ids);
+  }
+  return window.FactEngine.nextRandomFact();
+}
+
+function getFactBadgeText(f) {
+  if (!f) return '🏎️ Pit Secret';
+  if (f.badge) return f.badge;
+  if (f.vehicle?.isHyperElite) return '🏆 Hypercar Secret';
+  if (f.vehicle?.type === 'air') return '✈️ Sky Trivia';
+  return '🏎️ Pit Secret';
+}
+
+function speakFactObject(f) {
+  if (!f) return;
+  sfxTap();
+  const intro = window.VoiceStudio?.getPraise ? '' : '';
+  const name = f.vehicle ? `${f.vehicle.name}: ` : '';
+  speak(`${intro}${name}${f.text}`, { mood: 'fact' });
+}
+
+function getNextTableInOrder(fromTable) {
+  const idx = TABLE_ORDER.indexOf(fromTable);
+  if (idx >= 0 && idx < TABLE_ORDER.length - 1) {
+    const candidate = TABLE_ORDER[idx + 1];
+    if (isTableUnlocked(candidate)) return candidate;
+  }
+  return getRecommendedTable();
+}
+
+function showFlowToast(msg) {
+  document.querySelectorAll('.flow-toast').forEach(el => el.remove());
+  const el = document.createElement('div');
+  el.className = 'flow-toast';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => { el.remove(); }, 2800);
+}
+
+function renderStageFlowBar(containerId, activeStage) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  if (bossMode || multiDigitRaceLevel || typeof currentTable !== 'number') {
+    el.classList.add('hidden');
+    el.innerHTML = '';
+    return;
+  }
+  el.classList.remove('hidden');
+  const steps = [
+    { num: 1, label: '1 Build', fn: () => startStage1(currentTable) },
+    { num: 2, label: '2 Secret', fn: () => startStage2(currentTable) },
+    { num: 3, label: '3 Runway', fn: () => startStage3(currentTable) },
+    { num: 4, label: '4 Race', fn: () => startStage4(currentTable) }
+  ];
+  el.innerHTML = '';
+  steps.forEach((s, idx) => {
+    const done = getStageDone(currentTable, s.num);
+    const active = s.num === activeStage;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'flow-step' + (active ? ' active' : (done ? ' done' : ''));
+    btn.textContent = (done && !active ? '✓ ' : '') + s.label;
+    btn.onclick = () => {
+      if (active) return;
+      sfxTap();
+      s.fn();
+    };
+    el.appendChild(btn);
+    if (idx < steps.length - 1) {
+      const arrow = document.createElement('span');
+      arrow.className = 'flow-arrow';
+      arrow.textContent = '→';
+      el.appendChild(arrow);
+    }
+  });
+}
+
+function renderMysteryDropHtml(f, slotKey, kickerText = '🎁 MYSTERY FACT DROP!') {
+  if (!f) return '';
+  const badge = getFactBadgeText(f);
+  const newTag = f.isBrandNew ? '✨ NEW!' : `FACT ${f.index}/${f.total}`;
+  return `
+    <div class="mystery-fact-drop">
+      <div class="mystery-drop-head">
+        <span class="mystery-drop-kicker">${kickerText}</span>
+        <div>
+          <span class="fact-badge-pill">${badge}</span>
+          <span class="fact-new-pill" style="margin-right:0;">${newTag}</span>
+        </div>
+      </div>
+      <div class="mystery-drop-text">
+        <strong style="color:var(--gold);">${f.vehicle.name}:</strong> ${f.text}
+      </div>
+      <div class="fact-actions-row">
+        <button type="button" class="speak-fact-btn" onclick="speakMysterySlot('${slotKey}')">🔊 Listen</button>
+        <button type="button" class="icon-btn" style="padding:5px 10px; font-size:0.78rem;" onclick="refreshMysterySlot('${slotKey}')">🎲 New Random Fact</button>
+      </div>
+    </div>`;
+}
+
+function speakMysterySlot(slotKey) {
+  const map = {
+    result: _currentResultFact,
+    reward: _currentRewardFact,
+    race: _currentRaceDropFact
+  };
+  speakFactObject(map[slotKey]);
+}
+
+function refreshMysterySlot(slotKey) {
+  const f = fetchSurpriseFact({ excludeRecent: true });
+  if (!f) return;
+  sfxCrateOpen();
+  renderTopbar();
+  if (slotKey === 'result') {
+    _currentResultFact = f;
+    const el = document.getElementById('resUnlockTease');
+    if (el) el.innerHTML = `<div style="max-width:540px; margin:0 auto;">${renderMysteryDropHtml(f, 'result')}</div>`;
+  } else if (slotKey === 'reward') {
+    _currentRewardFact = f;
+    const el = document.getElementById('rewardMysteryFact');
+    if (el) el.innerHTML = renderMysteryDropHtml(f, 'reward', '🎁 BONUS MACHINE SECRET!');
+  } else if (slotKey === 'race') {
+    _currentRaceDropFact = f;
+    const el = document.getElementById('raceMysteryDrop');
+    if (el) el.innerHTML = renderMysteryDropHtml(f, 'race', '🎁 STREAK MYSTERY FACT!');
+  }
+}
+
 function dealHomeVehicleFact(withAudio = false) {
   const veh = getActiveVehicle();
   const factEl = document.getElementById('homeVehicleFact');
   if (!factEl || !window.FactEngine) return;
-  const f = window.FactEngine.nextFact(veh.id, true);
-  factEl.innerHTML = `<span class="fact-new-pill">${f.isBrandNew ? '✨ NEW FACT' : `💡 FACT ${f.index}/${f.total}`}</span>${f.text}`;
+  const f = fetchSurpriseFact({ vehId: veh.id, excludeRecent: true });
+  if (!f) return;
+  _currentHomeFact = f;
+  const badge = getFactBadgeText(f);
+  factEl.innerHTML = `
+    <div>
+      <span class="fact-badge-pill">${badge}</span>
+      <span class="fact-new-pill">${f.isBrandNew ? '✨ NEW FACT' : `💡 FACT ${f.index}/${f.total}`}</span>
+      <span>${f.text}</span>
+    </div>
+    <div class="fact-actions-row">
+      <button type="button" class="speak-fact-btn" onclick="event.stopPropagation(); speakHomeFact()">🔊 Listen</button>
+      <button type="button" class="icon-btn" style="padding:5px 10px; font-size:0.78rem;" onclick="event.stopPropagation(); dealHomeVehicleFact(false, true)">🎲 New Random Fact</button>
+    </div>
+  `;
   renderTopbar();
   if (withAudio) {
     sfxReveal();
-    speak(`${veh.name} fact: ${f.text}`);
+    speakFactObject(f);
+  } else if (arguments[1] === true) {
+    sfxReveal();
   }
+}
+
+function speakHomeFact() {
+  speakFactObject(_currentHomeFact);
 }
 
 function openFactVault() {
   sfxTap();
+  updateVaultAutoReadBtn();
   dealVaultFact(false);
   document.getElementById('factVaultModal').classList.remove('hidden');
 }
@@ -1938,19 +2486,48 @@ function closeFactVault() {
   speakStop();
   document.getElementById('factVaultModal').classList.add('hidden');
 }
+function toggleVaultAutoRead() {
+  sfxTap();
+  _vaultAutoRead = !_vaultAutoRead;
+  updateVaultAutoReadBtn();
+}
+function updateVaultAutoReadBtn() {
+  const btn = document.getElementById('vaultAutoReadBtn');
+  if (!btn) return;
+  btn.textContent = `🗣️ Auto-Read: ${_vaultAutoRead ? 'ON' : 'OFF'}`;
+  btn.classList.toggle('accent', _vaultAutoRead);
+}
+function speakVaultFact() {
+  speakFactObject(_currentVaultFact);
+}
+function spinFactRoulette() {
+  sfxCrateOpen();
+  dealVaultFact(_vaultAutoRead);
+}
 function dealVaultFact(withAudio = false) {
   if (!window.FactEngine) return;
-  const f = window.FactEngine.nextRandomFact();
+  const f = fetchSurpriseFact({ excludeRecent: true });
+  if (!f) return;
+  _currentVaultFact = f;
   const fs = window.FactEngine.stats();
+  const badge = getFactBadgeText(f);
   renderTopbar();
   document.getElementById('vaultProgressText').innerHTML =
-    `Discovered <strong style="color:var(--gold);">${fs.seen} / ${fs.total}</strong> real-world Car & Aircraft facts! Every click deals a brand-new unseen fact.`;
+    `Discovered <strong style="color:var(--gold);">${fs.seen} / ${fs.total}</strong> real-world facts across <strong>${VEHICLES.length}</strong> Cars & Aircrafts! Spin Roulette for a fresh surprise!`;
   document.getElementById('vaultSpotlight').innerHTML = `
     <div style="width:170px; margin:0 auto;">${svgVehicle(f.vehicle.id)}</div>
     <div style="font-weight:900; font-size:1.1rem; color:var(--gold); margin-top:4px;">${f.vehicle.name}</div>
     <div style="font-size:0.78rem; color:var(--cyan); margin-bottom:8px;">${f.vehicle.type === 'air' ? '✈️' : '🏎️'} ${f.vehicle.cls} • ⚡ ${f.vehicle.speed}</div>
     <div class="fact-discovery-box">
-      <span class="fact-new-pill">${f.isBrandNew ? '✨ NEW!' : `FACT ${f.index}/${f.total}`}</span>${f.text}
+      <div>
+        <span class="fact-badge-pill">${badge}</span>
+        <span class="fact-new-pill">${f.isBrandNew ? '✨ NEW!' : `FACT ${f.index}/${f.total}`}</span>
+        <span>${f.text}</span>
+      </div>
+      <div class="fact-actions-row">
+        <button type="button" class="speak-fact-btn" onclick="speakVaultFact()">🔊 Listen</button>
+        <button type="button" class="icon-btn" style="padding:5px 10px; font-size:0.78rem;" onclick="spinFactRoulette()">🎲 New Random Fact</button>
+      </div>
     </div>
   `;
   const recent = window.FactEngine.getRecentDiscovered(12);
@@ -1959,8 +2536,7 @@ function dealVaultFact(withAudio = false) {
       <strong style="color:var(--gold);">${r.vehicle.name}</strong> <span style="color:var(--muted);">(${r.index}/${r.total}):</span> ${r.text}
     </div>`).join('');
   if (withAudio) {
-    sfxReveal();
-    speak(`${f.vehicle.name}: ${f.text}`);
+    speakFactObject(f);
   }
 }
 
@@ -1977,12 +2553,12 @@ function renderHome() {
   document.getElementById('modeBtnMd').className  = 'mode-btn' + (isMd ? ' active-md' : '');
 
   document.getElementById('heroSubText').textContent = isPuz
-    ? 'Crack themed car & aircraft puzzles across 5 legendary categories!'
+    ? `Crack themed car & aircraft puzzles across 5 legendary categories to unlock ${VEHICLES.length} real machines!`
     : isMd
       ? 'Master 2-Digit & 3-Digit multiplication visually with the Hangar Blueprint Box!'
       : isDiv
-        ? 'Split fuel & squadrons in reverse! Master ÷1 to ÷20 to unlock all 108 machines!'
-        : 'Master ×1 to ×20, ÷1 to ÷20, Category Puzzles & 2D/3D Multiply — unlock 108 real cars & aircrafts!';
+        ? `Split fuel & squadrons in reverse! Master ÷1 to ÷20 to unlock all ${VEHICLES.length} real machines!`
+        : `Master ×1 to ×20, ÷1 to ÷20, Category Puzzles & 2D/3D Multiply — unlock ${VEHICLES.length} real cars & aircrafts!`;
 
   const veh = getActiveVehicle();
   const unlockedCount = VEHICLES.filter(isVehicleUnlocked).length;
@@ -2001,18 +2577,29 @@ function renderHome() {
   const rec = getRecommendedTable();
   const recInfo = TABLE_INFO[rec];
   const ctaBtn = document.getElementById('nextMissionCta');
+  const ctaMain = document.getElementById('nextMissionMain');
+  const ctaSub = document.getElementById('nextMissionSub');
+  const rrSub = document.getElementById('randomRideSub');
+  if (rrSub) rrSub.textContent = `${unlockedCount} Unlocked Rides`;
+
   if (isPuz) {
-    ctaBtn.className = 'btn big red';
-    ctaBtn.textContent = '🧩 Play Hypercar Puzzles!';
+    const nextCat = (window.PUZZLE_CATEGORIES || []).find(c => (puzzleProgress[c.id]?.stars || 0) < 3) || (window.PUZZLE_CATEGORIES || [])[0];
+    if (ctaMain) ctaMain.textContent = '🚀 Next Adventure';
+    if (ctaSub) ctaSub.textContent = nextCat ? `🧩 ${nextCat.title}` : '🧩 Play Puzzles!';
+    ctaBtn.className = 'btn big quick-cta-primary';
   } else if (isMd) {
-    ctaBtn.className = 'btn big cyan';
-    ctaBtn.textContent = '🔢 Launch 2-Digit × 1-Digit Lab!';
+    const nextLv = (window.MULTI_LEVELS || []).find(l => (multiDigitProgress[l.id]?.stars || 0) < 3) || (window.MULTI_LEVELS || [])[0];
+    if (ctaMain) ctaMain.textContent = '🚀 Next Adventure';
+    if (ctaSub) ctaSub.textContent = nextLv ? `🔢 ${nextLv.title} (${nextLv.example})` : '🔢 2D & 3D Lab!';
+    ctaBtn.className = 'btn big quick-cta-primary';
   } else if (isDiv) {
-    ctaBtn.className = 'btn big cyan';
-    ctaBtn.textContent = `➗ Mission ÷${rec}: ${getDivTip(rec)}`;
+    if (ctaMain) ctaMain.textContent = '🚀 Next Adventure';
+    if (ctaSub) ctaSub.textContent = `➗ Mission ÷${rec} • ${getDivTip(rec)}`;
+    ctaBtn.className = 'btn big quick-cta-primary';
   } else {
-    ctaBtn.className = 'btn big';
-    ctaBtn.textContent = `🚀 Mission ×${rec}: ${recInfo.tip}`;
+    if (ctaMain) ctaMain.textContent = '🚀 Next Adventure';
+    if (ctaSub) ctaSub.textContent = `✖️ Mission ×${rec} • ${recInfo.tip}`;
+    ctaBtn.className = 'btn big quick-cta-primary';
   }
 
   if (isPuz) {
@@ -2111,18 +2698,96 @@ function renderHome() {
 
 function revActiveVehicle() {
   const veh = getActiveVehicle();
-  sfxRev(veh.type === 'air');
+  sfxRev(veh);
   const el = document.getElementById('homeVehicleSvg');
-  el.style.transform = 'translateX(14px) scale(1.06)';
-  setTimeout(() => { el.style.transform = ''; }, 240);
+  if (el) {
+    el.style.transform = 'translateX(14px) scale(1.06)';
+    setTimeout(() => { el.style.transform = ''; }, 240);
+  }
+}
+
+function pickRandomUnlockedVehicle(avoidId = '') {
+  const unlocked = VEHICLES.filter(isVehicleUnlocked);
+  if (!unlocked.length) return VEHICLES[0];
+  if (window.FactEngine && typeof window.FactEngine.getRandomVehicle === 'function') {
+    const picked = window.FactEngine.getRandomVehicle(v => isVehicleUnlocked(v) && (unlocked.length <= 1 || v.id !== avoidId));
+    if (picked) return picked;
+  }
+  const pool = unlocked.length > 1 ? unlocked.filter(v => v.id !== avoidId) : unlocked;
+  return pool[rand(0, pool.length - 1)];
+}
+
+function swapRandomRide(silent = false) {
+  const prevId = settings.selectedVehicle;
+  const nextVeh = pickRandomUnlockedVehicle(prevId);
+  settings.selectedVehicle = nextVeh.id;
+  saveSettings();
+  renderHome();
+  sfxRev(nextVeh);
+  const el = document.getElementById('homeVehicleSvg');
+  if (el) {
+    el.style.transform = 'translateX(16px) scale(1.07)';
+    setTimeout(() => { el.style.transform = ''; }, 260);
+  }
+  if (!silent) {
+    showFlowToast(`${nextVeh.type === 'air' ? '✈️' : '🏎️'} Swapped to ${nextVeh.name}! (${nextVeh.speed})`);
+  }
+  return nextVeh;
 }
 
 function launchRecommendedMission() {
-  sfxTap();
-  if (mathMode === 'puzzles') { window.startCategoryPuzzle('hypercars'); return; }
-  if (mathMode === 'multidigit') { window.openMultiDigitLab('m2x1'); return; }
+  sfxWhoosh();
+  if (mathMode === 'puzzles') {
+    const cats = window.PUZZLE_CATEGORIES || [];
+    const nextCat = cats.find(c => (puzzleProgress[c.id]?.stars || 0) < 1)
+      || cats.find(c => (puzzleProgress[c.id]?.stars || 0) < 3)
+      || cats[0];
+    if (nextCat) window.startCategoryPuzzle(nextCat.id);
+    return;
+  }
+  if (mathMode === 'multidigit') {
+    const lvs = window.MULTI_LEVELS || [];
+    const nextLv = lvs.find(l => (multiDigitProgress[l.id]?.stars || 0) < 1)
+      || lvs.find(l => (multiDigitProgress[l.id]?.stars || 0) < 3)
+      || lvs[0];
+    if (nextLv) window.openMultiDigitLab(nextLv.id);
+    return;
+  }
   const rec = getRecommendedTable();
   openMissionHub(rec);
+}
+
+function launchSurpriseMission() {
+  const newVeh = swapRandomRide(true);
+  sfxWhoosh();
+  if (mathMode === 'puzzles' && window.PUZZLE_CATEGORIES && window.PUZZLE_CATEGORIES.length) {
+    const cat = window.PUZZLE_CATEGORIES[rand(0, window.PUZZLE_CATEGORIES.length - 1)];
+    showFlowToast(`🎲 Surprise! ${newVeh.name} → ${cat.title}!`);
+    speak(`Surprise mission! Jump into your ${newVeh.name} for ${cat.title}!`, { mood: 'hype' });
+    window.startCategoryPuzzle(cat.id);
+    return;
+  }
+  if (mathMode === 'multidigit' && window.MULTI_LEVELS && window.MULTI_LEVELS.length) {
+    const lv = window.MULTI_LEVELS[rand(0, window.MULTI_LEVELS.length - 1)];
+    showFlowToast(`🎲 Surprise! ${newVeh.name} → ${lv.title}!`);
+    speak(`Surprise mission! Launch your ${newVeh.name} into ${lv.title}!`, { mood: 'hype' });
+    window.openMultiDigitLab(lv.id);
+    return;
+  }
+  // Pick a fresh random unlocked table suited to their level (or surprise puzzle if bored)
+  const unlockedTables = TABLE_ORDER.filter(isTableUnlocked);
+  const t = unlockedTables.length ? unlockedTables[rand(0, unlockedTables.length - 1)] : TABLE_ORDER[0];
+  const sym = opSym();
+  const canRaceNow = getStageDone(t, 2) || getStageDone(t, 3) || ((activeProg()[t]?.stars || 0) >= 1);
+  if (canRaceNow && Math.random() < 0.65) {
+    showFlowToast(`🎲 Surprise Race! ${newVeh.name} → ${sym}${t} Supersonic Race!`);
+    speak(`Surprise race! Fire up the ${newVeh.name} for ${mathMode === 'div' ? 'divided by' : 'times'} ${t}!`, { mood: 'hype' });
+    startStage4(t);
+  } else {
+    showFlowToast(`🎲 Surprise Mission! ${newVeh.name} → Mission ${sym}${t}!`);
+    speak(`Surprise mission! Take the ${newVeh.name} to ${mathMode === 'div' ? 'divided by' : 'times'} ${t}!`, { mood: 'hype' });
+    openMissionHub(t);
+  }
 }
 
 let _hangarFilter = 'all';
@@ -2183,6 +2848,14 @@ function renderBrandPills() {
 
 function openHangar() {
   sfxTap();
+  const carCnt = VEHICLES.filter(v => v.type === 'car').length;
+  const airCnt = VEHICLES.filter(v => v.type === 'air').length;
+  const hypCnt = VEHICLES.filter(v => v.isHyperElite).length;
+  const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  setText('hfAll', `🌟 All (${VEHICLES.length})`);
+  setText('hfHyper', `👑 Hypercars (${hypCnt})`);
+  setText('hfCar', `🏎️ Cars (${carCnt})`);
+  setText('hfAir', `✈️ Aircrafts (${airCnt})`);
   renderBrandPills();
   renderHangarGrid();
   showSection('hangar');
@@ -2190,11 +2863,25 @@ function openHangar() {
 
 function cycleHangarFact(vehId) {
   if (!window.FactEngine) return;
-  const f = window.FactEngine.nextFact(vehId, true);
+  const f = fetchSurpriseFact({ vehId, excludeRecent: true });
+  if (!f) return;
+  _hangarShownFact[vehId] = f;
   sfxReveal();
+  const badge = getFactBadgeText(f);
   const el = document.getElementById(`hfact_${vehId}`);
-  if (el) el.innerHTML = `<span class="fact-new-pill">${f.isBrandNew ? 'NEW' : f.index + '/' + f.total}</span>${f.text}`;
+  if (el) el.innerHTML = `<span class="fact-badge-pill">${badge}</span><span class="fact-new-pill">${f.isBrandNew ? 'NEW' : f.index + '/' + f.total}</span>${f.text}`;
+  const btn = document.getElementById(`hfactBtn_${vehId}`);
+  if (btn) btn.textContent = `💡 New Fact (${window.FactEngine.seenCountFor(vehId)}/${f.total})`;
   renderTopbar();
+}
+
+function speakHangarFact(vehId) {
+  const f = _hangarShownFact[vehId];
+  if (f) { speakFactObject(f); return; }
+  const v = VEHICLES.find(x => x.id === vehId);
+  if (!v) return;
+  sfxTap();
+  speak(`${v.name}: ${v.facts ? v.facts[0] : v.fact}`, { mood: 'fact' });
 }
 
 function renderHangarGrid() {
@@ -2248,8 +2935,11 @@ function renderHangarGrid() {
       <div class="hangar-class">${v.type === 'air' ? '✈️' : '🏎️'} ${v.cls}</div>
       <div class="hangar-speed">${unlocked ? '⚡ ' + v.speed : (v.isHyperElite ? '⚡ ' + v.speed + ' • 🔒 ELITE' : '🔒 ' + reqText)}</div>
       ${hyperPathHtml}
-      ${unlocked ? `<div class="hangar-fact" id="hfact_${v.id}">${v.facts ? v.facts[0] : v.fact}</div>
-        <button class="icon-btn" style="margin-top:6px; padding:4px 9px; font-size:0.72rem;" onclick="event.stopPropagation(); cycleHangarFact('${v.id}')">💡 New Fact (${window.FactEngine ? window.FactEngine.seenCountFor(v.id) : 0}/${v.facts ? v.facts.length : 1})</button>` : ''}
+      ${unlocked ? `<div class="hangar-fact" id="hfact_${v.id}">${_hangarShownFact[v.id] ? `<span class="fact-badge-pill">${getFactBadgeText(_hangarShownFact[v.id])}</span>${_hangarShownFact[v.id].text}` : (v.facts ? v.facts[0] : v.fact)}</div>
+        <div style="display:flex; justify-content:center; gap:5px; margin-top:6px; flex-wrap:wrap;">
+          <button class="icon-btn" id="hfactBtn_${v.id}" style="padding:4px 9px; font-size:0.72rem;" onclick="event.stopPropagation(); cycleHangarFact('${v.id}')">💡 New Fact (${window.FactEngine ? window.FactEngine.seenCountFor(v.id) : 0}/${v.facts ? v.facts.length : 1})</button>
+          <button class="speak-fact-btn mini" onclick="event.stopPropagation(); speakHangarFact('${v.id}')" title="Read fact aloud">🔊</button>
+        </div>` : ''}
       <div style="margin-top:8px; font-size:0.78rem; font-weight:800; color:${equipped ? 'var(--gold)' : 'var(--muted)'};">
         ${equipped ? '✅ EQUIPPED' : (unlocked ? 'Tap to Equip' : (v.isHyperElite ? 'Master Challenge to Unlock' : 'Locked'))}
       </div>
@@ -2258,7 +2948,7 @@ function renderHangarGrid() {
       card.onclick = () => {
         settings.selectedVehicle = v.id;
         saveSettings();
-        sfxRev(v.type === 'air');
+        sfxRev(v);
         renderTopbar();
         renderHangarGrid();
       };
@@ -2351,11 +3041,14 @@ let _s1DivFlipMul = false;
 
 function startStage1(table) {
   currentTable = table;
+  bossMode = false;
+  multiDigitRaceLevel = null;
   const info = TABLE_INFO[table];
   const isDiv = mathMode === 'div';
   document.getElementById('s1Title').textContent = isDiv
     ? `1. Pit Crew Pack & Split — ÷${table}`
     : `1. Hangar Build — ×${table}`;
+  renderStageFlowBar('s1FlowBar', 1);
   document.getElementById('s1TabA').textContent = isDiv ? 'Part A: Fair-Share Packing' : 'Part A: Vehicle Groups';
   document.getElementById('s1TabB').textContent = isDiv ? 'Part B: Reverse Garage (÷ ↔ ×)' : 'Part B: Squadron Builder';
   _s1Rows = 3;
@@ -2656,6 +3349,8 @@ let _s2SolvedCount = 0;
 
 function startStage2(table) {
   currentTable = table;
+  bossMode = false;
+  multiDigitRaceLevel = null;
   const info = TABLE_INFO[table];
   const isDiv = mathMode === 'div';
   _s2Factor = (table === 9 && !isDiv) ? 4 : 6;
@@ -2665,6 +3360,7 @@ function startStage2(table) {
   document.getElementById('s2Title').textContent = isDiv
     ? `2. Reverse-Turbo Trick Lab — ÷${table}`
     : `2. Trick Lab — ×${table}`;
+  renderStageFlowBar('s2FlowBar', 2);
   renderS2Body(table);
   showSection('stage2');
   speak(isDiv
@@ -2997,9 +3693,16 @@ function stopRunwayLoop() {
 
 function startStage3(table) {
   currentTable = table;
+  bossMode = false;
+  multiDigitRaceLevel = null;
   stopRunwayLoop();
   const isDiv = mathMode === 'div';
   const max = getTableMaxFactor(table);
+  const veh = getActiveVehicle();
+  const biome = pickActiveBiome(veh.type === 'air');
+  const biomeEl = document.getElementById('s3BiomePill');
+  if (biomeEl && biome) biomeEl.textContent = `${biome.icon || '🌍'} ${biome.name}`;
+  renderStageFlowBar('s3FlowBar', 3);
   document.getElementById('s3Title').textContent = isDiv
     ? `3. Countdown Landing Runway — ÷${table}`
     : `3. Turbo Boost Runway — ×${table}`;
@@ -3066,7 +3769,7 @@ function launchRunwayRun(mode) {
   speakStop();
   stopRunwayLoop();
   const veh = getActiveVehicle();
-  sfxRev(veh.type === 'air');
+  sfxRev(veh);
 
   const t = currentTable;
   const isDiv = mathMode === 'div';
@@ -3099,8 +3802,9 @@ function launchRunwayRun(mode) {
   };
 
   // Pre-roll countdown clicks
+  window.GraphicsFX?.clearPopups?.('runway');
   for (let c = 0; c < 3; c++) {
-    _runwayState.timers.push(setTimeout(() => tone(960, 0.05, 'sine', 0.14), c * 280));
+    _runwayState.timers.push(setTimeout(() => sfxCountdown(3 - c), c * 280));
   }
 
   const loop = () => {
@@ -3122,8 +3826,9 @@ function launchRunwayRun(mode) {
           st.boostFlash = 1;
           st.speed += 35;
           sfxBoostGate(g.idx);
-          speak(String(g.val), { rate: 1.08 });
+          speak(String(g.val), { rate: 1.08, mood: 'countdown' });
           spawnRunwayParticles(st.hitX + 25, 128, 14, '#00f5d4');
+          window.GraphicsFX?.popText?.('runway', st.hitX + 12, 92, `⚡ ${g.val}`, '#00f5d4');
           if (pill) { pill.classList.remove('now'); pill.classList.add('hit'); }
           updateRunwayHud();
         } else if (st.mode === 'pilot') {
@@ -3174,7 +3879,14 @@ function triggerRunwayBoost() {
     st.boostFlash = 1;
     st.speed += 42;
     sfxBoostGate(best.idx);
-    if (st.combo === 5 || st.combo === 10) sfxSonicBoom();
+    if (st.combo === 5 || st.combo === 10) {
+      sfxSonicBoom();
+      window.GraphicsFX?.popText?.('runway', st.hitX + 20, 72, '💥 SONIC BOOM!', '#00f5d4');
+    } else if (st.combo >= 3) {
+      window.GraphicsFX?.popText?.('runway', st.hitX + 20, 84, `🔥 ${st.combo}x COMBO!`, '#ffd000');
+    } else {
+      window.GraphicsFX?.popText?.('runway', st.hitX + 20, 92, `⚡ +BOOST ${best.val}!`, '#00f5d4');
+    }
     spawnRunwayParticles(st.hitX + 20, 128, 22, st.combo >= 4 ? '#ffd000' : '#00f5d4');
     const pill = document.getElementById(`gatePill_${best.idx}`);
     if (pill) { pill.classList.remove('now'); pill.classList.add('hit'); }
@@ -3212,13 +3924,18 @@ function finishRunwayRun() {
     sfxCorrect();
   } else if (hits / total >= 0.6) {
     markStageDone(currentTable, 3);
+    renderStageFlowBar('s3FlowBar', 3);
     sfxFanfare();
     burstConfetti(70);
-    document.getElementById('s3Feedback').textContent = `🏆 RUNWAY CLEARED! ${hits}/${total} Boost Gates Hit — Ready for the Supersonic Race!`;
-    speak(`Awesome flying! You hit ${hits} out of ${total} boost gates!`);
+    document.getElementById('s3Feedback').innerHTML = `
+      <div style="color:var(--green); margin-bottom:8px;">🏆 RUNWAY CLEARED! ${hits}/${total} Boost Gates Hit — Engines at 100%!</div>
+      <div class="row" style="margin-top:4px;">
+        <button class="btn big green quick-cta-primary" id="s3LaunchRaceNowBtn" onclick="startStage4(currentTable)">🏁 Launch Supersonic Race Now! →</button>
+      </div>`;
+    speak(`Awesome flying! You hit ${hits} out of ${total} boost gates! Ready for the Supersonic Race!`, { mood: 'hype' });
   } else {
     document.getElementById('s3Feedback').textContent = `Got ${hits}/${total} gates — try Cruise speed and blast 'em!`;
-    speak(`Good try! You hit ${hits} gates. Try cruise speed!`);
+    speak(`Good try! You hit ${hits} gates. Try cruise speed!`, { mood: 'gentle' });
   }
   initRunwayIdleCanvas();
 }
@@ -3237,12 +3954,21 @@ function spawnRunwayParticles(x, y, count, color) {
 
 function drawRunwayFrame() {
   const canvas = document.getElementById('runwayCanvas');
-  if (!canvas) return;
+  if (!canvas || !_runwayState) return;
   const ctx = canvas.getContext('2d');
   const W = canvas.width, H = canvas.height;
   const st = _runwayState;
   const veh = getActiveVehicle();
   const isAir = veh.type === 'air';
+
+  if (window.GraphicsFX && typeof window.GraphicsFX.drawRunway === 'function') {
+    const prevScroll = st.scroll;
+    const prevFlash = st.boostFlash;
+    window.GraphicsFX.drawRunway(ctx, W, H, st, veh, getVehicleImage);
+    if (st.scroll === prevScroll) st.scroll = (st.scroll + (st.active ? 9 : 3.5)) % 80;
+    if (st.boostFlash > 0 && st.boostFlash === prevFlash) st.boostFlash = Math.max(0, st.boostFlash - 0.06);
+    return;
+  }
 
   st.scroll = (st.scroll + (st.active ? 9 : 3.5)) % 80;
   st.boostFlash = Math.max(0, st.boostFlash - 0.06);
@@ -3340,8 +4066,14 @@ let _raceStreak = 0;
 let _raceBestStreak = 0;
 let _raceLocked = false;
 let _raceRequeued = new Set();
+let _raceHintTimer = null;
+
+function clearRaceHintTimer() {
+  if (_raceHintTimer) { clearTimeout(_raceHintTimer); _raceHintTimer = null; }
+}
 
 function stopRaceLoop() {
+  clearRaceHintTimer();
   if (_raceRaf) { cancelAnimationFrame(_raceRaf); _raceRaf = null; }
   _raceState = null;
 }
@@ -3417,6 +4149,24 @@ function launchRace(questions) {
       ? (mathMode === 'div' ? '🏆 SKY-CARRIER DIVISION BOSS' : '🏆 GRAND PRIX BOSS RACE')
       : (mathMode === 'div' ? `➗ ÷${currentTable} Division Rescue Race` : `🏁 ×${currentTable} Supersonic Race`);
   document.getElementById('hintToggleBtn').textContent = `💡 Radar: ${settings.raceHint ? 'ON' : 'OFF'}`;
+  renderStageFlowBar('s4FlowBar', 4);
+
+  const biome = pickActiveBiome(playerVeh.type === 'air');
+  window.GraphicsFX?.clearPopups?.('race');
+  const rivalBanner = document.getElementById('raceRivalBanner');
+  if (rivalBanner) {
+    const rIcon = rivalVeh.type === 'air' ? '✈️' : '🏎️';
+    rivalBanner.innerHTML = `
+      <div class="rival-intro-left">
+        <span class="rival-tag">${bossMode ? '👑 BOSS RIVAL' : '⚡ RIVAL'}</span>
+        <span>${rIcon} ${rivalVeh.name} <span style="color:var(--gold);">(${rivalVeh.speed})</span></span>
+      </div>
+      <span class="biome-pill" id="raceBiomePill">${biome.icon || '🌍'} ${biome.name}</span>
+    `;
+  }
+  const dropEl = document.getElementById('raceMysteryDrop');
+  if (dropEl) dropEl.innerHTML = '';
+  _currentRaceDropFact = null;
 
   _raceState = {
     scroll: 0,
@@ -3431,10 +4181,11 @@ function launchRace(questions) {
     sonicRing: 0,
     particles: [],
     playerVeh,
-    rivalVeh
+    rivalVeh,
+    biome
   };
 
-  sfxRev(playerVeh.type === 'air');
+  sfxRev(playerVeh);
   showSection('stage4');
   renderRaceQuestion();
 
@@ -3454,18 +4205,42 @@ function toggleRaceHint() {
   updateRaceHintDisplay();
 }
 
-function updateRaceHintDisplay() {
-  const q = _raceQuestions[_raceIdx];
-  const el = document.getElementById('qHint');
-  if (!q) { el.textContent = ''; return; }
-  if (!settings.raceHint) { el.textContent = 'Ace Mode (No Hints)'; return; }
-  if (q.customHint) { el.textContent = `Blueprint Hint: ${q.customHint}`; return; }
-  el.textContent = q.op === '÷'
+function getRaceClueText(q) {
+  if (!q) return '';
+  if (q.customHint) return `Blueprint Hint: ${q.customHint}`;
+  return q.op === '÷'
     ? `Radar Hint: ${getDivHint(q.table, q.factor)}`
     : `Radar Hint: ${TABLE_INFO[q.table].hint(q.factor)}`;
 }
 
+function updateRaceHintDisplay(forcePulse = false) {
+  const q = _raceQuestions[_raceIdx];
+  const el = document.getElementById('qHint');
+  if (!el) return;
+  el.classList.remove('hint-pulse');
+  if (!q) { el.innerHTML = ''; return; }
+  if (!settings.raceHint) {
+    if (forcePulse) {
+      el.innerHTML = `<button type="button" class="hint-pulse" style="cursor:pointer; font-size:0.86rem;" onclick="revealGentleClue()">💡 Need a gentle strategy clue?</button>`;
+    } else {
+      el.textContent = 'Ace Mode (No Hints)';
+    }
+    return;
+  }
+  el.textContent = getRaceClueText(q);
+  if (forcePulse) el.classList.add('hint-pulse');
+}
+
+function revealGentleClue() {
+  const q = _raceQuestions[_raceIdx];
+  const el = document.getElementById('qHint');
+  if (!q || !el) return;
+  sfxTap();
+  el.innerHTML = `<span class="hint-pulse">💡 ${getRaceClueText(q)}</span>`;
+}
+
 function renderRaceQuestion() {
+  clearRaceHintTimer();
   const total = _raceQuestions.length;
   if (_raceIdx >= total) { finishRace(); return; }
   const q = _raceQuestions[_raceIdx];
@@ -3486,7 +4261,7 @@ function renderRaceQuestion() {
   document.getElementById('raceProgressHud').textContent = `🏁 Q ${_raceIdx + 1} / ${total}`;
   document.getElementById('raceStreakHud').textContent = `🔥 Streak: ${_raceStreak}`;
   document.getElementById('raceFeedback').innerHTML = '';
-  updateRaceHintDisplay();
+  updateRaceHintDisplay(false);
 
   const choices = buildSmartChoices(q);
   const grid = document.getElementById('choicesGrid');
@@ -3500,6 +4275,14 @@ function renderRaceQuestion() {
     grid.appendChild(btn);
   });
   _raceLocked = false;
+
+  // Gentle 7-second helper pulse to keep momentum without ever rushing or giving away the answer!
+  const qIdxSnapshot = _raceIdx;
+  _raceHintTimer = setTimeout(() => {
+    if (!_raceLocked && _raceIdx === qIdxSnapshot && _raceState) {
+      updateRaceHintDisplay(true);
+    }
+  }, 7000);
 }
 
 function buildSmartChoices(q) {
@@ -3521,10 +4304,12 @@ function buildSmartChoices(q) {
   return arr;
 }
 
-const RACE_PRAISE = ['NITRO BOOST!', 'TURBO SPEED!', 'SUPERSONIC!', 'ON FIRE!', 'AFTERBURNER!', 'MACH ACE!'];
+const RACE_PRAISE = ['NITRO BOOST!', 'TURBO SPEED!', 'SUPERSONIC!', 'ON FIRE!', 'AFTERBURNER!', 'MACH ACE!', 'FULL THROTTLE!', 'LIGHTNING FAST!'];
+const STREAK_PRAISE = ['UNSTOPPABLE STREAK!', 'MACH SPEED LEGEND!', 'BLAZING AFTERBURNERS!', 'PURE HYPERCAR FOCUS!', 'SKY ACE ON FIRE!'];
 function pickRaceAnswer(btn, val, q) {
   if (_raceLocked) return;
   _raceLocked = true;
+  clearRaceHintTimer();
   const st = _raceState;
   const total = _raceQuestions.length;
 
@@ -3533,25 +4318,50 @@ function pickRaceAnswer(btn, val, q) {
     _raceScore++;
     _raceStreak++;
     if (_raceStreak > _raceBestStreak) _raceBestStreak = _raceStreak;
+    const wasBehind = st.playerTargetProg <= st.rivalTargetProg;
     st.playerTargetProg = Math.min(1, (_raceIdx + 1) / total);
     st.rivalTargetProg = Math.min(0.92, st.rivalTargetProg + (0.72 / total));
+    const overtook = wasBehind && st.playerTargetProg > st.rivalTargetProg;
     st.boostTimer = 1.0;
     st.speed = Math.min(999, 220 + _raceStreak * 65 + _raceScore * 18);
     if (st.speed > st.topSpeed) st.topSpeed = st.speed;
+
+    const hitText = getCoachPraise('hit', RACE_PRAISE);
+    const streakCheer = getCoachPraise('streak', STREAK_PRAISE);
 
     if (_raceStreak >= 3) {
       st.sonicRing = 1.0;
       st.shakeTimer = 0.45;
       sfxSonicBoom();
       spawnRaceParticles(240, 140, 32, '#00f5d4');
+      window.GraphicsFX?.popText?.('race', 280, 92, `💥 SONIC BOOM! ${_raceStreak}x!`, '#00f5d4');
       document.getElementById('raceFeedback').innerHTML =
-        `<span style="color:var(--cyan);">💥 SONIC BOOM! ${_raceStreak}x STREAK!</span>`;
+        `<span style="color:var(--cyan);">💥 SONIC BOOM! ${_raceStreak}x STREAK — ${streakCheer}</span>`;
+      if (_raceStreak === 3 || _raceStreak === 5 || _raceStreak === 8) {
+        speak(`${_raceStreak} in a row! ${streakCheer}`, { mood: 'hype' });
+      }
+      if (_raceStreak % 3 === 0) {
+        const dropFact = fetchSurpriseFact({ type: st.playerVeh.type, excludeRecent: true });
+        if (dropFact) {
+          _currentRaceDropFact = dropFact;
+          sfxCrateOpen();
+          renderTopbar();
+          const dropEl = document.getElementById('raceMysteryDrop');
+          if (dropEl) {
+            dropEl.innerHTML = renderMysteryDropHtml(dropFact, 'race', `🎁 ${_raceStreak}x STREAK MYSTERY FACT DROP!`);
+          }
+        }
+      }
     } else {
-      sfxCorrect();
-      sfxRev(st.playerVeh.type === 'air');
+      sfxCorrect(_raceStreak);
+      sfxRev(st.playerVeh);
       spawnRaceParticles(220, 140, 18, '#ffd000');
+      window.GraphicsFX?.popText?.('race', 270, 108, `⚡ +BOOST!`, '#ffd000');
       document.getElementById('raceFeedback').innerHTML =
-        `<span style="color:var(--green);">⚡ ${RACE_PRAISE[rand(0, RACE_PRAISE.length - 1)]}</span>`;
+        `<span style="color:var(--green);">⚡ ${hitText}</span>`;
+    }
+    if (overtook) {
+      window.GraphicsFX?.popText?.('race', 340, 68, '🚀 OVERTAKE!', '#ffdd00');
     }
     document.getElementById('raceStreakHud').textContent = `🔥 Streak: ${_raceStreak}`;
     setTimeout(() => { _raceIdx++; renderRaceQuestion(); }, 680);
@@ -3607,6 +4417,36 @@ function drawRaceFrame() {
   const st = _raceState;
   const isAir = st.playerVeh.type === 'air';
 
+  // Update speedometer HUD
+  const spdText = st.playerVeh.unit === 'Mach'
+    ? `Mach ${(0.8 + (st.speed - 140) / 240).toFixed(1)}`
+    : `${Math.round(st.speed)} km/h`;
+  document.getElementById('raceSpeedHud').textContent = `⚡ ${spdText}`;
+
+  if (window.GraphicsFX && typeof window.GraphicsFX.drawRace === 'function') {
+    const prevScroll = st.scroll;
+    const prevBoost = st.boostTimer;
+    const prevP = st.playerProg;
+    const prevR = st.rivalProg;
+    window.GraphicsFX.drawRace(ctx, W, H, st, getVehicleImage);
+    if (st.scroll === prevScroll) {
+      const scrollSpeed = 6 + (st.speed / 55) + st.boostTimer * 14;
+      st.scroll = (st.scroll + scrollSpeed) % 90;
+    }
+    if (st.playerProg === prevP && Math.abs(st.playerTargetProg - st.playerProg) > 0.0005) {
+      st.playerProg += (st.playerTargetProg - st.playerProg) * 0.08;
+    }
+    if (st.rivalProg === prevR && Math.abs(st.rivalTargetProg - st.rivalProg) > 0.0005) {
+      st.rivalProg += (st.rivalTargetProg - st.rivalProg) * 0.06;
+    }
+    if (st.boostTimer > 0 && st.boostTimer === prevBoost) {
+      st.boostTimer = Math.max(0, st.boostTimer - 0.035);
+      st.shakeTimer = Math.max(0, st.shakeTimer - 0.04);
+      st.sonicRing = Math.max(0, st.sonicRing - 0.03);
+    }
+    return;
+  }
+
   st.playerProg += (st.playerTargetProg - st.playerProg) * 0.08;
   st.rivalProg += (st.rivalTargetProg - st.rivalProg) * 0.06;
   st.boostTimer = Math.max(0, st.boostTimer - 0.035);
@@ -3614,12 +4454,6 @@ function drawRaceFrame() {
   st.sonicRing = Math.max(0, st.sonicRing - 0.03);
   const scrollSpeed = 6 + (st.speed / 55) + st.boostTimer * 14;
   st.scroll = (st.scroll + scrollSpeed) % 90;
-
-  // Update speedometer HUD
-  const spdText = st.playerVeh.unit === 'Mach'
-    ? `Mach ${(0.8 + (st.speed - 140) / 240).toFixed(1)}`
-    : `${Math.round(st.speed)} km/h`;
-  document.getElementById('raceSpeedHud').textContent = `⚡ ${spdText}`;
 
   ctx.save();
   if (st.shakeTimer > 0) {
@@ -3792,24 +4626,30 @@ function finishRace() {
     renderTopbar();
     document.getElementById('resHeading').textContent = earned >= 1 ? '🚀 Multi-Digit Speed Victory!' : '🔧 Pit Stop — Try Again!';
     document.getElementById('resSub').textContent = earned >= 1
-      ? `Stars added — check your 108-Machine Hangar for new unlocks!`
+      ? `Stars added — check your ${VEHICLES.length}-Machine Hangar for new unlocks!`
       : 'Use the Blueprint Box Lab to practice splitting, then race again!';
     document.getElementById('resStars').textContent = '⭐'.repeat(earned) + '☆'.repeat(3 - earned);
     document.getElementById('resScore').textContent = `${_raceScore} / ${total}`;
     document.getElementById('resTopSpeed').textContent = spdStr;
     document.getElementById('resStreak').textContent = _raceBestStreak;
     document.getElementById('resCardBtn').classList.add('hidden');
-    if (window.FactEngine) {
-      const rf = window.FactEngine.nextFact(pVeh.id, true);
-      document.getElementById('resUnlockTease').innerHTML = `
-        <div class="fact-discovery-box" style="max-width:520px; margin:0 auto;">
-          <span class="fact-new-pill">${rf.isBrandNew ? '✨ NEW FACT DISCOVERED!' : '💡 PILOT FACT'}</span>
-          <strong>${rf.vehicle.name}:</strong> ${rf.text}
-        </div>`;
+    const mdLvs = window.MULTI_LEVELS || [];
+    const curMdIdx = mdLvs.findIndex(l => l.id === multiDigitRaceLevel);
+    const nextMd = curMdIdx >= 0 && curMdIdx < mdLvs.length - 1 ? mdLvs[curMdIdx + 1] : mdLvs[0];
+    const nextBtn = document.getElementById('resNextBtn');
+    if (nextBtn) {
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = nextMd ? `➡️ Next Mission: ${nextMd.title}` : '➡️ Next Mission';
+    }
+    const rf = fetchSurpriseFact({ vehId: pVeh.id, excludeRecent: true });
+    if (rf) {
+      _currentResultFact = rf;
+      document.getElementById('resUnlockTease').innerHTML =
+        `<div style="max-width:540px; margin:0 auto;">${renderMysteryDropHtml(rf, 'result', '🎁 VICTORY MYSTERY FACT DROP!')}</div>`;
       renderTopbar();
     }
     showSection('results');
-    if (earned >= 1) { sfxFanfare(); burstConfetti(120); }
+    if (earned >= 1) { sfxFanfare(); sfxCrateOpen(); burstConfetti(120); }
     return;
   }
 
@@ -3848,25 +4688,42 @@ function finishRace() {
 
   document.getElementById('resHeading').textContent = earned >= 1 ? '🏁 Checkered Flag Victory!' : '🔧 Pit Stop — Try Again!';
   document.getElementById('resSub').textContent = earned >= 1
-    ? `Blazing speed, ${heroName || 'Ace Pilot'}!`
+    ? `${getCoachPraise('victory', ['Blazing speed'])} ${heroName || 'Ace Pilot'}!`
     : 'Get 7 or more right to win the trophy & unlock the vehicle!';
   document.getElementById('resStars').textContent = '⭐'.repeat(earned) + '☆'.repeat(3 - earned);
   document.getElementById('resScore').textContent = `${_raceScore} / ${total}`;
   document.getElementById('resTopSpeed').textContent = spdStr;
   document.getElementById('resStreak').textContent = _raceBestStreak;
   document.getElementById('resCardBtn').classList.toggle('hidden', earned < 1 && !ap[currentTable]?.stars);
-  if (window.FactEngine) {
-    const rf = window.FactEngine.nextFact(pVeh.id, true);
-    document.getElementById('resUnlockTease').innerHTML = `
-      <div class="fact-discovery-box" style="max-width:520px; margin:0 auto;">
-        <span class="fact-new-pill">${rf.isBrandNew ? '✨ NEW FACT DISCOVERED!' : '💡 PILOT FACT'}</span>
-        <strong>${rf.vehicle.name}:</strong> ${rf.text}
-      </div>`;
+  const nextT = bossMode ? getRecommendedTable() : getNextTableInOrder(currentTable);
+  const nextBtn = document.getElementById('resNextBtn');
+  if (nextBtn) {
+    nextBtn.classList.remove('hidden');
+    nextBtn.textContent = `➡️ Next Mission: ${opSym()}${nextT}`;
+  }
+  const rf = fetchSurpriseFact({ vehId: pVeh.id, excludeRecent: true });
+  if (rf) {
+    _currentResultFact = rf;
+    document.getElementById('resUnlockTease').innerHTML =
+      `<div style="max-width:540px; margin:0 auto;">${renderMysteryDropHtml(rf, 'result', '🎁 VICTORY MYSTERY FACT DROP!')}</div>`;
     renderTopbar();
   }
 
   showSection('results');
-  if (earned >= 1) { sfxFanfare(); burstConfetti(110); }
+  if (earned >= 1) { sfxFanfare(); sfxCrateOpen(); burstConfetti(110); }
+}
+
+function launchNextMissionAfterRace() {
+  sfxWhoosh();
+  if (multiDigitRaceLevel && window.MULTI_LEVELS) {
+    const idx = window.MULTI_LEVELS.findIndex(l => l.id === multiDigitRaceLevel);
+    const nextLv = idx >= 0 && idx < window.MULTI_LEVELS.length - 1 ? window.MULTI_LEVELS[idx + 1] : window.MULTI_LEVELS[0];
+    multiDigitRaceLevel = null;
+    if (nextLv) { window.openMultiDigitLab(nextLv.id); return; }
+  }
+  const nextT = bossMode ? getRecommendedTable() : getNextTableInOrder(currentTable);
+  bossMode = false;
+  openMissionHub(nextT);
 }
 
 function raceAgain() {
@@ -3917,15 +4774,24 @@ function showReward(isNew, topSpeedOverride = '') {
   const dt = isBoss ? ap.boss?.firstWonDate : ap[currentTable]?.learnedDate;
   document.getElementById('licDate').textContent = dt ? `Awarded ${dt}` : '';
 
-  const nextRec = getRecommendedTable();
-  document.getElementById('rewardNextBtn').textContent = `Next Mission: ${opSym()}${nextRec} →`;
+  const nextRec = isBoss ? getRecommendedTable() : getNextTableInOrder(currentTable);
+  document.getElementById('rewardNextBtn').textContent = `➡️ Next Mission: ${opSym()}${nextRec}`;
+
+  const rewardFact = fetchSurpriseFact({ vehId: veh.id, excludeRecent: true });
+  const rmf = document.getElementById('rewardMysteryFact');
+  if (rmf && rewardFact) {
+    _currentRewardFact = rewardFact;
+    rmf.innerHTML = renderMysteryDropHtml(rewardFact, 'reward', '🎁 BONUS MACHINE SECRET!');
+    renderTopbar();
+  }
 
   showSection('reward');
   if (isNew) {
     sfxFanfare();
-    sfxRev(veh.type === 'air');
+    sfxCrateOpen();
+    sfxRev(veh);
     burstConfetti(180);
-    speak(`Incredible racing ${heroName || 'champion'}! You unlocked the ${veh.name}!`);
+    speak(`Incredible racing ${heroName || 'champion'}! You unlocked the ${veh.name}!`, { mood: 'hype' });
   } else {
     sfxCorrect();
     burstConfetti(50);
@@ -3936,14 +4802,16 @@ function equipRewardVehicle() {
   settings.selectedVehicle = _lastRewardVehicleId;
   saveSettings();
   const veh = getActiveVehicle();
-  sfxRev(veh.type === 'air');
+  sfxRev(veh);
   renderTopbar();
   goHome();
 }
 
 function afterRewardNext() {
-  sfxTap();
-  openMissionHub(getRecommendedTable());
+  sfxWhoosh();
+  const nextT = (bossMode || currentTable === 'boss') ? getRecommendedTable() : getNextTableInOrder(currentTable);
+  bossMode = false;
+  openMissionHub(nextT);
 }
 
 // ============================================================================
@@ -3955,6 +4823,14 @@ function openSettings() {
   document.getElementById('setSfx').classList.toggle('on', settings.sfx);
   document.getElementById('setVoice').classList.toggle('on', settings.voice);
   document.getElementById('setNamePreview').textContent = heroName || 'Ace Pilot';
+  const vsEl = document.getElementById('voiceStudioSettings');
+  if (vsEl) {
+    if (window.VoiceStudio && typeof window.VoiceStudio.mountSettingsUI === 'function') {
+      window.VoiceStudio.mountSettingsUI(vsEl);
+    } else {
+      vsEl.innerHTML = '';
+    }
+  }
   document.getElementById('settingsModal').classList.remove('hidden');
 }
 function closeSettings() {
@@ -4038,6 +4914,10 @@ function shuffle(arr) {
   }
 }
 function burstConfetti(count) {
+  if (window.GraphicsFX && typeof window.GraphicsFX.burstConfetti === 'function') {
+    window.GraphicsFX.burstConfetti(count);
+    return;
+  }
   const root = document.getElementById('confetti');
   const colors = ['#ffd000', '#00f5d4', '#ff3b5c', '#38bdf8', '#22c55e', '#a855f7'];
   for (let i = 0; i < count; i++) {
